@@ -158,19 +158,23 @@
   function initSharedLightbox() {
     if (document.getElementById('imageLightbox')) return;
     const el = document.createElement('div');
-    el.className = 'lightbox-overlay';
+    el.className = 'media-lightbox';
     el.id = 'imageLightbox';
     el.setAttribute('aria-hidden', 'true');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.innerHTML = `
-      <div class="lightbox-toolbar">
-        <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <strong id="lightboxCaption"></strong>
+        </div>
         <div class="lightbox-controls">
-          <button type="button" class="lightbox-btn" id="lightboxZoomOut" aria-label="تصغير">−</button>
-          <button type="button" class="lightbox-btn" id="lightboxZoomReset" aria-label="إعادة الضبط">100%</button>
-          <button type="button" class="lightbox-btn" id="lightboxZoomIn" aria-label="تكبير">+</button>
-          <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
+          <div class="lightbox-zoom-group">
+            <button type="button" class="lightbox-zoom-btn" id="lightboxZoomOut" aria-label="تصغير">−</button>
+            <button type="button" class="lightbox-zoom-btn" id="lightboxZoomReset" aria-label="إعادة الضبط">100%</button>
+            <button type="button" class="lightbox-zoom-btn" id="lightboxZoomIn" aria-label="تكبير">+</button>
+          </div>
+          <button type="button" class="lightbox-close-btn" id="lightboxClose" aria-label="إغلاق">×</button>
         </div>
       </div>
       <div class="lightbox-stage" id="lightboxStage">

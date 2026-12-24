@@ -3564,3 +3564,15 @@ select.form-control {
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-soft);
 }
+
+/* Mobile Drawer Primary CTA Contrast Fix */
+.mobile-nav a.btn-primary {
+  color: var(--brand-ivory);
+  text-align: center;
+  border-bottom: none;
+  margin-top: 0.4rem;
+}
+
+.mobile-nav a.btn-primary:hover {
+  color: #FFFFFF;
+}
