@@ -26,6 +26,16 @@
   let pendingImage = null; // { base64, mimeType, fileName, size }
   let pendingAudio = null; // { fileName, size, mimeType }
   let lastAnalytics = null;
+  let chatHistory = []; // multi-turn conversational memory
+
+  function formatProse(text) {
+    return esc(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/^###\s+(.+)$/gm, '<div style="font-family:var(--font-display);font-size:1.12rem;font-weight:700;color:var(--brand-forest);margin-top:0.75rem;">$1</div>')
+      .replace(/^##\s+(.+)$/gm, '<div style="font-family:var(--font-display);font-size:1.22rem;font-weight:700;color:var(--brand-forest);margin-top:0.85rem;">$1</div>')
+      .replace(/^\*\s+(.+)$/gm, '• $1')
+      .replace(/^-\s+(.+)$/gm, '• $1');
+  }
 
   function scrollToBottom() {
     messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -56,11 +66,12 @@
     const div = document.createElement('article');
     div.className = 'ai-msg ai-msg-assistant';
 
-    const title = payload.title || 'إجابة رَفيف AI';
+    const isGemini = Boolean(payload.aiNarrative);
+    const title = isGemini ? 'رَفيف AI' : (payload.title || 'إجابة رَفيف AI');
     const localBadge = payload.localStatus ? `<span class="ai-local-badge">${esc(payload.localStatus)}</span>` : '';
     const mainText = payload.aiNarrative || payload.summary || payload.message || '';
 
-    const detailsHtml = Array.isArray(payload.details) && payload.details.length
+    const detailsHtml = !isGemini && Array.isArray(payload.details) && payload.details.length
       ? `<ul class="ai-ans-list">${payload.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`
       : '';
 
@@ -94,7 +105,7 @@
         <div class="ai-ans-title">${esc(title)}</div>
         ${localBadge}
       </div>
-      <div style="white-space:pre-line;color:var(--ink-primary);">${esc(mainText)}</div>
+      <div style="white-space:pre-line;color:var(--ink-primary);line-height:1.9;">${formatProse(mainText)}</div>
       ${detailsHtml}
       ${tableHtml}
       ${speciesHtml}
@@ -251,12 +262,15 @@
       const res = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q, mode: activeMode })
+        body: JSON.stringify({ question: q, mode: activeMode, history: chatHistory.slice(-8) })
       });
       const data = await res.json();
       if (!res.ok) {
         addAssistantCard({ title: 'تنبيه', summary: data.error || 'حدث خطأ أثناء معالجة السؤال.' });
       } else {
+        chatHistory.push({ role: 'user', text: q });
+        chatHistory.push({ role: 'model', text: data.aiNarrative || data.summary || data.title || '' });
+        if (chatHistory.length > 16) chatHistory = chatHistory.slice(-16);
         addAssistantCard(data);
       }
     } catch {
@@ -328,6 +342,7 @@
   clearAttachBtn.addEventListener('click', clearAttachment);
   newChatBtn.addEventListener('click', () => {
     clearAttachment();
+    chatHistory = [];
     addWelcome();
   });
 

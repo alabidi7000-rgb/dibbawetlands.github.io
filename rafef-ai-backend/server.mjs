@@ -417,23 +417,50 @@ function buildGroundedResponse(question, modeHint) {
   };
 }
 
-async function enhanceWithGemini(question, grounded) {
+async function enhanceWithGemini(question, grounded, history = []) {
   if (!GEMINI_API_KEY) return null;
-  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، المساعد العلمي الذكي لمنصة رَفيف دِبّا (ولاية دبا، سلطنة عُمان).
-قواعد إلزامية:
-- أجب بالعربية الفصحى العلمية الواضحة، واكتب الاسم العلمي باللاتينية والإنجليزي متى توفر.
-- اعتمد أولاً على السياق الموثّق من قاعدة بيانات رَفيف دِبّا المرفق أدناه.
-- ميّز دائماً بين: (مرصود في دبا) و(موثق في سلطنة عُمان) و(معلومة علمية عامة) و(غير متوفر في القاعدة الحالية).
-- ممنوع اختلاق مراجع أو بيانات رصد سنوية (2023-2026 غير محمّلة بعد).
-- أعد إجابة مركّزة ومنظمة في 3 إلى 6 نقاط علمية دقيقة.`;
+  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، المساعد العلمي الذكي المتخصص في الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان.
 
-  const prompt = `سؤال المستخدم: ${question}\n\nالسياق الموثّق المسترجع من قاعدة بيانات رَفيف دِبّا:\n${JSON.stringify({
+أسلوبك في الإجابة:
+- أجب بأسلوب محادثة طبيعي، سلس، وعلمي غني بالفائدة (مثل ChatGPT / Gemini) بلغة عربية فصحى واضحة وسهلة الفهم، وليس كمجرد نسخ لبطاقات جافة.
+- افهم سياق المحادثة السابقة بالكامل (فإذا قال المستخدم «معلومات عنها» أو «متى أراها؟» فافهم أنه يقصد الطائر أو الموضوع الذي دار عنه الحديث للتو).
+- اكتب الاسم العلمي باللاتينية والاسم الإنجليزي بجانب الاسم العربي عند ذكر أي نوع.
+- اعتمد أولاً على البيانات الموثّقة من قاعدة بيانات رَفيف دِبّا المرفقة في السياق، ويمكنك إثراء الإجابة بمعلومات علمية عامة دقيقة في علم الطيور وسلوكها وموائلها مع التمييز الصريح بين:
+  1) ما هو مرصود وموثّق في ولاية دبا (ضمن الـ 55 نوعاً الحالية).
+  2) ما هو معروف علمياً بشكل عام عن الطائر أو سلوكه أو بيئته.
+- ممنوع اختلاق مراجع أو أرقام رصد سنوية (سجلات 2023–2026 غير محمّلة بعد).
+- نظّم إجابتك بفقرات واضحة ونقاط مرقّمة أو عناوين فرعية مختصرة عند الحاجة.`;
+
+  // Build compact species summary for context (all 55 species names + residency so Gemini knows the full Dibba list!)
+  const dibbaListSummary = KB.species
+    .map((s) => `#${s.number} ${s.nameAr} (${s.scientific}): ${s.residency}`)
+    .join(' | ');
+
+  const contextMsg = `السياق الموثّق من قاعدة بيانات رَفيف دِبّا (55 نوعاً حالياً):
+- قائمة الأنواع الموثّقة في دبا: ${dibbaListSummary}
+- أقرب النتائج للسؤال الحالي: ${JSON.stringify({
     title: grounded.title,
     localStatus: grounded.localStatus,
     summary: grounded.summary,
     details: grounded.details,
     matchedSpecies: grounded.matchedSpecies.map((s) => `${s.nameAr} (${s.scientific})`)
-  }, null, 2)}`;
+  })}`;
+
+  const contents = [];
+  // Inject prior conversation turns (last 8 messages max)
+  if (Array.isArray(history)) {
+    for (const turn of history.slice(-8)) {
+      if (!turn || !turn.text) continue;
+      contents.push({
+        role: turn.role === 'model' ? 'model' : 'user',
+        parts: [{ text: String(turn.text).slice(0, 1500) }]
+      });
+    }
+  }
+  contents.push({
+    role: 'user',
+    parts: [{ text: `${question}\n\n[سياق مرجعي داخلي للنظام — لا تكرره حرفياً بل وظّفه في إجابة طبيعية مفيدة]\n${contextMsg}` }]
+  });
 
   const resp = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
@@ -442,8 +469,8 @@ async function enhanceWithGemini(question, grounded) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: sys }] },
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 900 }
+        contents,
+        generationConfig: { temperature: 0.35, maxOutputTokens: 1400 }
       })
     }
   );
@@ -591,16 +618,21 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && url.pathname === '/api/chat') {
-      const body = await readJsonBody(req, 64 * 1024);
+      const body = await readJsonBody(req, 128 * 1024);
       const question = String(body.question || '').trim().slice(0, 1200);
+      const history = Array.isArray(body.history) ? body.history : [];
       if (!question) {
         sendJson(res, 400, { error: 'يرجى كتابة سؤال علمي واضح.' }, origin);
         return;
       }
-      const grounded = buildGroundedResponse(question, body.mode || 'auto');
+      // If user asks a short follow-up like "معلومات عنها", also search previous user turn so RAG keeps context
+      const retrievalQuery = question.length < 28 && history.length
+        ? `${history.slice(-2).map((h) => h.text || '').join(' ')} ${question}`
+        : question;
+      const grounded = buildGroundedResponse(retrievalQuery, body.mode || 'auto');
       let llmText = null;
       try {
-        llmText = await enhanceWithGemini(question, grounded);
+        llmText = await enhanceWithGemini(question, grounded, history);
       } catch {
         llmText = null;
       }
