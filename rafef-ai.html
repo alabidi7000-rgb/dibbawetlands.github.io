@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261224q">
-  <link rel="stylesheet" href="assets/css/rafef-ai.css?v=20261224m">
+  <link rel="stylesheet" href="assets/css/rafef-ai.css?v=20261224t">
 </head>
 <body data-page="rafef-ai">
   <div id="rafefHeaderMount"></div>
@@ -35,7 +35,21 @@
           <h1 class="ai-hero-title">رَفيف AI</h1>
         </div>
       </div>
-      <button type="button" class="btn btn-ghost-light btn-sm" id="aiNewChatBtn">محادثة جديدة</button>
+      <div class="ai-hero-actions">
+        <div class="ai-history-wrap" id="aiHistoryWrap" style="display:none;">
+          <button type="button" class="btn btn-ghost-light btn-sm" id="aiHistoryToggle" aria-expanded="false" aria-controls="aiHistoryMenu">
+            المحادثات السابقة (<span id="aiHistoryCount">0</span>)
+          </button>
+          <div class="ai-history-menu" id="aiHistoryMenu" role="menu" aria-label="المحادثات المحفوظة على هذا الجهاز">
+            <div class="ai-history-head">
+              <span>الذاكرة المحفوظة على جهازك</span>
+              <button type="button" class="ai-history-clear" id="aiClearAllBtn">مسح الكل</button>
+            </div>
+            <div class="ai-history-list" id="aiHistoryList"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost-light btn-sm" id="aiNewChatBtn">+ محادثة جديدة</button>
+      </div>
     </div>
   </section>
 
@@ -79,7 +93,7 @@
 
   <script src="data.js?v=20261224s"></script>
   <script src="data/platform-data.js?v=20261224s"></script>
-  <script src="shared.js?v=20261224m"></script>
-  <script src="assets/js/rafef-ai.js?v=20261224m"></script>
+  <script src="shared.js?v=20261224t"></script>
+  <script src="assets/js/rafef-ai.js?v=20261224t"></script>
 </body>
 </html>
