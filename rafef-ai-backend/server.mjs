@@ -1,0 +1,643 @@
+/**
+ * RAFEF DIBBA AI ASSISTANT (رَفيف AI) — Cloud Run Backend API
+ * Zero-dependency Node.js 22 service:
+ * - Grounded Arabic RAG over RAFEF DIBBA verified knowledge-index.json (55 species, 5 comparisons, 5 habitats, 9 references)
+ * - Optional Gemini 2.5 Flash LLM & Multimodal Vision when GEMINI_API_KEY is set on server (never exposed to browser)
+ * - Real statistical analytics & CSV data endpoints
+ * - Rate limiting, CORS allowlist, strict MIME/size validation
+ */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PORT = Number(process.env.PORT || 8080);
+const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+
+const KB = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/knowledge-index.json'), 'utf8'));
+
+/* ---------------- Security: CORS & Rate Limiting ---------------- */
+const ALLOWED_ORIGINS = [
+  'https://dibbawetlands.github.io',
+  'https://alabidi7000-rgb.github.io'
+];
+
+function isOriginAllowed(origin) {
+  if (!origin) return true;
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return true;
+  if (/^https:\/\/[a-z0-9-]+\.(run\.app|cloud\.run)$/i.test(origin)) return true;
+  return false;
+}
+
+const rateBuckets = new Map();
+const RATE_LIMIT = 35; // requests per minute per IP
+const RATE_WINDOW_MS = 60_000;
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const rec = rateBuckets.get(ip) || { count: 0, resetAt: now + RATE_WINDOW_MS };
+  if (now > rec.resetAt) {
+    rec.count = 0;
+    rec.resetAt = now + RATE_WINDOW_MS;
+  }
+  rec.count += 1;
+  rateBuckets.set(ip, rec);
+  if (rateBuckets.size > 2000) rateBuckets.clear();
+  return rec.count <= RATE_LIMIT;
+}
+
+function sendJson(res, status, data, origin) {
+  const headers = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'X-Content-Type-Options': 'nosniff',
+    'Cache-Control': 'no-store'
+  };
+  if (origin && isOriginAllowed(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin;
+    headers['Vary'] = 'Origin';
+  }
+  res.writeHead(status, headers);
+  res.end(JSON.stringify(data));
+}
+
+function readJsonBody(req, maxBytes = 7 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > maxBytes) {
+        reject(Object.assign(new Error('Payload too large'), { statusCode: 413 }));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      try {
+        const raw = Buffer.concat(chunks).toString('utf8');
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch {
+        reject(Object.assign(new Error('Invalid JSON body'), { statusCode: 400 }));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+/* ---------------- Arabic Normalization & Retrieval ---------------- */
+function normalizeAr(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[^\p{L}\p{N}\s-]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const STOP_WORDS = new Set([
+  'ما', 'هي', 'هو', 'هل', 'في', 'من', 'عن', 'على', 'الى', 'مع', 'بين', 'هذا', 'هذه',
+  'التي', 'الذي', 'التي', 'ان', 'او', 'و', 'الفرق', 'مقارنه', 'قارن', 'طيور', 'طائر',
+  'دبا', 'ولايه', 'عمان', 'سلطنه', 'اعطني', 'اخبرني', 'اريد', 'كيف', 'متى', 'اين', 'كم',
+  'the', 'is', 'are', 'of', 'in', 'to', 'and', 'vs', 'compare', 'bird', 'birds', 'dibba'
+]);
+
+function searchSpecies(query, limit = 6) {
+  const qNorm = normalizeAr(query);
+  const tokens = qNorm.split(' ').filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
+  if (!tokens.length) return [];
+
+  const scored = KB.species.map((sp) => {
+    let score = 0;
+    const nameArN = normalizeAr(sp.nameAr);
+    const altN = normalizeAr(sp.altNames || '');
+    const sciN = normalizeAr(sp.scientific);
+    const enN = normalizeAr(sp.nameEn);
+    const famN = normalizeAr(sp.family);
+
+    if (qNorm.includes(nameArN) && nameArN.length >= 4) score += 25;
+    if (qNorm.includes(sciN)) score += 30;
+    if (qNorm.includes(enN)) score += 25;
+
+    for (const tok of tokens) {
+      if (nameArN.includes(tok)) score += 10;
+      else if (altN.includes(tok)) score += 8;
+      else if (sciN.includes(tok) || enN.includes(tok)) score += 9;
+      else if (famN.includes(tok)) score += 5;
+      else if (sp._search.includes(tok)) score += 2;
+    }
+    return { sp, score };
+  }).filter((x) => x.score > 0);
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((x) => x.sp);
+}
+
+function computeAnalytics() {
+  const totalSpecies = KB.species.length;
+  const withPlates = KB.species.filter((b) => Boolean(b.plate)).length;
+  const withAudio = KB.species.filter((b) => Boolean(b.audio)).length;
+
+  const byGroup = KB.groups.map((g) => ({
+    id: g.id,
+    label: g.label,
+    count: KB.species.filter((b) => b.group === g.id).length
+  }));
+
+  const iucnMap = {};
+  const familyMap = {};
+  const residencyMap = {};
+  const monthlyField = Array(12).fill(0);
+  const monthlyExpected = Array(12).fill(0);
+
+  for (const b of KB.species) {
+    const code = b.iucnCode || 'LC';
+    iucnMap[code] = (iucnMap[code] || 0) + 1;
+    const fam = b.family || 'غير محدد';
+    familyMap[fam] = (familyMap[fam] || 0) + 1;
+    const st = b.statusKey || 'other';
+    residencyMap[st] = (residencyMap[st] || 0) + 1;
+    (b.months || []).forEach((v, idx) => {
+      if (v === 2) monthlyField[idx] += 1;
+      else if (v === 1) monthlyExpected[idx] += 1;
+    });
+  }
+
+  const topFamilies = Object.entries(familyMap)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8)
+    .map(([family, count]) => ({ family, count }));
+
+  const threatened = KB.species
+    .filter((b) => ['nt', 'vu', 'en', 'cr'].includes(b.iucnLevel))
+    .map((b) => ({ id: b.id, number: b.number, nameAr: b.nameAr, scientific: b.scientific, iucnCode: b.iucnCode, iucnLabel: b.iucnLabel }));
+
+  return {
+    updatedAt: KB.generatedAt,
+    source: 'قاعدة بيانات رَفيف دِبّا (data.js)',
+    totalSpecies,
+    withPlates,
+    withAudio,
+    byGroup,
+    iucn: iucnMap,
+    threatened,
+    residency: residencyMap,
+    topFamilies,
+    monthly: KB.monthsAr.map((m, i) => ({
+      month: m,
+      fieldRecordsSpecies: monthlyField[i],
+      expectedSpecies: monthlyExpected[i]
+    })),
+    annualArchive: KB.observationsArchive
+  };
+}
+
+function pickRefs(ids) {
+  return ids.map((id) => KB.references.find((r) => r.id === id)).filter(Boolean);
+}
+
+function classifyDomain(qNorm) {
+  if (/(2023|2024|2025|2026|احصا|عدد الانواع|عدد الافراد|سجلات الرصد|تحليل بيانات|الاكثر تسجيلا|موسميه التواجد)/.test(qNorm)) return 'analytics';
+  if (/(فرق|قارن|مقارن|مقابل|يشبه|تمييز|شبه)/.test(qNorm)) return 'comparison';
+  if (/(موئل|موائل|قرم|خور|اخوار|شاطئ|سبخ|طين|رطب|بحر|تهديد|حمايه البيئ|لافقار|قشري)/.test(qNorm)) return 'habitats';
+  if (/(صوت|نداء|تغريد|تسجيل|اصوات)/.test(qNorm)) return 'audio';
+  if (/(اختبار|سؤال|غريب|حقيقه|منقار|ارجل|اجنح|تعليم|طلاب|بسط)/.test(qNorm)) return 'educational';
+  if (/(دليل|كتاب|اصدار|صفحه|مرجع|مراجع)/.test(qNorm)) return 'guide_search';
+  return 'species';
+}
+
+/* ---------------- Grounded RAG Responder (Deterministic + Optional Gemini) ---------------- */
+function buildGroundedResponse(question, modeHint) {
+  const qNorm = normalizeAr(question);
+  const domain = modeHint && modeHint !== 'auto' ? modeHint : classifyDomain(qNorm);
+  const matched = searchSpecies(question, 6);
+  const analytics = computeAnalytics();
+
+  // 1. Comparison intent
+  if (domain === 'comparison') {
+    const matchedComp = KB.comparisons.find((c) => {
+      const spA = KB.species.find((s) => s.id === c.speciesA);
+      const spB = KB.species.find((s) => s.id === c.speciesB);
+      const hitA = spA && (qNorm.includes(normalizeAr(spA.nameAr)) || matched.some((m) => m.id === spA.id));
+      const hitB = spB && (qNorm.includes(normalizeAr(spB.nameAr)) || matched.some((m) => m.id === spB.id));
+      return hitA && hitB;
+    });
+
+    if (matchedComp) {
+      const a = KB.species.find((s) => s.id === matchedComp.speciesA);
+      const b = KB.species.find((s) => s.id === matchedComp.speciesB);
+      return {
+        domain: 'comparison',
+        title: matchedComp.title,
+        localStatus: 'مرصود وموثق في دليل رَفيف دِبّا',
+        summary: matchedComp.guideText,
+        details: [
+          `الفروق السريعة من بطاقة «يشبه ماذا؟»: ${matchedComp.summary}`,
+          `يمكنك معاينة الصور المتجاورة ولوحات التعرف مباشرةً في صفحة المقارنات العلمية.`
+        ],
+        table: {
+          headers: ['المعيار', `${a.nameAr} (${a.scientific})`, `${b.nameAr} (${b.scientific})`],
+          rows: [
+            ['الطول', a.length, b.length],
+            ['الفصيلة', a.family, b.family],
+            ['حالة التواجد في دبا', a.residency, b.residency],
+            ['حالة الحفظ (IUCN)', `${a.iucnLabel} (${a.iucnCode})`, `${b.iucnLabel} (${b.iucnCode})`],
+            ['الغذاء', a.diet, b.diet]
+          ]
+        },
+        matchedSpecies: [a, b].map((s) => ({ id: s.id, number: s.number, nameAr: s.nameAr, nameEn: s.nameEn, scientific: s.scientific, photo: s.photo })),
+        references: pickRefs(['rafef-dibba-guide', 'avilist', 'cornell']),
+        updatedAt: KB.generatedAt
+      };
+    }
+
+    if (matched.length >= 2) {
+      const [a, b] = matched;
+      return {
+        domain: 'comparison',
+        title: `مقارنة علمية: ${a.nameAr} مقابل ${b.nameAr}`,
+        localStatus: 'مقارنة مستخلصة من قاعدة بيانات رَفيف دِبّا',
+        summary: `فيما يلي أبرز الفروق الموثّقة بين ${a.nameAr} (${a.scientific}) و${b.nameAr} (${b.scientific}) وفق بيانات رَفيف دِبّا.`,
+        details: [
+          `${a.nameAr}: ${a.description}`,
+          `${b.nameAr}: ${b.description}`
+        ],
+        table: {
+          headers: ['المعيار', `${a.nameAr} (#${a.number})`, `${b.nameAr} (#${b.number})`],
+          rows: [
+            ['الاسم العلمي', a.scientific, b.scientific],
+            ['الطول', a.length, b.length],
+            ['الفصيلة', a.family, b.family],
+            ['حالة التواجد في دبا', a.residency, b.residency],
+            ['حالة الحفظ (IUCN)', `${a.iucnLabel} (${a.iucnCode})`, `${b.iucnLabel} (${b.iucnCode})`],
+            ['الغذاء', a.diet, b.diet]
+          ]
+        },
+        matchedSpecies: [a, b].map((s) => ({ id: s.id, number: s.number, nameAr: s.nameAr, nameEn: s.nameEn, scientific: s.scientific, photo: s.photo })),
+        references: pickRefs(['rafef-dibba-guide', 'avilist', 'birdlife']),
+        updatedAt: KB.generatedAt
+      };
+    }
+  }
+
+  // 2. Analytics & monitoring data intent
+  if (domain === 'analytics') {
+    const asksYears = /(2023|2024|2025|2026|سنو|سنه|افراد|مشاهد)/.test(qNorm);
+    const details = [
+      `إجمالي الأنواع الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا: ${analytics.totalSpecies} نوعاً موزّعة على 3 مجموعات (البلشونات: 10، الخواضة الساحلية: 32، الطيور البحرية والنوارس والخراشن: 13).`,
+      `الأنواع القريبة أو المعرضة للخطر عالمياً (NT / VU) ضمن القائمة الحالية: ${analytics.threatened.length} أنواع (${analytics.threatened.map((t) => `${t.nameAr} [${t.iucnCode}]`).join('، ')}).`,
+      `ملاحظة منهجية: يفرّق النظام بدقة بين «عدد الأنواع» (التنوع النوعي) و«عدد الأفراد» (الوفرة العددية) و«عدد المشاهدات» (تكرار الرصد).`
+    ];
+    if (asksYears) {
+      details.push(`قيود البيانات السنوية: ${analytics.annualArchive.noteAr}`);
+    }
+    return {
+      domain: 'analytics',
+      title: 'تحليل بيانات قاعدة رَفيف دِبّا',
+      localStatus: 'بيانات فعلية من قاعدة رَفيف دِبّا (بدون تقديرات افتراضية)',
+      summary: `تضم قاعدة بيانات رَفيف دِبّا حالياً ${analytics.totalSpecies} نوعاً موثقاً، منها ${analytics.withPlates} لوحة تعرف و${analytics.withAudio} تسجيلاً صوتياً موثقاً.`,
+      details,
+      table: {
+        headers: ['المجموعة', 'عدد الأنواع الموثّقة'],
+        rows: analytics.byGroup.map((g) => [g.label, String(g.count)])
+      },
+      matchedSpecies: [],
+      references: pickRefs(['rafef-dibba-guide', 'iucn', 'oman-birds', 'ebird']),
+      updatedAt: KB.generatedAt
+    };
+  }
+
+  // 3. Habitats & biodiversity intent
+  if (domain === 'habitats') {
+    return {
+      domain: 'habitats',
+      title: 'الموائل الساحلية والأراضي الرطبة في ولاية دبا',
+      localStatus: 'موثّق ضمن بيئات ولاية دبا + مرجع رامسار',
+      summary: 'تتنوّع بيئات دبا الساحلية بين الأخوار الهادئة وأشجار القرم والمسطحات المدّية والطينية وتجمعات المياه المعالجة والسدود والحواف الصخرية المطلة على بحر عُمان.',
+      details: KB.habitats.map((h) => `${h.title}: ${h.desc}`),
+      matchedSpecies: matched.slice(0, 4).map((s) => ({ id: s.id, number: s.number, nameAr: s.nameAr, nameEn: s.nameEn, scientific: s.scientific, photo: s.photo })),
+      references: pickRefs(['rafef-dibba-guide', 'ramsar', 'birdlife']),
+      updatedAt: KB.generatedAt
+    };
+  }
+
+  // 4. Audio intent
+  if (domain === 'audio') {
+    const sp = matched[0];
+    if (sp) {
+      return {
+        domain: 'audio',
+        title: `التسجيل الصوتي الموثّق: ${sp.nameAr} (${sp.scientific})`,
+        localStatus: 'تسجيل مرجعي موثّق في مكتبة رَفيف دِبّا',
+        summary: `يتوفر تسجيل صوتي موثّق لـ ${sp.nameAr} في مكتبة الأصوات بمرجع ${sp.audioCredit || 'Xeno-canto'}.`,
+        details: [
+          `المسجِّل: ${sp.audioRecordist || 'غير محدد'} · الرخصة: ${sp.audioLicense || 'CC'}`,
+          `للاستماع المباشر أو مقارنة التسجيلات، افتح صفحة النوع أو مكتبة الأصوات.`
+        ],
+        matchedSpecies: [{ id: sp.id, number: sp.number, nameAr: sp.nameAr, nameEn: sp.nameEn, scientific: sp.scientific, photo: sp.photo, audio: sp.audio }],
+        references: pickRefs(['rafef-dibba-guide', 'xeno-canto', 'cornell']),
+        updatedAt: KB.generatedAt
+      };
+    }
+    return {
+      domain: 'audio',
+      title: 'مكتبة الأصوات والنداءات الموثّقة في رَفيف دِبّا',
+      localStatus: '55 تسجيلاً موثّقاً من Xeno-canto',
+      summary: 'تضم المنصة 55 تسجيلاً صوتياً موثّقاً ومطابقاً للاسم العلمي لكل نوع، مع كامل بيانات المسجِّلين وتراخيص المشاع الإبداعي.',
+      details: [
+        'يمكنك رفع ملف صوتي عبر زر الصوت للتحقق من الجاهزية، أو البحث باسم أي طائر لعرض تسجيله المرجعي الموثّق.'
+      ],
+      matchedSpecies: [],
+      references: pickRefs(['rafef-dibba-guide', 'xeno-canto', 'cornell']),
+      updatedAt: KB.generatedAt
+    };
+  }
+
+  // 5. Educational / Fun Facts intent
+  if (domain === 'educational') {
+    const sample = matched.length ? matched.slice(0, 3) : KB.species.filter((b) => b.funFact).slice(0, 3);
+    return {
+      domain: 'educational',
+      title: 'المساعد التعليمي والتوعوي — حقائق علمية من طيور دبا',
+      localStatus: 'مادة علمية مبسّطة من دليل رَفيف دِبّا',
+      summary: 'إليك مختارات علمية مبسّطة من سلوك وتكيّفات الطيور الموثّقة في سواحل وأراضي دبا الرطبة:',
+      details: sample.map((s) => `${s.nameAr} (${s.scientific}): ${s.funFact || s.description}`),
+      matchedSpecies: sample.map((s) => ({ id: s.id, number: s.number, nameAr: s.nameAr, nameEn: s.nameEn, scientific: s.scientific, photo: s.photo })),
+      references: pickRefs(['rafef-dibba-guide', 'cornell', 'ramsar']),
+      updatedAt: KB.generatedAt
+    };
+  }
+
+  // 6. Specific species match
+  if (matched.length > 0) {
+    const sp = matched[0];
+    const fieldMonths = (sp.months || []).map((v, i) => (v === 2 ? KB.monthsAr[i] : null)).filter(Boolean);
+    const expectedMonths = (sp.months || []).map((v, i) => (v === 1 ? KB.monthsAr[i] : null)).filter(Boolean);
+    const grp = KB.groups.find((g) => g.id === sp.group);
+
+    return {
+      domain: 'species',
+      title: `${sp.nameAr} — ${sp.nameEn} (${sp.scientific})`,
+      localStatus: 'مرصود وموثّق في قاعدة بيانات رَفيف دِبّا',
+      summary: sp.description,
+      details: [
+        `التصنيف المحلي: ${grp ? grp.label : 'الطيور'} · الفصيلة: ${sp.family} · الطول: ${sp.length}`,
+        `حالة الحفظ العالمية (IUCN): ${sp.iucnLabel} (${sp.iucnCode}) · الاتجاه العالمي: ${sp.trend}`,
+        `حالة التواجد في دبا: ${sp.residency}`,
+        `أشهر السجل الميداني (${fieldMonths.length}): ${fieldMonths.length ? fieldMonths.join('، ') : 'لا يوجد شهر مسجّل ميدانياً بعد'}`,
+        expectedMonths.length ? `أشهر الوجود المتوقع (${expectedMonths.length}): ${expectedMonths.join('، ')}` : null,
+        `الغذاء: ${sp.diet}`,
+        sp.funFact ? `لقطة لافتة: ${sp.funFact}` : null
+      ].filter(Boolean),
+      matchedSpecies: matched.slice(0, 3).map((s) => ({ id: s.id, number: s.number, nameAr: s.nameAr, nameEn: s.nameEn, scientific: s.scientific, photo: s.photo })),
+      references: pickRefs(['rafef-dibba-guide', 'avilist', 'iucn', 'birdlife', 'oman-birds']),
+      updatedAt: KB.generatedAt
+    };
+  }
+
+  // 7. Not found in current 55-species database — honest anti-hallucination response!
+  return {
+    domain: 'general',
+    title: 'نتيجة البحث في قاعدة معرفة رَفيف دِبّا',
+    localStatus: 'غير متوفر في قاعدة البيانات الحالية (55 نوعاً)',
+    summary: 'لم يُعثر على تطابق مباشر لهذا الاستعلام ضمن الأنواع الـ 55 الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا (البلشونات 1–10، الخواضة الساحلية 32–63، الطيور البحرية والنوارس والخراشن 64–76).',
+    details: [
+      'التزاماً بقواعد الدقة العلمية، لا يُنشئ رَفيف AI سجلات رصد أو معلومات غير موثّقة.',
+      'يمكنك تجربة البحث بالاسم العربي أو الإنجليزي أو العلمي (مثل: بلشون الصخر، أبو المغازل، خرشنة متوجة، Ardea cinerea)، أو استعراض المراجع العلمية المعتمدة أدناه للتحقق على مستوى سلطنة عُمان والعالم.'
+    ],
+    matchedSpecies: [],
+    references: pickRefs(['rafef-dibba-guide', 'oman-birds', 'avilist', 'iucn', 'ebird']),
+    updatedAt: KB.generatedAt
+  };
+}
+
+async function enhanceWithGemini(question, grounded) {
+  if (!GEMINI_API_KEY) return null;
+  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، المساعد العلمي الذكي لمنصة رَفيف دِبّا (ولاية دبا، سلطنة عُمان).
+قواعد إلزامية:
+- أجب بالعربية الفصحى العلمية الواضحة، واكتب الاسم العلمي باللاتينية والإنجليزي متى توفر.
+- اعتمد أولاً على السياق الموثّق من قاعدة بيانات رَفيف دِبّا المرفق أدناه.
+- ميّز دائماً بين: (مرصود في دبا) و(موثق في سلطنة عُمان) و(معلومة علمية عامة) و(غير متوفر في القاعدة الحالية).
+- ممنوع اختلاق مراجع أو بيانات رصد سنوية (2023-2026 غير محمّلة بعد).
+- أعد إجابة مركّزة ومنظمة في 3 إلى 6 نقاط علمية دقيقة.`;
+
+  const prompt = `سؤال المستخدم: ${question}\n\nالسياق الموثّق المسترجع من قاعدة بيانات رَفيف دِبّا:\n${JSON.stringify({
+    title: grounded.title,
+    localStatus: grounded.localStatus,
+    summary: grounded.summary,
+    details: grounded.details,
+    matchedSpecies: grounded.matchedSpecies.map((s) => `${s.nameAr} (${s.scientific})`)
+  }, null, 2)}`;
+
+  const resp = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sys }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.2, maxOutputTokens: 900 }
+      })
+    }
+  );
+  if (!resp.ok) return null;
+  const data = await resp.json();
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  return text ? text.trim() : null;
+}
+
+async function handleImageIdentify(body) {
+  const { imageBase64, mimeType, notes } = body || {};
+  const allowedMimes = ['image/jpeg', 'image/png', 'image/webp'];
+  if (!imageBase64 || !allowedMimes.includes(mimeType)) {
+    return { status: 400, payload: { error: 'يرجى رفع صورة صالحة بصيغة JPG أو PNG أو WEBP.' } };
+  }
+  const approxBytes = Math.ceil((imageBase64.length * 3) / 4);
+  if (approxBytes > 5 * 1024 * 1024) {
+    return { status: 413, payload: { error: 'حجم الصورة يتجاوز الحد المسموح به (5 ميجابايت).' } };
+  }
+
+  if (!GEMINI_API_KEY) {
+    return {
+      status: 200,
+      payload: {
+        status: 'vision_api_key_required',
+        title: 'خدمة التعرف البصري على الصور جاهزة وبانتظار ربط مفتاح نموذج الرؤية',
+        message: 'تم استلام الصورة والتحقق من صيغتها وحجمها بنجاح، لكن نموذج الرؤية الحاسوبية متعدد الوسائط (Gemini Vision) غير مفعّل بعد على الخادم لحين إضافة مفتاح GEMINI_API_KEY الآمن على Cloud Run. التزاماً بقواعد الدقة العلمية، لا يُخمّن النظام نوع الطائر دون نموذج رؤية مفعّل.',
+        disclaimer: 'تنبيه علمي: حتى بعد تفعيل الرؤية الحاسوبية، يُعد التعرف البصري مساعدة مبدئية ولا يُعتبر سجل رصد ميداني مؤكداً في دبا إلا بعد مراجعة المختص.',
+        references: pickRefs(['rafef-dibba-guide', 'cornell', 'avilist'])
+      }
+    };
+  }
+
+  const visionPrompt = `حلّل صورة الطائر المرفقة بدقة علمية لمتخصصي طيور السواحل والأراضي الرطبة في سلطنة عُمان (دبا).
+ملاحظات المستخدم: ${notes || 'لا توجد'}.
+أجب بصيغة JSON صالحة فقط بدون markdown وفق المفاتيح:
+{
+  "canIdentify": true/false,
+  "nameAr": "...",
+  "nameEn": "...",
+  "scientific": "...",
+  "family": "...",
+  "confidence": "مرتفعة / متوسطة / منخفضة",
+  "diagnosticMarks": ["..."],
+  "similarSpecies": ["..."],
+  "distinctionNotes": "...",
+  "photoQualityNote": "..."
+}
+إذا كانت الصورة غير واضحة أو غير كافية، اجعل canIdentify=false واطلب صورة أوضح أو زاوية إضافية ولا تجزم بالنوع.`;
+
+  const resp = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          role: 'user',
+          parts: [
+            { text: visionPrompt },
+            { inlineData: { mimeType, data: imageBase64 } }
+          ]
+        }],
+        generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+      })
+    }
+  );
+
+  if (!resp.ok) {
+    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة الرؤية الحاسوبية حالياً.' } };
+  }
+  const raw = await resp.json();
+  const txt = raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+  let parsed = {};
+  try { parsed = JSON.parse(txt); } catch { parsed = { canIdentify: false, photoQualityNote: txt }; }
+
+  // Cross-check against RAFEF DIBBA verified 55-species DB
+  const localHit = parsed.scientific
+    ? KB.species.find((s) => normalizeAr(s.scientific) === normalizeAr(parsed.scientific))
+    : null;
+
+  return {
+    status: 200,
+    payload: {
+      status: 'identified',
+      result: parsed,
+      localDatabaseStatus: localHit
+        ? { recordedInDibba: true, id: localHit.id, number: localHit.number, nameAr: localHit.nameAr, residency: localHit.residency }
+        : { recordedInDibba: false, note: 'النوع المقترح غير مدرج ضمن الأنواع الـ 55 الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا.' },
+      disclaimer: 'تنبيه علمي إلزامي: التعرف البصري بالذكاء الاصطناعي هو اقتراح تشخيصي مبدئي فقط، ولا يُعد سجل رصد ميداني مؤكداً في دبا.',
+      references: pickRefs(['rafef-dibba-guide', 'avilist', 'cornell', 'oman-birds'])
+    }
+  };
+}
+
+/* ---------------- HTTP Server ---------------- */
+const server = http.createServer(async (req, res) => {
+  const origin = req.headers.origin || '';
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').toString().split(',')[0].trim();
+
+  if (req.method === 'OPTIONS') {
+    const h = {
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '86400'
+    };
+    if (origin && isOriginAllowed(origin)) h['Access-Control-Allow-Origin'] = origin;
+    res.writeHead(204, h);
+    res.end();
+    return;
+  }
+
+  if (!checkRateLimit(ip)) {
+    sendJson(res, 429, { error: 'تم تجاوز حد الطلبات المسموح به مؤقتاً. يرجى المحاولة بعد دقيقة.' }, origin);
+    return;
+  }
+
+  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+
+  try {
+    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/api/health')) {
+      sendJson(res, 200, {
+        service: 'RAFEF DIBBA AI ASSISTANT (رَفيف AI)',
+        status: 'ok',
+        speciesCount: KB.species.length,
+        comparisonsCount: KB.comparisons.length,
+        referencesCount: KB.references.length,
+        geminiConfigured: Boolean(GEMINI_API_KEY),
+        visionReady: Boolean(GEMINI_API_KEY),
+        audioClassifierReady: false,
+        annualArchiveLoaded: KB.observationsArchive.records.length > 0,
+        updatedAt: KB.generatedAt
+      }, origin);
+      return;
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/analytics') {
+      sendJson(res, 200, computeAnalytics(), origin);
+      return;
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/references') {
+      sendJson(res, 200, { updatedAt: KB.generatedAt, references: KB.references }, origin);
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/chat') {
+      const body = await readJsonBody(req, 64 * 1024);
+      const question = String(body.question || '').trim().slice(0, 1200);
+      if (!question) {
+        sendJson(res, 400, { error: 'يرجى كتابة سؤال علمي واضح.' }, origin);
+        return;
+      }
+      const grounded = buildGroundedResponse(question, body.mode || 'auto');
+      let llmText = null;
+      try {
+        llmText = await enhanceWithGemini(question, grounded);
+      } catch {
+        llmText = null;
+      }
+      sendJson(res, 200, {
+        ...grounded,
+        aiNarrative: llmText,
+        engineMode: llmText ? 'gemini_rag' : 'grounded_local_rag'
+      }, origin);
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/identify-image') {
+      const body = await readJsonBody(req, 7 * 1024 * 1024);
+      const out = await handleImageIdentify(body);
+      sendJson(res, out.status, out.payload, origin);
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/analyze-audio') {
+      const body = await readJsonBody(req, 1024 * 1024);
+      sendJson(res, 200, {
+        status: 'audio_model_pending',
+        title: 'تحليل الأصوات والنداءات — البنية جاهزة',
+        message: 'تم استقبال بيانات التسجيل بنجاح. التزاماً بقواعد الدقة العلمية، لا يُصدر النظام تحديداً صوتياً مؤكداً قبل ربط نموذج تصنيف صوتي متخصص (مثل BirdNET أو نموذج صوتي معتمد) وفحص جودة التسجيل وخلوّه من الأصوات المتداخلة.',
+        fileName: String(body.fileName || '').slice(0, 120),
+        availableReferenceCalls: KB.species.filter((s) => Boolean(s.audio)).length,
+        references: pickRefs(['rafef-dibba-guide', 'xeno-canto', 'cornell'])
+      }, origin);
+      return;
+    }
+
+    sendJson(res, 404, { error: 'Endpoint not found' }, origin);
+  } catch (err) {
+    sendJson(res, err.statusCode || 500, { error: err.message || 'Internal server error' }, origin);
+  }
+});
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`RAFEF AI Backend listening on :${PORT} (species=${KB.species.length}, gemini=${Boolean(GEMINI_API_KEY)})`);
+});

@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-24",
+  "sources": [
+    {
+      "id": "rafef-dibba-guide",
+      "nameAr": "قاعدة بيانات ودليل رَفيف دِبّا (الطيور الساحلية والأراضي الرطبة بولاية دبا)",
+      "nameEn": "RAFEF DIBBA — Dibba Coastal & Wetland Birds Guide",
+      "domain": "التوثيق الميداني المحلي لولاية دبا",
+      "url": "https://dibbawetlands.github.io/",
+      "tier": "local_verified",
+      "integrationStatus": "connected_indexed",
+      "license": "حقوق المادة العلمية محفوظة لمشروع رَفيف دِبّا — إعداد: علي العبيدي، إشراف مركز دبا – إدارة البيئة بمحافظة مسندم",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "avilist",
+      "nameAr": "قائمة AviList العالمية لتصنيف الطيور",
+      "nameEn": "AviList Global Avian Checklist",
+      "domain": "التصنيف والأسماء العلمية المعتمدة",
+      "url": "https://www.avilist.org/",
+      "tier": "global_taxonomy",
+      "integrationStatus": "reference_link_ready",
+      "license": "مرجع تصنيفي عالمي معتمد",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "birdlife",
+      "nameAr": "منظمة حياة الطيور الدولية (BirdLife International DataZone)",
+      "nameEn": "BirdLife International DataZone",
+      "domain": "معلومات الأنواع والتوزيع وحالة الحماية",
+      "url": "https://datazone.birdlife.org/",
+      "tier": "global_conservation",
+      "integrationStatus": "reference_link_ready",
+      "license": "حقوق البيانات محفوظة لـ BirdLife International",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "iucn",
+      "nameAr": "القائمة الحمراء للاتحاد الدولي لصون الطبيعة (IUCN Red List)",
+      "nameEn": "IUCN Red List of Threatened Species",
+      "domain": "حالة التهديد والاتجاه العالمي للأنواع",
+      "url": "https://www.iucnredlist.org/",
+      "tier": "global_conservation",
+      "integrationStatus": "api_key_optional",
+      "license": "يتطلب الربط الحي مفتاح IUCN Red List API v4",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "oman-birds",
+      "nameAr": "قاعدة بيانات طيور عُمان (جمعية البيئة / GCT)",
+      "nameEn": "Oman Bird Database (birds.gct.om)",
+      "domain": "المعلومات الوطنية وسجلات طيور سلطنة عُمان",
+      "url": "https://birds.gct.om/",
+      "tier": "national_oman",
+      "integrationStatus": "reference_link_ready",
+      "license": "المرجع الوطني للطيور في سلطنة عُمان",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "cornell",
+      "nameAr": "مختبر كورنيل لعلم الطيور (Cornell Lab of Ornithology)",
+      "nameEn": "Cornell Lab of Ornithology",
+      "domain": "السلوك والتغذية والتعريف والأصوات",
+      "url": "https://www.birds.cornell.edu/home/",
+      "tier": "global_ornithology",
+      "integrationStatus": "reference_link_ready",
+      "license": "حقوق المحتوى العلمي محفوظة لـ Cornell Lab of Ornithology",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "ebird",
+      "nameAr": "منصة eBird لبيانات مشاهدات الطيور",
+      "nameEn": "eBird",
+      "domain": "بيانات المشاهدات المساندة والتوزيع الموسمي",
+      "url": "https://ebird.org/",
+      "tier": "global_observations",
+      "integrationStatus": "api_key_optional",
+      "license": "يتطلب الربط الحي مفتاح eBird API 2.0",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "ramsar",
+      "nameAr": "اتفاقية رامسار للأراضي الرطبة (Ramsar)",
+      "nameEn": "Convention on Wetlands (Ramsar)",
+      "domain": "الأراضي الرطبة وحمايتها والتنوع الأحيائي الساحلي",
+      "url": "https://www.ramsar.org/",
+      "tier": "wetlands_ecology",
+      "integrationStatus": "reference_link_ready",
+      "license": "مرجع دولي لصون الأراضي الرطبة",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "xeno-canto",
+      "nameAr": "أرشيف Xeno-canto لأصوات الطيور",
+      "nameEn": "Xeno-canto Bird Sounds Archive",
+      "domain": "التسجيلات الصوتية الموثّقة بتراخيص المشاع الإبداعي",
+      "url": "https://xeno-canto.org/",
+      "tier": "audio_verified",
+      "integrationStatus": "connected_indexed",
+      "license": "تراخيص Creative Commons مبيّنة لكل تسجيل",
+      "checkedAt": "2026-12-24"
+    }
+  ]
+}
