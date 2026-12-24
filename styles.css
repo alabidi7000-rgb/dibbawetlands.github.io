@@ -2495,3 +2495,218 @@ select.form-control {
 .group-tab-btn.active .group-tab-count {
   background-color: rgba(255, 255, 255, 0.22);
 }
+
+/* ==========================================================================
+   Fullscreen Image & Scientific Plate Lightbox Controls
+   ========================================================================== */
+
+.card-fullscreen-btn {
+  position: absolute;
+  bottom: 0.65rem;
+  inset-inline-end: 0.65rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(21, 37, 39, 0.82);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-fullscreen-btn:hover {
+  background-color: var(--accent-khor);
+  transform: scale(1.08);
+}
+
+.modal-media-stage {
+  position: relative;
+}
+
+.modal-media-stage img {
+  cursor: zoom-in;
+}
+
+.modal-fullscreen-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  background-color: rgba(21, 37, 39, 0.88);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-fullscreen-btn:hover {
+  background-color: var(--accent-khor);
+  transform: translateY(-1px);
+}
+
+/* Fullscreen Lightbox Overlay */
+.media-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  background-color: rgba(11, 20, 22, 0.96);
+  display: none;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+}
+
+.media-lightbox.open {
+  display: flex;
+}
+
+.lightbox-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1.15rem;
+  background-color: rgba(18, 32, 35, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F6F3EC;
+  flex-shrink: 0;
+}
+
+.lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.lightbox-meta strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #FFFFFF;
+}
+
+.lightbox-meta .latin-name {
+  font-size: 0.84rem;
+  color: #C7D4D6;
+}
+
+.lightbox-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lightbox-view-toggle {
+  display: inline-flex;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lightbox-tab {
+  padding: 0.34rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #D2DCDF;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-tab.active {
+  background-color: var(--accent-khor);
+  color: #FFFFFF;
+}
+
+.lightbox-tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background-color 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-btn.active {
+  background-color: var(--accent-ochre);
+  border-color: var(--accent-ochre);
+}
+
+.lightbox-close {
+  padding: 0.38rem 0.55rem;
+}
+
+.lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2.5vw, 1.75rem);
+  cursor: zoom-in;
+}
+
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s var(--ease-calm);
+}
+
+.lightbox-stage img.is-plate {
+  background-color: #FFFFFF;
+  padding: 0.75rem;
+}
+
+.lightbox-stage.zoomed {
+  display: block;
+  text-align: center;
+  cursor: zoom-out;
+}
+
+.lightbox-stage.zoomed img {
+  max-width: none;
+  max-height: none;
+  width: min(175vw, 1500px);
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (max-width: 680px) {
+  .lightbox-topbar {
+    padding: 0.65rem 0.85rem;
+  }
+  .lightbox-meta strong {
+    font-size: 1.08rem;
+  }
+}

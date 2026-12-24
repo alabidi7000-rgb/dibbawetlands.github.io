@@ -347,6 +347,11 @@
               <span>صوت</span>
             </button>
           ` : ''}
+          <button type="button" class="card-fullscreen-btn" data-fullscreen-id="${escapeHtml(bird.id)}" title="عرض صورة ${escapeHtml(bird.nameAr)} بملء الشاشة" aria-label="عرض صورة ${escapeHtml(bird.nameAr)} بملء الشاشة">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+          </button>
           <button type="button" class="bird-plate-trigger" data-open-id="${escapeHtml(bird.id)}" aria-label="عرض بطاقة ${escapeHtml(bird.nameAr)}">
             <img src="${escapeHtml(bird.photo)}" alt="${escapeHtml(bird.nameAr)} (${escapeHtml(bird.scientific)})" ${idx >= 6 ? 'loading="lazy"' : ''}>
           </button>
@@ -475,6 +480,14 @@
       return;
     }
 
+    const fsBtn = e.target.closest('.card-fullscreen-btn');
+    if (fsBtn) {
+      e.stopPropagation();
+      const bird = GUIDE_BIRDS.find((b) => b.id === fsBtn.dataset.fullscreenId);
+      if (bird) openLightbox(bird, 'photo');
+      return;
+    }
+
     const trigger = e.target.closest('[data-open-id]');
     if (!trigger) return;
     const bird = GUIDE_BIRDS.find((b) => b.id === trigger.dataset.openId);
@@ -591,7 +604,14 @@
     const dietSec = document.getElementById('modalDietSection');
     const dietContainer = document.getElementById('modalDiet');
     if (bird.diet) {
-      const matched = dietRegistry.filter((item) => bird.diet.includes(item.key));
+      let remDiet = bird.diet;
+      const matched = [];
+      dietRegistry.forEach((item) => {
+        if (remDiet.includes(item.key)) {
+          matched.push(item);
+          remDiet = remDiet.replaceAll(item.key, '');
+        }
+      });
       if (matched.length) {
         dietContainer.innerHTML = matched.map((item) => `
           <div class="diet-icon-card">
@@ -668,7 +688,106 @@
   speciesModal.addEventListener('click', (e) => {
     if (e.target === speciesModal) closeSpeciesModal();
   });
+  /* Fullscreen Media Lightbox */
+  const mediaLightbox = document.getElementById('mediaLightbox');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxSub = document.getElementById('lightboxSub');
+  const lightboxPhotoBtn = document.getElementById('lightboxPhotoBtn');
+  const lightboxPlateBtn = document.getElementById('lightboxPlateBtn');
+  const lightboxZoomBtn = document.getElementById('lightboxZoomBtn');
+  const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+  const lightboxStage = document.getElementById('lightboxStage');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const modalFullscreenBtn = document.getElementById('modalFullscreenBtn');
+
+  let lightboxBird = null;
+  let lightboxView = 'photo';
+  let lightboxZoomed = false;
+
+  function setLightboxZoom(zoomed) {
+    lightboxZoomed = Boolean(zoomed);
+    if (!lightboxStage || !lightboxZoomBtn) return;
+    lightboxStage.classList.toggle('zoomed', lightboxZoomed);
+    lightboxZoomBtn.classList.toggle('active', lightboxZoomed);
+    lightboxZoomBtn.setAttribute('aria-pressed', String(lightboxZoomed));
+    const lbl = lightboxZoomBtn.querySelector('span');
+    if (lbl) lbl.textContent = lightboxZoomed ? 'حجم طبيعي' : 'تكبير';
+  }
+
+  function renderLightboxView(view) {
+    if (!lightboxBird || !lightboxImg) return;
+    if (view === 'plate' && !lightboxBird.plate) view = 'photo';
+    lightboxView = view;
+    setLightboxZoom(false);
+    if (view === 'plate') {
+      lightboxImg.src = lightboxBird.plate;
+      lightboxImg.alt = `لوحة التعرف العلمية لطائر ${lightboxBird.nameAr}`;
+      lightboxImg.classList.add('is-plate');
+    } else {
+      lightboxImg.src = lightboxBird.photo;
+      lightboxImg.alt = `صورة واقعية لطائر ${lightboxBird.nameAr}`;
+      lightboxImg.classList.remove('is-plate');
+    }
+    if (lightboxPhotoBtn) lightboxPhotoBtn.classList.toggle('active', view === 'photo');
+    if (lightboxPlateBtn) lightboxPlateBtn.classList.toggle('active', view === 'plate');
+  }
+
+  function openLightbox(bird, view) {
+    if (!mediaLightbox || !bird) return;
+    lightboxBird = bird;
+    if (lightboxTitle) lightboxTitle.textContent = `${bird.nameAr} (#${bird.number})`;
+    if (lightboxSub) lightboxSub.textContent = bird.scientific;
+    if (lightboxPlateBtn) {
+      lightboxPlateBtn.disabled = !bird.plate;
+      lightboxPlateBtn.textContent = bird.plate ? 'لوحة التعرف' : 'لوحة التعرف (غير مرفقة)';
+    }
+    renderLightboxView(view || 'photo');
+    mediaLightbox.classList.add('open');
+    mediaLightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (lightboxCloseBtn) lightboxCloseBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!mediaLightbox) return;
+    mediaLightbox.classList.remove('open');
+    mediaLightbox.setAttribute('aria-hidden', 'true');
+    setLightboxZoom(false);
+    lightboxBird = null;
+    if (!speciesModal.classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  if (modalFullscreenBtn) {
+    modalFullscreenBtn.addEventListener('click', () => {
+      if (state.activeBird) openLightbox(state.activeBird, state.activeView);
+    });
+  }
+  if (modalImg) {
+    modalImg.addEventListener('click', () => {
+      if (state.activeBird) openLightbox(state.activeBird, state.activeView);
+    });
+  }
+  if (lightboxPhotoBtn) lightboxPhotoBtn.addEventListener('click', () => renderLightboxView('photo'));
+  if (lightboxPlateBtn) lightboxPlateBtn.addEventListener('click', () => renderLightboxView('plate'));
+  if (lightboxZoomBtn) lightboxZoomBtn.addEventListener('click', () => setLightboxZoom(!lightboxZoomed));
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+  if (lightboxStage) {
+    lightboxStage.addEventListener('click', (e) => {
+      if (e.target === lightboxImg) {
+        setLightboxZoom(!lightboxZoomed);
+      } else if (e.target === lightboxStage) {
+        closeLightbox();
+      }
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
+    if (mediaLightbox && mediaLightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      return;
+    }
     if (!speciesModal.classList.contains('open')) return;
     if (e.key === 'Escape') closeSpeciesModal();
     if (e.key === 'ArrowLeft') stepModal(1);
