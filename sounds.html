@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261224g">
+  <link rel="stylesheet" href="styles.css?v=20261224n">
 </head>
 <body data-page="sounds">
   <div id="rafefHeaderMount"></div>
@@ -47,9 +47,10 @@
 
   <div id="rafefFooterMount"></div>
 
-  <script src="data.js?v=20261224g"></script>
-  <script src="data/platform-data.js?v=20261224g"></script>
-  <script src="shared.js?v=20261224g"></script>
+  <script src="data.js?v=20261224n"></script>
+  <script src="data/platform-data.js?v=20261224n"></script>
+  <script src="data/bird-audio-clips.js?v=20261224n"></script>
+  <script src="shared.js?v=20261224n"></script>
   <script>
     (function () {
       const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
@@ -67,6 +68,15 @@
       const grid = document.getElementById('soundGrid');
       const countEl = document.getElementById('soundCount');
 
+      function getClips(b) {
+        if (window.BIRD_AUDIO_CLIPS && window.BIRD_AUDIO_CLIPS[b.id]) return window.BIRD_AUDIO_CLIPS[b.id];
+        return [{
+          type: 'call', labelAr: 'نداء موثّق', contextAr: '',
+          src: b.audio, credit: b.audioCredit || 'Xeno-canto',
+          sourceUrl: b.audioSourceUrl || '', licenseUrl: b.audioLicenseUrl || ''
+        }];
+      }
+
       function render() {
         const q = query.trim().toLowerCase();
         const list = birdsWithAudio.filter((b) => {
@@ -75,9 +85,13 @@
           return true;
         });
 
-        countEl.textContent = `إجمالي التسجيلات الموثّقة المعروضة: ${list.length} تسجيلاً`;
-        grid.innerHTML = list.map((b) => `
-          <article class="sound-card">
+        const totalClips = list.reduce((sum, b) => sum + getClips(b).length, 0);
+        countEl.textContent = `عرض ${list.length} نوعاً (${totalClips} تسجيلاً صوتياً موثّقاً)`;
+        grid.innerHTML = list.map((b) => {
+          const clips = getClips(b);
+          const first = clips[0];
+          return `
+          <article class="sound-card" data-bird-id="${esc(b.id)}">
             <div class="sound-card-head">
               <img class="sound-card-thumb" loading="lazy" src="${esc(b.photo)}" alt="${esc(b.nameAr)}">
               <div>
@@ -85,16 +99,21 @@
                 <div style="font-size:0.8rem;color:var(--ink-muted);font-family:var(--font-latin);font-style:italic;">${esc(b.scientific)}</div>
               </div>
             </div>
-            <audio controls preload="none" src="${esc(b.audio)}"></audio>
+            ${clips.length > 1 ? `
+              <div class="audio-clip-pills">
+                ${clips.map((c, ci) => `<button type="button" class="audio-clip-pill${ci === 0 ? ' active' : ''}" data-clip-idx="${ci}">${esc(c.labelAr)}</button>`).join('')}
+              </div>
+            ` : ''}
+            ${first.contextAr ? `<div class="audio-clip-context">${esc(first.contextAr)}</div>` : ''}
+            <audio controls preload="none" src="${esc(first.src)}"></audio>
             <div class="sound-card-credit">
-              <strong>المصدر والحقوق:</strong> ${esc(b.audioCredit || 'Xeno-canto')}
-              ${b.audioSourceUrl ? ` · <a href="${esc(b.audioSourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">رابط التسجيل</a>` : ''}
-              ${b.audioLicenseUrl ? ` · <a href="${esc(b.audioLicenseUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">الرخصة</a>` : ''}
+              <strong>المصدر والحقوق:</strong> ${esc(first.credit)}
+              ${first.sourceUrl ? ` · <a href="${esc(first.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">رابط التسجيل</a>` : ''}
+              ${first.licenseUrl ? ` · <a href="${esc(first.licenseUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">الرخصة</a>` : ''}
             </div>
-          </article>
-        `).join('');
+          </article>`;
+        }).join('');
 
-        // Pause other audio elements when one starts playing
         const players = grid.querySelectorAll('audio');
         players.forEach((p) => {
           p.addEventListener('play', () => {
@@ -102,6 +121,32 @@
           });
         });
       }
+
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-clip-idx]');
+        if (!btn) return;
+        const card = btn.closest('.sound-card');
+        const bird = GUIDE_BIRDS.find((b) => b.id === card.dataset.birdId);
+        if (!bird) return;
+        const c = getClips(bird)[Number(btn.dataset.clipIdx)];
+        if (!c) return;
+        card.querySelectorAll('.audio-clip-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        const audio = card.querySelector('audio');
+        const ctxEl = card.querySelector('.audio-clip-context');
+        const credEl = card.querySelector('.sound-card-credit');
+        if (ctxEl) ctxEl.textContent = c.contextAr || '';
+        if (credEl) {
+          credEl.innerHTML = `<strong>المصدر والحقوق:</strong> ${esc(c.credit)}` +
+            (c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">رابط التسجيل</a>` : '') +
+            (c.licenseUrl ? ` · <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">الرخصة</a>` : '');
+        }
+        if (audio) {
+          audio.pause();
+          audio.src = c.src;
+          audio.load();
+          audio.play().catch(() => {});
+        }
+      });
 
       tabsEl.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-group]');

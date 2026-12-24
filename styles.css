@@ -3576,3 +3576,42 @@ select.form-control {
 .mobile-nav a.btn-primary:hover {
   color: #FFFFFF;
 }
+
+/* Multi-Context Bird Audio Switcher Pills */
+.audio-clip-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.audio-clip-pill {
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--brand-forest);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-calm), color 0.2s var(--ease-calm), border-color 0.2s var(--ease-calm);
+}
+
+.audio-clip-pill:hover {
+  border-color: var(--brand-teal);
+  background: var(--brand-teal-soft);
+}
+
+.audio-clip-pill.active {
+  background: var(--brand-forest);
+  border-color: var(--brand-forest);
+  color: var(--brand-ivory);
+}
+
+.audio-clip-context {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  margin-bottom: 0.5rem;
+  line-height: 1.55;
+}
