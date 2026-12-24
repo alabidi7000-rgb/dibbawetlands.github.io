@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الحياة الفطرية والموائل في دبا | رَفيف دِبّا — RAFEF DIBBA</title>
+  <meta name="description" content="استكشف البيئات الساحلية والأراضي الرطبة وأشجار القرم والأخوار والمسطحات المدّية في ولاية دبا بسلطنة عُمان.">
+  <meta name="theme-color" content="#0B3A2E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224f">
+</head>
+<body data-page="habitats">
+  <div id="rafefHeaderMount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="page-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a> / <span>الحياة الفطرية والموائل</span>
+      </nav>
+      <h1 class="page-banner-title">الحياة الفطرية والموائل الساحلية في دبا</h1>
+      <p class="page-banner-lead">
+        توثيق البيئات الطبيعية التي تشكّل النسيج البيئي لولاية دبا — من الأخوار الساحلية وأشجار القرم إلى المسطحات المدّية والسواحل الصخرية، مع قابلية التوسع مستقبلاً لتشمل اللافقاريات والنباتات والكائنات الساحلية.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="cards-grid-3" id="habitatsGrid"></div>
+    </div>
+  </main>
+
+  <div id="rafefFooterMount"></div>
+
+  <script src="data.js?v=20261224f"></script>
+  <script src="data/platform-data.js?v=20261224f"></script>
+  <script src="shared.js?v=20261224f"></script>
+  <script>
+    (function () {
+      const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
+      document.getElementById('habitatsGrid').innerHTML = RAFEF_HABITATS_EXTENDED.map((h) => `
+        <article class="editorial-card" style="padding:0;overflow:hidden;">
+          <img src="${esc(h.image)}" alt="${esc(h.title)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;cursor:zoom-in;" data-lightbox-src="${esc(h.image)}" data-lightbox-cap="${esc(h.title)} — ولاية دبا">
+          <div style="padding:1.35rem;display:flex;flex-direction:column;gap:0.65rem;flex:1;">
+            <h3>${esc(h.title)}</h3>
+            <p>${esc(h.desc)}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.25rem;">
+              ${h.elements.map((el) => `<span class="editorial-card-tag">${esc(el)}</span>`).join('')}
+            </div>
+            <a href="index.html#group=${encodeURIComponent(h.groupHint)}" style="margin-top:auto;padding-top:0.65rem;font-size:0.84rem;font-weight:600;color:var(--brand-teal);">استعرض الطيور المرتبطة بهذا الموئل ←</a>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-lightbox-src]').forEach((img) => {
+        img.addEventListener('click', () => {
+          if (window.RafefLightbox) window.RafefLightbox.open(img.dataset.lightboxSrc, img.dataset.lightboxCap);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

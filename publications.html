@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الكتب والإصدارات العلمية | رَفيف دِبّا — RAFEF DIBBA</title>
+  <meta name="description" content="مكتبة الكتب والأدلة والإصدارات العلمية الصادرة ضمن مشروع رَفيف دِبّا، ومن أبرزها دليل طيور السواحل والأراضي الرطبة بولاية دبا.">
+  <meta name="theme-color" content="#0B3A2E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224f">
+</head>
+<body data-page="publications">
+  <div id="rafefHeaderMount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="page-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a> / <span>الكتب والإصدارات العلمية</span>
+      </nav>
+      <h1 class="page-banner-title">مكتبة الكتب والإصدارات العلمية</h1>
+      <p class="page-banner-lead">
+        أدلة ميدانية ودراسات وإصدارات توثيقية صادرة ضمن منصة رَفيف دِبّا — مع إمكانية تصفّح المحتوى المدمج وتنزيل نسخ PDF فور اعتمادها.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" id="pubsRoot"></div>
+  </main>
+
+  <div id="rafefFooterMount"></div>
+
+  <script src="data.js?v=20261224f"></script>
+  <script src="data/platform-data.js?v=20261224f"></script>
+  <script src="shared.js?v=20261224f"></script>
+  <script>
+    (function () {
+      const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
+      const totalBirds = GUIDE_BIRDS.length;
+      const totalPlates = GUIDE_BIRDS.filter((b) => Boolean(b.plate)).length;
+      const totalAudio = GUIDE_BIRDS.filter((b) => Boolean(b.audio)).length;
+
+      document.getElementById('pubsRoot').innerHTML = RAFEF_PUBLICATIONS.map((p) => `
+        <article class="pub-feature-card">
+          <img class="pub-feature-cover" src="${esc(p.cover)}" alt="غلاف ${esc(p.title)}">
+          <div>
+            <span class="editorial-card-tag">إصدار علمي رئيسي · ${esc(p.year)}</span>
+            <h2 style="font-family:var(--font-display);font-size:1.85rem;color:var(--brand-forest);margin-top:0.55rem;">${esc(p.title)}</h2>
+            <p style="font-size:0.95rem;color:var(--ink-secondary);line-height:1.85;margin-top:0.65rem;">${esc(p.summary)}</p>
+
+            <div class="species-meta-grid" style="margin-top:1.2rem;">
+              <div class="species-meta-cell"><span>الإعداد والمادة العلمية</span><strong>${esc(p.author)}</strong></div>
+              <div class="species-meta-cell"><span>الجهة المشرفة</span><strong>${esc(p.authority)}</strong></div>
+              <div class="species-meta-cell"><span>حالة الإدماج الرقمي</span><strong>${totalBirds} نوعاً · ${totalPlates} لوحة · ${totalAudio} صوتاً</strong></div>
+              <div class="species-meta-cell"><span>نطاق الإصدار</span><strong>${esc(p.status)}</strong></div>
+            </div>
+
+            <div style="margin-top:1rem;">
+              <strong style="font-size:0.86rem;color:var(--brand-forest);">الأجزاء المدمجة حالياً في المنصة:</strong>
+              <ul style="margin-top:0.45rem;padding-inline-start:1.2rem;color:var(--ink-secondary);font-size:0.9rem;line-height:1.9;">
+                ${p.parts.map((pt) => `<li>${esc(pt)}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.35rem;">
+              <a href="${esc(p.readUrl)}" class="btn btn-primary">تصفّح الدليل رقمياً</a>
+              ${p.pdfUrl
+                ? `<a href="${esc(p.pdfUrl)}" target="_blank" rel="noopener" class="btn btn-outline">تنزيل ملف PDF</a>`
+                : `<span class="btn btn-outline" style="opacity:0.75;cursor:default;">نسخة PDF للتحميل تُضاف عند الاعتماد النهائي</span>`
+              }
+            </div>
+          </div>
+        </article>
+      `).join('');
+    })();
+  </script>
+</body>
+</html>

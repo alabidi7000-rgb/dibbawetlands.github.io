@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بطاقة النوع العلمية | رَفيف دِبّا — RAFEF DIBBA</title>
+  <meta name="description" content="الصفحة العلمية المستقلة للنوع ضمن موسوعة الطيور في منصة رَفيف دِبّا | RAFEF DIBBA.">
+  <meta name="theme-color" content="#0B3A2E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224f">
+</head>
+<body data-page="encyclopedia">
+  <div id="rafefHeaderMount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="page-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a> / <a href="index.html#guide">موسوعة الطيور</a> / <span id="spCrumb">بطاقة النوع</span>
+      </nav>
+      <h1 class="page-banner-title" id="spTitle">جاري تحميل بطاقة النوع...</h1>
+      <p class="page-banner-lead" id="spSubtitle"></p>
+    </div>
+  </section>
+
+  <main class="species-page-wrap">
+    <div class="container" id="speciesRoot"></div>
+  </main>
+
+  <div id="rafefFooterMount"></div>
+
+  <script src="data.js?v=20261224f"></script>
+  <script src="data/platform-data.js?v=20261224f"></script>
+  <script src="shared.js?v=20261224f"></script>
+  <script>
+    (function () {
+      const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
+      const params = new URLSearchParams(window.location.search);
+      const rawId = (params.get('id') || window.location.hash.replace(/^#/, '') || 'bird-1').trim();
+      const idx = GUIDE_BIRDS.findIndex((b) => b.id === rawId || String(b.number) === rawId);
+      const bird = idx >= 0 ? GUIDE_BIRDS[idx] : GUIDE_BIRDS[0];
+      const realIdx = idx >= 0 ? idx : 0;
+
+      document.title = `${bird.nameAr} (${bird.scientific}) | رَفيف دِبّا — RAFEF DIBBA`;
+      document.getElementById('spCrumb').textContent = `#${bird.number} · ${bird.nameAr}`;
+      document.getElementById('spTitle').textContent = `${bird.nameAr}`;
+      document.getElementById('spSubtitle').innerHTML = `<span>${esc(bird.nameEn)}</span> · <em style="font-family:var(--font-latin);font-style:italic;">${esc(bird.scientific)}</em>${bird.altNames ? ` · أسماء بديلة: ${esc(bird.altNames)}` : ''}`;
+
+      const grp = SPECIES_GROUPS.find((g) => g.id === bird.group);
+      const dietMatches = DIET_ICONS.filter((d) => (bird.diet || '').includes(d.key));
+      const dietHtml = dietMatches.length
+        ? `<div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.5rem;">${dietMatches.map((d) => `
+            <span style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.35rem 0.7rem;border:1px solid var(--border-hairline);border-radius:999px;background:var(--brand-ivory);font-size:0.84rem;">
+              <img src="${d.icon}" alt="" style="width:22px;height:22px;object-fit:contain;">
+              ${esc(d.label)}
+            </span>`).join('')}</div>`
+        : `<p>${esc(bird.diet || 'غير محدد')}</p>`;
+
+      const monthCells = (bird.months || []).map((val, i) => {
+        const bg = val === 2 ? 'var(--brand-forest)' : val === 1 ? 'var(--brand-sand)' : '#E5E0D4';
+        const txt = val === 2 ? 'سجل ميداني' : val === 1 ? 'وجود متوقع' : 'غير محدد';
+        const fg = val === 0 ? 'var(--ink-muted)' : '#FFFFFF';
+        return `<div title="${MONTHS_AR[i]}: ${txt}" style="text-align:center;padding:0.45rem 0.2rem;border-radius:6px;background:${bg};color:${fg};font-size:0.74rem;font-weight:600;">${MONTHS_AR[i]}</div>`;
+      }).join('');
+
+      const relatedComps = (typeof RAFEF_COMPARISONS !== 'undefined' ? RAFEF_COMPARISONS : []).filter(
+        (c) => c.speciesA === bird.id || c.speciesB === bird.id
+      );
+
+      const prevBird = realIdx > 0 ? GUIDE_BIRDS[realIdx - 1] : null;
+      const nextBird = realIdx < GUIDE_BIRDS.length - 1 ? GUIDE_BIRDS[realIdx + 1] : null;
+
+      document.getElementById('speciesRoot').innerHTML = `
+        <div class="species-hero-grid">
+          <div class="species-media-box">
+            <img src="${esc(bird.photo)}" alt="${esc(bird.nameAr)} — ${esc(bird.scientific)}" data-lightbox-src="${esc(bird.photo)}" data-lightbox-cap="${esc(bird.nameAr)} (${esc(bird.scientific)}) — صورة النوع">
+            <div class="species-media-cap">
+              <span>انقر على الصورة للعرض بملء الشاشة والتكبير</span>
+              <span style="font-weight:700;color:var(--brand-forest);">النوع #${bird.number}</span>
+            </div>
+          </div>
+
+          <div class="species-info-panel">
+            <span class="editorial-card-tag">${esc(grp ? grp.label : 'الطيور')}</span>
+            <div class="species-meta-grid">
+              <div class="species-meta-cell"><span>الاسم العلمي</span><strong style="font-family:var(--font-latin);font-style:italic;">${esc(bird.scientific)}</strong></div>
+              <div class="species-meta-cell"><span>الفصيلة</span><strong>${esc(bird.family)}</strong></div>
+              <div class="species-meta-cell"><span>الطول</span><strong>${esc(bird.length)}</strong></div>
+              <div class="species-meta-cell"><span>حالة الحفظ (IUCN)</span><strong>${esc(bird.iucnLabel)} (${esc(bird.iucnCode)})</strong></div>
+              <div class="species-meta-cell"><span>الاتجاه العالمي</span><strong>${esc(bird.trend)}</strong></div>
+              <div class="species-meta-cell"><span>حالة التواجد في دبا</span><strong>${esc(bird.residency)}</strong></div>
+            </div>
+
+            ${bird.audio ? `
+              <div style="margin-top:1rem;padding:1rem;border-radius:var(--radius-md);background:var(--brand-ivory);border:1px solid var(--border-hairline);">
+                <div style="font-size:0.84rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.5rem;">التسجيل الصوتي الموثّق</div>
+                <audio controls preload="none" src="${esc(bird.audio)}" style="width:100%;height:38px;"></audio>
+                <div style="font-size:0.76rem;color:var(--ink-muted);margin-top:0.45rem;">
+                  ${esc(bird.audioCredit || '')}
+                  ${bird.audioSourceUrl ? ` · <a href="${esc(bird.audioSourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">المصدر</a>` : ''}
+                  ${bird.audioLicenseUrl ? ` · <a href="${esc(bird.audioLicenseUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">الرخصة</a>` : ''}
+                </div>
+              </div>
+            ` : ''}
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.15rem;">
+              <button type="button" class="btn btn-primary btn-sm" id="copySpUrlBtn">نسخ رابط الصفحة</button>
+              <a href="comparisons.html?a=${encodeURIComponent(bird.id)}" class="btn btn-outline btn-sm">مقارنة مع نوع آخر</a>
+              <a href="index.html#${encodeURIComponent(bird.id)}" class="btn btn-outline btn-sm">عرض داخل الموسوعة</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="species-sections-grid">
+          <div class="species-card-block">
+            <h2>التعريف والصفات الشكلية والسلوك</h2>
+            <p style="line-height:1.9;color:var(--ink-secondary);">${esc(bird.description)}</p>
+            ${bird.funFact ? `
+              <div class="science-notice" style="margin-top:1.25rem;margin-bottom:0;">
+                <strong>لقطة لافتة:</strong> ${esc(bird.funFact)}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="species-card-block">
+            <h2>الغذاء وفترة التواجد الشهري</h2>
+            <div style="font-size:0.84rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.35rem;">النظام الغذائي</div>
+            ${dietHtml}
+            <div style="font-size:0.84rem;font-weight:700;color:var(--brand-forest);margin-top:1.35rem;margin-bottom:0.55rem;">التواجد خلال الأشهر (يناير – ديسمبر)</div>
+            <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0.4rem;">${monthCells}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:1rem;font-size:0.76rem;color:var(--ink-muted);margin-top:0.65rem;">
+              <span>■ أخضر غامق: سجل ميداني</span>
+              <span>■ ذهبي رملي: وجود متوقع</span>
+              <span>■ رمادي: غير محدد</span>
+            </div>
+          </div>
+        </div>
+
+        ${bird.plate ? `
+          <div class="species-card-block" style="margin-top:1.75rem;">
+            <h2>لوحة التعرف العلمية متعددة الوضعيات</h2>
+            <div class="species-media-box" style="margin-top:0.75rem;">
+              <img src="${esc(bird.plate)}" alt="لوحة التعرف العلمية لـ ${esc(bird.nameAr)}" data-lightbox-src="${esc(bird.plate)}" data-lightbox-cap="${esc(bird.nameAr)} — لوحة التعرف العلمية">
+              <div class="species-media-cap">
+                <span>انقر على اللوحة لتكبير التفاصيل والوضعيات والمقارنات بملء الشاشة</span>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${relatedComps.length ? `
+          <div class="species-card-block" style="margin-top:1.75rem;">
+            <h2>مقارنات علمية مرتبطة بهذا النوع</h2>
+            ${relatedComps.map((c) => `
+              <div style="padding:0.9rem 1rem;border:1px solid var(--border-hairline);border-radius:var(--radius-md);margin-top:0.75rem;background:var(--brand-ivory);">
+                <strong style="color:var(--brand-forest);">${esc(c.title)}</strong>
+                <p style="font-size:0.88rem;color:var(--ink-secondary);margin-top:0.35rem;">${esc(c.guideText)}</p>
+                <a href="comparisons.html#${esc(c.id)}" style="font-size:0.84rem;font-weight:600;color:var(--brand-teal);display:inline-block;margin-top:0.45rem;">عرض المقارنة البصرية ←</a>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <div class="species-nav-bar">
+          <div>${prevBird ? `<a href="species.html?id=${encodeURIComponent(prevBird.id)}" class="btn btn-outline btn-sm">→ السابق: ${esc(prevBird.nameAr)} (#${prevBird.number})</a>` : ''}</div>
+          <div><a href="index.html#guide" class="btn btn-outline btn-sm">العودة إلى موسوعة الطيور</a></div>
+          <div>${nextBird ? `<a href="species.html?id=${encodeURIComponent(nextBird.id)}" class="btn btn-outline btn-sm">التالي: ${esc(nextBird.nameAr)} (#${nextBird.number}) ←</a>` : ''}</div>
+        </div>
+      `;
+
+      document.querySelectorAll('[data-lightbox-src]').forEach((img) => {
+        img.addEventListener('click', () => {
+          if (window.RafefLightbox) window.RafefLightbox.open(img.dataset.lightboxSrc, img.dataset.lightboxCap);
+        });
+      });
+
+      const copyBtn = document.getElementById('copySpUrlBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            copyBtn.textContent = 'تم نسخ الرابط ✓';
+            setTimeout(() => { copyBtn.textContent = 'نسخ رابط الصفحة'; }, 2000);
+          } catch {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

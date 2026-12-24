@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المقالات والموضوعات العلمية | رَفيف دِبّا — RAFEF DIBBA</title>
+  <meta name="description" content="القسم التحريري للمقالات والكتابات العلمية المتخصصة حول الطيور والهجرة والأراضي الرطبة في ولاية دبا بسلطنة عُمان.">
+  <meta name="theme-color" content="#0B3A2E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224f">
+</head>
+<body data-page="articles">
+  <div id="rafefHeaderMount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="page-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a> / <span>المقالات والموضوعات العلمية</span>
+      </nav>
+      <h1 class="page-banner-title">المقالات والكتابات العلمية المتخصصة</h1>
+      <p class="page-banner-lead">
+        مساحة تحريرية للموضوعات المعرفية والبحثية والتوعوية المرتبطة بسلوك الطيور وهجرتها وبيئات السواحل والأراضي الرطبة في دبا وسلطنة عُمان.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div id="publishedArticlesWrap"></div>
+
+      <span class="eyebrow">المحاور التحريرية المعتمدة للنشر</span>
+      <h2 class="section-title" style="margin-bottom:0.75rem;">مسارات الكتابة العلمية في رَفيف دِبّا</h2>
+      <p class="section-lead" style="margin-bottom:1.5rem;">
+        تم تجهيز بنية نظام المقالات لدعم صور الغلاف والعناوين الرئيسية والفرعية والجداول والمراجع وتاريخ النشر والتحديث، وتُنشر المقالات تباعاً بعد مراجعتها واعتمادها علمياً من صاحب المشروع.
+      </p>
+      <div class="cards-grid-3" id="tracksGrid"></div>
+    </div>
+  </main>
+
+  <div id="rafefFooterMount"></div>
+
+  <script src="data.js?v=20261224f"></script>
+  <script src="data/platform-data.js?v=20261224f"></script>
+  <script src="shared.js?v=20261224f"></script>
+  <script>
+    (function () {
+      const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
+      const pubWrap = document.getElementById('publishedArticlesWrap');
+      if (typeof RAFEF_ARTICLES !== 'undefined' && RAFEF_ARTICLES.length) {
+        pubWrap.innerHTML = `
+          <span class="eyebrow">أحدث المقالات المنشورة</span>
+          <div class="cards-grid-3" style="margin-bottom:2.5rem;">
+            ${RAFEF_ARTICLES.map((a) => `
+              <article class="editorial-card">
+                <span class="editorial-card-tag">${esc(a.category)}</span>
+                <h3>${esc(a.title)}</h3>
+                <p>${esc(a.summary)}</p>
+                <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:auto;">تاريخ النشر: ${esc(a.publishDate)}</div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        pubWrap.innerHTML = `
+          <div class="science-notice">
+            <strong>ملاحظة تحريرية:</strong> نظام المقالات جاهز لإضافة المقالات العلمية الكاملة في ملف <code>data/platform-data.js</code> (مع دعم صور الغلاف والجداول والمراجع والمقالات ذات الصلة)، ولم تُضف أي مقالات افتراضية التزاماً بالدقة العلمية واعتماد المادة من صاحب المشروع.
+          </div>
+        `;
+      }
+
+      document.getElementById('tracksGrid').innerHTML = RAFEF_ARTICLE_TRACKS.map((t) => `
+        <article class="editorial-card">
+          <span class="editorial-card-tag">${esc(t.track)}</span>
+          <h3>${esc(t.title)}</h3>
+          <p>${esc(t.desc)}</p>
+        </article>
+      `).join('');
+    })();
+  </script>
+</body>
+</html>

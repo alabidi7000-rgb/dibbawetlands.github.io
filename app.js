@@ -519,6 +519,9 @@
     stopCardAudio();
     state.activeBird = bird;
 
+    const spLink = document.getElementById('openSpeciesPageLink');
+    if (spLink) spLink.href = `species.html?id=${encodeURIComponent(bird.id)}`;
+
     // Toggle plate button visibility cleanly
     if (bird.plate) {
       viewPlateBtn.disabled = false;
