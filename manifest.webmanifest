@@ -1,0 +1,39 @@
+{
+  "name": "رَفيف دِبّا | RAFEF DIBBA",
+  "short_name": "رَفيف دِبّا",
+  "description": "منصة علمية رقمية متخصصة في توثيق واستكشاف الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#FAF8F3",
+  "theme_color": "#0B3A2E",
+  "icons": [
+    {
+      "src": "assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

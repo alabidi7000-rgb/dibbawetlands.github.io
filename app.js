@@ -1049,3 +1049,10 @@
   renderLogs();
   openBirdFromHash();
 })();
+
+/* Register Service Worker for PWA Home-Screen Installation */
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
