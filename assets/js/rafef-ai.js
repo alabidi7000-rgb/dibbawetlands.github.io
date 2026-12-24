@@ -145,48 +145,14 @@
 
   async function loadHealthAndSidebar() {
     try {
-      const [hRes, aRes, rRes] = await Promise.all([
-        fetch(`${API_BASE}/api/health`),
-        fetch(`${API_BASE}/api/analytics`),
-        fetch(`${API_BASE}/api/references`)
-      ]);
+      const hRes = await fetch(`${API_BASE}/api/health`);
       const health = await hRes.json();
-      const analytics = await aRes.json();
-      const refsData = await rRes.json();
-      lastAnalytics = analytics;
-
       const modeLabel = health.geminiConfigured
-        ? 'متصل · Gemini AI + قاعدة رَفيف دِبّا'
-        : `متصل · محرك RAG الموثّق (${health.speciesCount} نوعاً)`;
-      statusEl.innerHTML = `<span class="ai-status-dot"></span><span>${esc(modeLabel)}</span>`;
-
-      document.getElementById('aiAnalyticsSummary').innerHTML = `
-        <div><strong>إجمالي الأنواع الموثّقة:</strong> ${analytics.totalSpecies} نوعاً</div>
-        <div><strong>اللوحات العلمية:</strong> ${analytics.withPlates} · <strong>الأصوات:</strong> ${analytics.withAudio}</div>
-        <div><strong>الأنواع المهددة/القريبة (NT/VU):</strong> ${analytics.threatened.length} أنواع</div>
-        <div style="font-size:0.76rem;color:var(--ink-muted);margin-top:0.35rem;">${esc(analytics.annualArchive.noteAr)}</div>
-      `;
-
-      const maxVal = Math.max(1, ...analytics.monthly.map((m) => m.fieldRecordsSpecies));
-      document.getElementById('aiMonthlyBars').innerHTML = `
-        <div style="font-size:0.78rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.45rem;">التنوع الشهري (عدد الأنواع بسجل ميداني)</div>
-        ${analytics.monthly.map((m) => `
-          <div class="ai-bar-row">
-            <span>${esc(m.month)}</span>
-            <div class="ai-bar-track"><div class="ai-bar-fill" style="width:${Math.round((m.fieldRecordsSpecies / maxVal) * 100)}%"></div></div>
-            <strong style="color:var(--brand-forest);text-align:left;">${m.fieldRecordsSpecies}</strong>
-          </div>
-        `).join('')}
-      `;
-
-      document.getElementById('aiRefsDirectory').innerHTML = (refsData.references || []).map((r) => `
-        <a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:none;display:flex;justify-content:space-between;gap:0.5rem;padding:0.3rem 0;border-bottom:1px solid var(--border-hairline);">
-          <span>${esc(r.nameAr)}</span>
-          <span style="color:var(--brand-sand);">↗</span>
-        </a>
-      `).join('');
+        ? 'متصل · Gemini AI + رَفيف دِبّا'
+        : `متصل · قاعدة رَفيف دِبّا (${health.speciesCount} نوعاً)`;
+      if (statusEl) statusEl.innerHTML = `<span class="ai-status-dot"></span><span>${esc(modeLabel)}</span>`;
     } catch {
-      statusEl.innerHTML = `<span class="ai-status-dot" style="background:#DA7A28;"></span><span>تعذر الوصول لخادم Cloud Run حالياً</span>`;
+      if (statusEl) statusEl.innerHTML = `<span class="ai-status-dot" style="background:#DA7A28;"></span><span>تعذر الاتصال بالخادم</span>`;
     }
   }
 
@@ -291,19 +257,22 @@
     submitQuery(q);
   });
 
-  document.getElementById('aiShortcuts').addEventListener('click', (e) => {
-    const btn = e.target.closest('.ai-shortcut-btn');
-    if (!btn) return;
-    document.querySelectorAll('.ai-shortcut-btn').forEach((b) => b.classList.toggle('active', b === btn));
-    activeMode = btn.dataset.mode || 'auto';
-    if (activeMode === 'vision') {
-      imageInput.click();
-      return;
-    }
-    if (btn.dataset.prompt) {
-      submitQuery(btn.dataset.prompt);
-    }
-  });
+  const shortcutsEl = document.getElementById('aiShortcuts');
+  if (shortcutsEl) {
+    shortcutsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ai-shortcut-btn');
+      if (!btn) return;
+      document.querySelectorAll('.ai-shortcut-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      activeMode = btn.dataset.mode || 'auto';
+      if (activeMode === 'vision') {
+        imageInput.click();
+        return;
+      }
+      if (btn.dataset.prompt) {
+        submitQuery(btn.dataset.prompt);
+      }
+    });
+  }
 
   imageInput.addEventListener('change', (e) => {
     const file = e.target.files?.[0];
@@ -346,18 +315,21 @@
     addWelcome();
   });
 
-  document.getElementById('aiExportAnalyticsCsv').addEventListener('click', () => {
-    if (!lastAnalytics) return;
-    const rows = [
-      ['Month', 'Field_Records_Species_Count', 'Expected_Species_Count'],
-      ...lastAnalytics.monthly.map((m) => [m.month, m.fieldRecordsSpecies, m.expectedSpecies])
-    ];
-    const csv = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    a.download = 'rafef-dibba-monthly-analytics.csv';
-    a.click();
-  });
+  const exportCsvBtn = document.getElementById('aiExportAnalyticsCsv');
+  if (exportCsvBtn) {
+    exportCsvBtn.addEventListener('click', () => {
+      if (!lastAnalytics) return;
+      const rows = [
+        ['Month', 'Field_Records_Species_Count', 'Expected_Species_Count'],
+        ...lastAnalytics.monthly.map((m) => [m.month, m.fieldRecordsSpecies, m.expectedSpecies])
+      ];
+      const csv = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'rafef-dibba-monthly-analytics.csv';
+      a.click();
+    });
+  }
 
   /* Init */
   addWelcome();
