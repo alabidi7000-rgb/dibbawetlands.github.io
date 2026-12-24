@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261224e">
+  <link rel="stylesheet" href="styles.css?v=20261224f">
 </head>
-<body>
+<body data-page="home">
 
   <!-- Header -->
   <header class="site-header" id="siteHeader">
@@ -29,13 +29,17 @@
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="التنقل الرئيسي">
-        <a href="#about" class="nav-link" id="navAbout">عن رَفيف دِبّا</a>
-        <a href="#habitats" class="nav-link" id="navHabitats">الموائل الساحلية</a>
+      <nav class="main-nav main-nav-platform" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link active" id="navHome">الرئيسية</a>
         <a href="#guide" class="nav-link" id="navGuide">موسوعة الطيور</a>
-        <a href="#seasonality" class="nav-link" id="navSeasonality">الأنماط الموسمية</a>
-        <a href="#publication" class="nav-link" id="navPublication">الإصدارات والأدلة</a>
-        <a href="#contribute" class="nav-cta" id="navContribute">توثيق مشاهدة</a>
+        <a href="comparisons.html" class="nav-link">المقارنات العلمية</a>
+        <a href="articles.html" class="nav-link">المقالات</a>
+        <a href="publications.html" class="nav-link">الإصدارات</a>
+        <a href="gallery.html" class="nav-link">مكتبة الصور</a>
+        <a href="sounds.html" class="nav-link">الأصوات</a>
+        <a href="habitats.html" class="nav-link">الموائل</a>
+        <a href="map.html" class="nav-link">الخرائط</a>
+        <a href="observations.html" class="nav-cta" id="navContribute">الرصد والبيانات</a>
       </nav>
 
       <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav">
@@ -49,12 +53,16 @@
   </header>
 
   <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الجوال">
-    <a href="#about">عن رَفيف دِبّا</a>
-    <a href="#habitats">الموائل الساحلية</a>
+    <a href="index.html" class="active">الرئيسية</a>
     <a href="#guide">موسوعة الطيور</a>
-    <a href="#seasonality">الأنماط الموسمية</a>
-    <a href="#publication">الإصدارات والأدلة</a>
-    <a href="#contribute" class="btn btn-primary">توثيق مشاهدة</a>
+    <a href="comparisons.html">المقارنات العلمية</a>
+    <a href="articles.html">المقالات</a>
+    <a href="publications.html">الإصدارات والأدلة</a>
+    <a href="gallery.html">مكتبة الصور والرسومات</a>
+    <a href="sounds.html">مكتبة الأصوات</a>
+    <a href="habitats.html">الحياة الفطرية والموائل</a>
+    <a href="map.html">الخرائط ومواقع الرصد</a>
+    <a href="observations.html" class="btn btn-primary">الرصد والبيانات</a>
   </nav>
 
   <main id="top">
@@ -117,6 +125,64 @@
         </div>
       </div>
     </div>
+
+    <!-- Platform Gateway Strip -->
+    <section class="gateway-section" aria-label="بوابات منصة رَفيف دِبّا">
+      <div class="container">
+        <span class="eyebrow">استكشف أقسام المنصة</span>
+        <h2 class="section-title">مساحة علمية متكاملة للطيور والحياة الفطرية في دبا</h2>
+        <div class="gateway-grid">
+          <a href="#guide" class="gateway-card">
+            <span class="gateway-kicker">01 · الموسوعة</span>
+            <h3 class="gateway-title">موسوعة الطيور</h3>
+            <p class="gateway-desc">55 نوعاً موثقاً بصفحات مستقلة، وصور واقعية، ولوحات تعرف، ومصفوفة تواجد شهري.</p>
+            <span class="gateway-link">تصفّح الموسوعة ←</span>
+          </a>
+          <a href="comparisons.html" class="gateway-card">
+            <span class="gateway-kicker">02 · التمييز الميداني</span>
+            <h3 class="gateway-title">المقارنات العلمية</h3>
+            <p class="gateway-desc">بطاقات «يشبه ماذا؟» المعتمدة مع أداة مقارنة بصرية تفاعلية بين أي نوعين.</p>
+            <span class="gateway-link">افتح المقارنات ←</span>
+          </a>
+          <a href="articles.html" class="gateway-card">
+            <span class="gateway-kicker">03 · المعرفة</span>
+            <h3 class="gateway-title">المقالات العلمية</h3>
+            <p class="gateway-desc">مساحة تحريرية للموضوعات المتخصصة في سلوك الطيور والهجرة والبيئة الساحلية.</p>
+            <span class="gateway-link">استعرض المحاور ←</span>
+          </a>
+          <a href="publications.html" class="gateway-card">
+            <span class="gateway-kicker">04 · المكتبة</span>
+            <h3 class="gateway-title">الكتب والإصدارات</h3>
+            <p class="gateway-desc">دليل طيور السواحل والأراضي الرطبة بولاية دبا والإصدارات العلمية القادمة.</p>
+            <span class="gateway-link">زيارة المكتبة ←</span>
+          </a>
+          <a href="gallery.html" class="gateway-card">
+            <span class="gateway-kicker">05 · الأرشيف البصري</span>
+            <h3 class="gateway-title">مكتبة الصور والرسومات</h3>
+            <p class="gateway-desc">معرض منظم للصور الميدانية ولوحات التعرف متعددة الوضعيات ومشاهد الموائل.</p>
+            <span class="gateway-link">افتح المعرض ←</span>
+          </a>
+          <a href="sounds.html" class="gateway-card">
+            <span class="gateway-kicker">06 · الأرشيف الصوتي</span>
+            <h3 class="gateway-title">مكتبة الأصوات</h3>
+            <p class="gateway-desc">55 تسجيلاً صوتياً موثّقاً من Xeno-canto مع كامل بيانات المسجِّلين والتراخيص.</p>
+            <span class="gateway-link">استمع للأصوات ←</span>
+          </a>
+          <a href="habitats.html" class="gateway-card">
+            <span class="gateway-kicker">07 · البيئة</span>
+            <h3 class="gateway-title">الحياة الفطرية والموائل</h3>
+            <p class="gateway-desc">الأخوار وأشجار القرم والمسطحات المدّية والسواحل الصخرية في ولاية دبا.</p>
+            <span class="gateway-link">استكشف الموائل ←</span>
+          </a>
+          <a href="observations.html" class="gateway-card">
+            <span class="gateway-kicker">08 · الرصد</span>
+            <h3 class="gateway-title">الرصد والبيانات والخرائط</h3>
+            <p class="gateway-desc">تدوين المشاهدات المحلية وتصدير CSV وبنية خرائط مواقع الرصد الموثّقة.</p>
+            <span class="gateway-link">صفحة الرصد ←</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <!-- About Section -->
     <section class="section" id="about">
@@ -588,7 +654,8 @@
 
           <div class="modal-actions modal-actions-split">
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" id="copyLinkBtn">نسخ رابط الطائر</button>
+              <a href="species.html?id=bird-1" class="btn btn-primary btn-sm" id="openSpeciesPageLink">صفحة النوع المستقلة</a>
+              <button type="button" class="btn btn-outline btn-sm" id="copyLinkBtn">نسخ رابط الطائر</button>
               <button type="button" class="btn btn-outline btn-sm" id="copyCitationBtn">نسخ المرجع</button>
               <button type="button" class="btn btn-outline btn-sm" id="printSheetBtn">طباعة</button>
             </div>
@@ -652,21 +719,24 @@
         <div>
           <div class="footer-heading">أقسام المنصة</div>
           <ul class="footer-links">
-            <li><a href="#about">عن رَفيف دِبّا</a></li>
-            <li><a href="#habitats">الموائل الساحلية</a></li>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
             <li><a href="#guide">موسوعة الطيور (55 نوعاً)</a></li>
-            <li><a href="#seasonality">الأنماط الموسمية</a></li>
-            <li><a href="#publication">الإصدارات والأدلة</a></li>
-            <li><a href="#contribute">توثيق مشاهدة</a></li>
+            <li><a href="comparisons.html">المقارنات العلمية</a></li>
+            <li><a href="articles.html">المقالات والموضوعات</a></li>
+            <li><a href="publications.html">الكتب والإصدارات</a></li>
+            <li><a href="gallery.html">مكتبة الصور والرسومات</a></li>
+            <li><a href="sounds.html">مكتبة الأصوات الموثّقة</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-heading">الإشراف والإعداد</div>
+          <div class="footer-heading">الموائل والرصد والإشراف</div>
           <ul class="footer-links">
-            <li><strong>مركز دبا – إدارة البيئة بمحافظة مسندم</strong></li>
-            <li>إعداد المادة العلمية: علي العبيدي</li>
-            <li>سلطنة عُمان · ولاية دبا</li>
+            <li><a href="habitats.html">الحياة الفطرية والموائل في دبا</a></li>
+            <li><a href="observations.html">الرصد والبيانات الميدانية</a></li>
+            <li><a href="map.html">الخرائط ومواقع الرصد</a></li>
+            <li style="margin-top:0.5rem;"><strong>مركز دبا – إدارة البيئة بمحافظة مسندم</strong></li>
+            <li>إعداد المادة العلمية: علي العبيدي · سلطنة عُمان</li>
           </ul>
         </div>
       </div>
@@ -678,7 +748,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=20261224e"></script>
-  <script src="app.js?v=20261224e"></script>
+  <script src="data.js?v=20261224f"></script>
+  <script src="app.js?v=20261224f"></script>
 </body>
 </html>

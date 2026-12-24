@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المقارنات العلمية | رَفيف دِبّا — RAFEF DIBBA</title>
+  <meta name="description" content="مقارنات علمية بصرية بين أنواع الطيور المتشابهة في ولاية دبا مع أداة مقارنة تفاعلية بين أي نوعين.">
+  <meta name="theme-color" content="#0B3A2E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224f">
+</head>
+<body data-page="comparisons">
+  <div id="rafefHeaderMount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="page-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a> / <span>المقارنات العلمية</span>
+      </nav>
+      <h1 class="page-banner-title">المقارنات العلمية بين الأنواع المتشابهة</h1>
+      <p class="page-banner-lead">
+        مقارنات بصرية وعلمية للتمييز الميداني بين الأنواع المتقاربة في الشكل واللون والموئل، بالإضافة إلى أداة مقارنة فورية بين أي نوعين من الموسوعة.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <span class="eyebrow">أداة مقارنة تفاعلية</span>
+      <h2 class="section-title" style="margin-bottom:1rem;">قارن بين أي نوعين في الموسوعة</h2>
+
+      <div class="compare-controls">
+        <div>
+          <label for="selectSpeciesA">النوع الأول</label>
+          <select id="selectSpeciesA"></select>
+        </div>
+        <div>
+          <label for="selectSpeciesB">النوع الثاني</label>
+          <select id="selectSpeciesB"></select>
+        </div>
+      </div>
+
+      <div id="interactiveCompareOut"></div>
+
+      <div style="margin-top:3.5rem;">
+        <span class="eyebrow">مقارنات موثّقة من الدليل</span>
+        <h2 class="section-title" style="margin-bottom:1.25rem;">بطاقات «يشبه ماذا؟» المعتمدة</h2>
+        <div id="editorialComparisonsOut"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="rafefFooterMount"></div>
+
+  <script src="data.js?v=20261224f"></script>
+  <script src="data/platform-data.js?v=20261224f"></script>
+  <script src="shared.js?v=20261224f"></script>
+  <script>
+    (function () {
+      const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
+      const selA = document.getElementById('selectSpeciesA');
+      const selB = document.getElementById('selectSpeciesB');
+      const out = document.getElementById('interactiveCompareOut');
+
+      const optsHtml = GUIDE_BIRDS.map((b) => `<option value="${esc(b.id)}">#${b.number} · ${esc(b.nameAr)} (${esc(b.scientific)})</option>`).join('');
+      selA.innerHTML = optsHtml;
+      selB.innerHTML = optsHtml;
+
+      const params = new URLSearchParams(window.location.search);
+      selA.value = GUIDE_BIRDS.some((b) => b.id === params.get('a')) ? params.get('a') : 'bird-2';
+      selB.value = GUIDE_BIRDS.some((b) => b.id === params.get('b')) ? params.get('b') : 'bird-10';
+
+      function bindLightbox(root) {
+        root.querySelectorAll('[data-lightbox-src]').forEach((img) => {
+          img.addEventListener('click', () => {
+            if (window.RafefLightbox) window.RafefLightbox.open(img.dataset.lightboxSrc, img.dataset.lightboxCap);
+          });
+        });
+      }
+
+      function renderPair() {
+        const a = GUIDE_BIRDS.find((b) => b.id === selA.value) || GUIDE_BIRDS[0];
+        const b = GUIDE_BIRDS.find((x) => x.id === selB.value) || GUIDE_BIRDS[1];
+        const fieldMonths = (sp) => (sp.months || []).filter((m) => m === 2).length;
+
+        out.innerHTML = `
+          <div class="compare-pair-grid">
+            ${[a, b].map((sp) => `
+              <article class="compare-card">
+                <img src="${esc(sp.photo)}" alt="${esc(sp.nameAr)}" data-lightbox-src="${esc(sp.photo)}" data-lightbox-cap="${esc(sp.nameAr)} (${esc(sp.scientific)})">
+                <div class="compare-card-body">
+                  <div style="font-size:0.78rem;color:var(--brand-kingfisher);font-weight:700;">النوع #${sp.number}</div>
+                  <h3 style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);">${esc(sp.nameAr)}</h3>
+                  <div style="font-size:0.86rem;color:var(--ink-muted);font-family:var(--font-latin);font-style:italic;">${esc(sp.scientific)} · ${esc(sp.nameEn)}</div>
+                  <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <a href="species.html?id=${encodeURIComponent(sp.id)}" class="btn btn-outline btn-sm">صفحة النوع</a>
+                    ${sp.plate ? `<button type="button" class="btn btn-outline btn-sm" data-lightbox-src="${esc(sp.plate)}" data-lightbox-cap="${esc(sp.nameAr)} — لوحة التعرف">عرض لوحة التعرف</button>` : ''}
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+
+          <table class="compare-table">
+            <tbody>
+              <tr><th>الفصيلة</th><td>${esc(a.family)}</td><td>${esc(b.family)}</td></tr>
+              <tr><th>الطول</th><td>${esc(a.length)}</td><td>${esc(b.length)}</td></tr>
+              <tr><th>حالة التواجد</th><td>${esc(a.residency)}</td><td>${esc(b.residency)}</td></tr>
+              <tr><th>حالة الحفظ (IUCN)</th><td>${esc(a.iucnLabel)} (${esc(a.iucnCode)}) · ${esc(a.trend)}</td><td>${esc(b.iucnLabel)} (${esc(b.iucnCode)}) · ${esc(b.trend)}</td></tr>
+              <tr><th>أشهر السجل الميداني</th><td>${fieldMonths(a)} شهراً موثقاً ميدانياً</td><td>${fieldMonths(b)} شهراً موثقاً ميدانياً</td></tr>
+              <tr><th>الغذاء</th><td>${esc(a.diet)}</td><td>${esc(b.diet)}</td></tr>
+              <tr><th>الوصف المختصر</th><td>${esc(a.description)}</td><td>${esc(b.description)}</td></tr>
+            </tbody>
+          </table>
+        `;
+        bindLightbox(out);
+      }
+
+      selA.addEventListener('change', renderPair);
+      selB.addEventListener('change', renderPair);
+      renderPair();
+
+      const edRoot = document.getElementById('editorialComparisonsOut');
+      edRoot.innerHTML = RAFEF_COMPARISONS.map((c) => {
+        const spA = GUIDE_BIRDS.find((x) => x.id === c.speciesA);
+        const spB = GUIDE_BIRDS.find((x) => x.id === c.speciesB);
+        if (!spA || !spB) return '';
+        return `
+          <article class="editorial-comp-card" id="${esc(c.id)}">
+            <span class="editorial-card-tag">${esc(c.category)}</span>
+            <h3 style="font-family:var(--font-display);font-size:1.45rem;color:var(--brand-forest);margin-top:0.5rem;">${esc(c.title)}</h3>
+            <div class="editorial-comp-photos">
+              ${[spA, spB].map((sp) => `
+                <figure>
+                  <img src="${esc(sp.photo)}" alt="${esc(sp.nameAr)}" data-lightbox-src="${esc(sp.photo)}" data-lightbox-cap="${esc(sp.nameAr)} (${esc(sp.scientific)})">
+                  <figcaption>
+                    <strong>${esc(sp.nameAr)}</strong>
+                    <a href="species.html?id=${encodeURIComponent(sp.id)}" style="color:var(--brand-teal);font-size:0.8rem;">بطاقة النوع ←</a>
+                  </figcaption>
+                </figure>
+              `).join('')}
+            </div>
+            <p style="line-height:1.85;color:var(--ink-secondary);">${esc(c.guideText)}</p>
+            <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:0.65rem;">${esc(c.sourceNote)}</div>
+          </article>
+        `;
+      }).join('');
+      bindLightbox(edRoot);
+    })();
+  </script>
+</body>
+</html>

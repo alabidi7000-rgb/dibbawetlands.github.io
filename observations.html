@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرصد والبيانات الميدانية | رَفيف دِبّا — RAFEF DIBBA</title>
+  <meta name="description" content="أداة التدوين الميداني المحلي للمشاهدات وتصدير CSV، وبنية التطوير المستقبلية لمرصد رَفيف دِبّا الرقمي.">
+  <meta name="theme-color" content="#0B3A2E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224f">
+</head>
+<body data-page="observations">
+  <div id="rafefHeaderMount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="page-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a> / <span>الرصد والبيانات</span>
+      </nav>
+      <h1 class="page-banner-title">الرصد الميداني والبيانات</h1>
+      <p class="page-banner-lead">
+        دفتر رصد ميداني لتسجيل المشاهدات وتصديرها بصيغة CSV، يُمثّل النواة الأولية لبناء مرصد رقمي مركزي مستقبلاً.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="science-notice">
+        <strong>توضيح تقني وعلمي مهم:</strong> نظام تسجيل المشاهدات الحالي يحفظ البيانات <strong>محلياً في متصفحك فقط (<code>localStorage</code>)</strong> ولا يُرسلها إلى قاعدة بيانات مركزية بعد، كما أن الصور المرفقة للمعاينة لا تُخزّن على خادم. يمكنك تصدير سجلاتك في أي وقت بصيغة <strong>CSV</strong> لمشاركتها ومراجعتها علمياً، وسيتم ربط هذا القسم بقاعدة بيانات مركزية ومراجعة علمية في المرحلة الرابعة بعد بناء البنية الخلفية واختبارها.
+      </div>
+
+      <div class="species-sections-grid" style="margin-top:0;">
+        <div class="species-card-block">
+          <h2>تسجيل مشاهدة ميدانية محلية</h2>
+          <form id="obsPageForm" style="display:flex;flex-direction:column;gap:0.9rem;">
+            <div>
+              <label for="pObsSpecies" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">النوع المرصود *</label>
+              <input type="text" id="pObsSpecies" list="pSpeciesList" required placeholder="اختر أو اكتب اسم النوع..." style="width:100%;padding:0.6rem 0.8rem;border:1px solid var(--border-strong);border-radius:var(--radius-md);font-family:var(--font-sans);">
+              <datalist id="pSpeciesList"></datalist>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              <div>
+                <label for="pObsDate" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">التاريخ *</label>
+                <input type="date" id="pObsDate" required style="width:100%;padding:0.6rem 0.8rem;border:1px solid var(--border-strong);border-radius:var(--radius-md);font-family:var(--font-sans);">
+              </div>
+              <div>
+                <label for="pObsCount" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">عدد الأفراد</label>
+                <input type="number" id="pObsCount" min="1" value="1" style="width:100%;padding:0.6rem 0.8rem;border:1px solid var(--border-strong);border-radius:var(--radius-md);font-family:var(--font-sans);">
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              <div>
+                <label for="pObsHabitat" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">الموئل / الموقع</label>
+                <select id="pObsHabitat" style="width:100%;padding:0.6rem 0.8rem;border:1px solid var(--border-strong);border-radius:var(--radius-md);font-family:var(--font-sans);">
+                  <option>الأخوار الساحلية</option>
+                  <option>أشجار القرم</option>
+                  <option>المسطحات المدّية والرملية</option>
+                  <option>تجمعات المياه المعالجة والسدود</option>
+                  <option>الحواف الصخرية والبحر المفتوح</option>
+                </select>
+              </div>
+              <div>
+                <label for="pObsObserver" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">اسم الراصد</label>
+                <input type="text" id="pObsObserver" placeholder="اختياري" style="width:100%;padding:0.6rem 0.8rem;border:1px solid var(--border-strong);border-radius:var(--radius-md);font-family:var(--font-sans);">
+              </div>
+            </div>
+            <div>
+              <label for="pObsNotes" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">ملاحظات ميدانية</label>
+              <textarea id="pObsNotes" rows="3" placeholder="السلوك، حالة المد، الطور اللوني، أو تفاصيل التمييز..." style="width:100%;padding:0.6rem 0.8rem;border:1px solid var(--border-strong);border-radius:var(--radius-md);font-family:var(--font-sans);"></textarea>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+              <button type="submit" class="btn btn-primary">حفظ في دفتر المتصفح المحلي</button>
+              <button type="button" class="btn btn-outline" id="pExportBtn">تصدير السجلات (CSV)</button>
+            </div>
+            <div id="pFeedback" style="font-size:0.84rem;color:var(--brand-teal);font-weight:600;"></div>
+          </form>
+        </div>
+
+        <div class="species-card-block">
+          <h2>سجلاتك المحلية المحفوظة</h2>
+          <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:1rem;">تُقرأ نفس سجلات التخزين المحلي المشتركة مع الصفحة الرئيسية.</p>
+          <div id="pLogList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="rafefFooterMount"></div>
+
+  <script src="data.js?v=20261224f"></script>
+  <script src="data/platform-data.js?v=20261224f"></script>
+  <script src="shared.js?v=20261224f"></script>
+  <script>
+    (function () {
+      const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
+      const STORAGE_KEY = 'dibba_birds_local_logs_v1';
+      const listEl = document.getElementById('pLogList');
+      const feedback = document.getElementById('pFeedback');
+      const dateInput = document.getElementById('pObsDate');
+      dateInput.value = new Date().toISOString().split('T')[0];
+
+      document.getElementById('pSpeciesList').innerHTML = GUIDE_BIRDS
+        .map((b) => `<option value="${esc(b.nameAr)} (${esc(b.nameEn)})"></option>`).join('');
+
+      function loadLogs() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+      }
+      function saveLogs(logs) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); } catch {}
+      }
+
+      function render() {
+        const logs = loadLogs();
+        if (!logs.length) {
+          listEl.innerHTML = '<div class="log-empty">لا توجد سجلات محلية محفوظة في هذا المتصفح بعد.</div>';
+          return;
+        }
+        listEl.innerHTML = logs.map((l, idx) => `
+          <article class="log-entry" style="margin-bottom:0.75rem;">
+            <div class="log-entry-top">
+              <span class="log-entry-title">${esc(l.species)} × ${esc(l.count)}</span>
+              <button type="button" class="log-remove" data-idx="${idx}">حذف</button>
+            </div>
+            <div class="log-entry-meta">${esc(l.date)} · ${esc(l.habitat)}${l.observer ? ` · الراصد: ${esc(l.observer)}` : ''}</div>
+            ${l.notes ? `<p class="log-entry-notes">${esc(l.notes)}</p>` : ''}
+          </article>
+        `).join('');
+      }
+
+      document.getElementById('obsPageForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const logs = loadLogs();
+        logs.unshift({
+          id: `LOCAL-${Date.now()}`,
+          species: document.getElementById('pObsSpecies').value.trim(),
+          count: document.getElementById('pObsCount').value || '1',
+          date: dateInput.value,
+          habitat: document.getElementById('pObsHabitat').value,
+          observer: document.getElementById('pObsObserver').value.trim(),
+          basis: 'سجل ميداني محلي',
+          notes: document.getElementById('pObsNotes').value.trim(),
+          hasPhoto: false
+        });
+        saveLogs(logs);
+        render();
+        e.target.reset();
+        dateInput.value = new Date().toISOString().split('T')[0];
+        feedback.textContent = 'تم حفظ المشاهدة محلياً في المتصفح بنجاح.';
+        setTimeout(() => { feedback.textContent = ''; }, 4000);
+      });
+
+      listEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.log-remove');
+        if (!btn) return;
+        const logs = loadLogs();
+        logs.splice(Number(btn.dataset.idx), 1);
+        saveLogs(logs);
+        render();
+      });
+
+      document.getElementById('pExportBtn').addEventListener('click', () => {
+        const logs = loadLogs();
+        if (!logs.length) {
+          feedback.textContent = 'لا توجد سجلات محلية لتصديرها.';
+          return;
+        }
+        const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const csv = '\uFEFF' + ['ID,Species,Count,Date,Habitat,Observer,Basis,Notes',
+          ...logs.map((l) => [l.id, l.species, l.count, l.date, l.habitat, l.observer || '', l.basis || '', l.notes || ''].map(cell).join(','))
+        ].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'rafef-dibba-local-observations.csv';
+        a.click();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

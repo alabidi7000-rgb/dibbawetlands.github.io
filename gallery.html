@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتبة الصور والرسومات العلمية | رَفيف دِبّا — RAFEF DIBBA</title>
+  <meta name="description" content="معرض علمي منظم للصور الميدانية ولوحات التعرف متعددة الوضعيات وموائل ولاية دبا بسلطنة عُمان.">
+  <meta name="theme-color" content="#0B3A2E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224f">
+</head>
+<body data-page="gallery">
+  <div id="rafefHeaderMount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="page-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a> / <span>مكتبة الصور والرسومات</span>
+      </nav>
+      <h1 class="page-banner-title">مكتبة الصور والرسومات العلمية</h1>
+      <p class="page-banner-lead">
+        أرشيف بصري يجمع الصور الميدانية للطيور ولوحات التعرف العلمية متعددة الوضعيات ومشاهد الموائل الساحلية في دبا — انقر على أي صورة للعرض بملء الشاشة والتكبير.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem;">
+        <div class="filter-pills" id="galleryTabs" role="group" aria-label="تصفية المعرض">
+          <button type="button" class="filter-pill active" data-tab="all">الكل</button>
+          <button type="button" class="filter-pill" data-tab="photos">الصور الميدانية</button>
+          <button type="button" class="filter-pill" data-tab="plates">لوحات التعرف العلمية</button>
+          <button type="button" class="filter-pill" data-tab="habitats">الموائل الطبيعية</button>
+        </div>
+        <input type="search" id="gallerySearch" placeholder="ابحث باسم الطائر أو الاسم العلمي..." style="padding:0.55rem 0.9rem;border:1px solid var(--border-strong);border-radius:var(--radius-md);min-width:250px;font-family:var(--font-sans);">
+      </div>
+
+      <div id="galleryCount" style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:1rem;"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </main>
+
+  <div id="rafefFooterMount"></div>
+
+  <script src="data.js?v=20261224f"></script>
+  <script src="data/platform-data.js?v=20261224f"></script>
+  <script src="shared.js?v=20261224f"></script>
+  <script>
+    (function () {
+      const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
+      const items = [];
+
+      GUIDE_BIRDS.forEach((b) => {
+        if (b.photo && b.photo !== b.plate) {
+          items.push({ type: 'photos', src: b.photo, title: b.nameAr, sub: b.scientific, tag: `صورة ميدانية · #${b.number}`, href: `species.html?id=${encodeURIComponent(b.id)}` });
+        }
+        if (b.plate) {
+          items.push({ type: 'plates', src: b.plate, title: `${b.nameAr} — لوحة التعرف`, sub: b.scientific, tag: `لوحة علمية · #${b.number}`, href: `species.html?id=${encodeURIComponent(b.id)}`, isPlate: true });
+        }
+      });
+
+      const seenHabImg = new Set();
+      RAFEF_HABITATS_EXTENDED.forEach((h) => {
+        if (seenHabImg.has(h.image)) return;
+        seenHabImg.add(h.image);
+        items.push({ type: 'habitats', src: h.image, title: h.title, sub: 'بيئات ولاية دبا', tag: 'موائل طبيعية', href: 'habitats.html' });
+      });
+
+      let activeTab = 'all';
+      let query = '';
+
+      const grid = document.getElementById('galleryGrid');
+      const countEl = document.getElementById('galleryCount');
+
+      function render() {
+        const q = query.trim().toLowerCase();
+        const filtered = items.filter((it) => {
+          if (activeTab !== 'all' && it.type !== activeTab) return false;
+          if (q && !(it.title.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q))) return false;
+          return true;
+        });
+
+        countEl.textContent = `عرض ${filtered.length} عنصراً بصرياً موثقاً`;
+        grid.innerHTML = filtered.map((it) => `
+          <article class="gallery-item${it.isPlate ? ' is-plate' : ''}">
+            <img loading="lazy" src="${esc(it.src)}" alt="${esc(it.title)}" data-lightbox-src="${esc(it.src)}" data-lightbox-cap="${esc(it.title)} — ${esc(it.sub)}">
+            <div class="gallery-item-meta">
+              <span style="font-size:0.72rem;font-weight:700;color:var(--brand-kingfisher);">${esc(it.tag)}</span>
+              <strong style="font-size:0.96rem;color:var(--brand-forest);">${esc(it.title)}</strong>
+              <span style="font-size:0.8rem;color:var(--ink-muted);font-family:var(--font-latin);font-style:italic;">${esc(it.sub)}</span>
+              <a href="${it.href}" style="font-size:0.8rem;color:var(--brand-teal);font-weight:600;margin-top:0.25rem;">فتح التفاصيل ←</a>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-lightbox-src]').forEach((img) => {
+          img.addEventListener('click', () => {
+            if (window.RafefLightbox) window.RafefLightbox.open(img.dataset.lightboxSrc, img.dataset.lightboxCap);
+          });
+        });
+      }
+
+      document.getElementById('galleryTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-tab]');
+        if (!btn) return;
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('#galleryTabs button').forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+
+      document.getElementById('gallerySearch').addEventListener('input', (e) => {
+        query = e.target.value;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
