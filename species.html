@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261224n">
+  <link rel="stylesheet" href="styles.css?v=20261224p">
 </head>
 <body data-page="encyclopedia">
   <div id="rafefHeaderMount"></div>
@@ -37,10 +37,11 @@
 
   <div id="rafefFooterMount"></div>
 
-  <script src="data.js?v=20261224n"></script>
-  <script src="data/platform-data.js?v=20261224n"></script>
-  <script src="data/bird-audio-clips.js?v=20261224n"></script>
-  <script src="shared.js?v=20261224n"></script>
+  <script src="data.js?v=20261224p"></script>
+  <script src="data/platform-data.js?v=20261224p"></script>
+  <script src="data/bird-audio-clips.js?v=20261224p"></script>
+  <script src="data/species-enrichment.js?v=20261224p"></script>
+  <script src="shared.js?v=20261224p"></script>
   <script>
     (function () {
       const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
@@ -49,6 +50,8 @@
       const idx = GUIDE_BIRDS.findIndex((b) => b.id === rawId || String(b.number) === rawId);
       const bird = idx >= 0 ? GUIDE_BIRDS[idx] : GUIDE_BIRDS[0];
       const realIdx = idx >= 0 ? idx : 0;
+      const enrich = (window.SPECIES_ENRICHMENT && window.SPECIES_ENRICHMENT[bird.id]) || null;
+      const dietCatalog = window.DIET_DETAILS_CATALOG || {};
 
       const clips = (window.BIRD_AUDIO_CLIPS && window.BIRD_AUDIO_CLIPS[bird.id]) || (bird.audio ? [{
         type: 'call',
@@ -66,13 +69,46 @@
       document.getElementById('spSubtitle').innerHTML = `<span>${esc(bird.nameEn)}</span> · <em style="font-family:var(--font-latin);font-style:italic;">${esc(bird.scientific)}</em>${bird.altNames ? ` · أسماء بديلة: ${esc(bird.altNames)}` : ''}`;
 
       const grp = SPECIES_GROUPS.find((g) => g.id === bird.group);
-      const dietMatches = DIET_ICONS.filter((d) => (bird.diet || '').includes(d.key));
-      const dietHtml = dietMatches.length
-        ? `<div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.5rem;">${dietMatches.map((d) => `
-            <span style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.35rem 0.7rem;border:1px solid var(--border-hairline);border-radius:999px;background:var(--brand-ivory);font-size:0.84rem;">
-              <img src="${d.icon}" alt="" style="width:22px;height:22px;object-fit:contain;">
-              ${esc(d.label)}
-            </span>`).join('')}</div>`
+
+      let remDiet = bird.diet || '';
+      const dietItems = [];
+      const seenDiet = new Set();
+      DIET_ICONS.forEach((d) => {
+        if (remDiet.includes(d.key) && !seenDiet.has(d.key)) {
+          const cat = dietCatalog[d.key] || {};
+          dietItems.push({
+            key: d.key,
+            label: cat.label || d.label,
+            icon: d.icon,
+            emoji: cat.emoji || '',
+            examples: cat.examples || ''
+          });
+          seenDiet.add(d.key);
+          remDiet = remDiet.replaceAll(d.key, '');
+        }
+      });
+      Object.keys(dietCatalog).forEach((key) => {
+        if (remDiet.includes(key) && !seenDiet.has(key)) {
+          const cat = dietCatalog[key];
+          dietItems.push({
+            key,
+            label: cat.label || key,
+            icon: cat.icon,
+            emoji: cat.emoji || '',
+            examples: cat.examples || ''
+          });
+          seenDiet.add(key);
+          remDiet = remDiet.replaceAll(key, '');
+        }
+      });
+
+      const dietHtml = dietItems.length
+        ? `<div class="diet-icons-grid" id="spDietGrid">${dietItems.map((d, di) => `
+            <button type="button" class="diet-icon-card diet-interactive" data-diet-idx="${di}" aria-expanded="false">
+              <img src="${d.icon}" alt="${esc(d.label)}">
+              <span>${esc(d.label)}</span>
+            </button>`).join('')}</div>
+           <div class="diet-detail-box" id="spDietDetail" style="display:none;"></div>`
         : `<p>${esc(bird.diet || 'غير محدد')}</p>`;
 
       const monthCells = (bird.months || []).map((val, i) => {
@@ -103,8 +139,10 @@
             <span class="editorial-card-tag">${esc(grp ? grp.label : 'الطيور')}</span>
             <div class="species-meta-grid">
               <div class="species-meta-cell"><span>الاسم العلمي</span><strong style="font-family:var(--font-latin);font-style:italic;">${esc(bird.scientific)}</strong></div>
-              <div class="species-meta-cell"><span>الفصيلة</span><strong>${esc(bird.family)}</strong></div>
+              ${enrich ? `<div class="species-meta-cell"><span>الرتبة العلمية</span><strong>${esc(enrich.orderAr)} · <em style="font-family:var(--font-latin);font-style:italic;font-weight:500;">${esc(enrich.orderLat)}</em></strong></div>` : ''}
+              <div class="species-meta-cell"><span>الفصيلة</span><strong>${esc(bird.family)}${enrich && enrich.familyLat ? ` · <em style="font-family:var(--font-latin);font-style:italic;font-weight:500;">${esc(enrich.familyLat)}</em>` : ''}</strong></div>
               <div class="species-meta-cell"><span>الطول</span><strong>${esc(bird.length)}</strong></div>
+              ${enrich ? `<div class="species-meta-cell"><span>باع الجناحين</span><strong>${esc(enrich.wingspan)}</strong></div>` : ''}
               <div class="species-meta-cell"><span>حالة الحفظ (IUCN)</span><strong>${esc(bird.iucnLabel)} (${esc(bird.iucnCode)})</strong></div>
               <div class="species-meta-cell"><span>الاتجاه العالمي</span><strong>${esc(bird.trend)}</strong></div>
               <div class="species-meta-cell"><span>حالة التواجد في دبا</span><strong>${esc(bird.residency)}</strong></div>
@@ -143,6 +181,19 @@
           <div class="species-card-block">
             <h2>التعريف والصفات الشكلية والسلوك</h2>
             <p style="line-height:1.9;color:var(--ink-secondary);">${esc(bird.description)}</p>
+            ${enrich ? `
+              <details class="science-accordion">
+                <summary>الموئل والسلوك والتمييز الميداني · ${esc(enrich.activity)}</summary>
+                <div class="science-accordion-body">
+                  <div>
+                    <strong style="color:var(--brand-forest);font-size:0.8rem;">الموائل المفضّلة:</strong>
+                    <div class="habitat-pills">${(enrich.habitats || []).map((h) => `<span class="habitat-pill">${esc(h)}</span>`).join('')}</div>
+                  </div>
+                  <div><strong style="color:var(--brand-forest);">أسلوب التغذية والصيد:</strong> ${esc(enrich.foraging)}</div>
+                  <div class="field-tip-callout"><strong>علامة التمييز السريعة في الميدان:</strong> ${esc(enrich.fieldTip)}</div>
+                </div>
+              </details>
+            ` : ''}
             ${bird.funFact ? `
               <div class="science-notice" style="margin-top:1.25rem;margin-bottom:0;">
                 <strong>لقطة لافتة:</strong> ${esc(bird.funFact)}
@@ -152,7 +203,10 @@
 
           <div class="species-card-block">
             <h2>الغذاء وفترة التواجد الشهري</h2>
-            <div style="font-size:0.84rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.35rem;">النظام الغذائي</div>
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+              <span style="font-size:0.84rem;font-weight:700;color:var(--brand-forest);">النظام الغذائي بالرموز</span>
+              <span class="diet-hint">اضغط على أي رمز للتفصيل</span>
+            </div>
             ${dietHtml}
             <div style="font-size:0.84rem;font-weight:700;color:var(--brand-forest);margin-top:1.35rem;margin-bottom:0.55rem;">التواجد خلال الأشهر (يناير – ديسمبر)</div>
             <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0.4rem;">${monthCells}</div>
@@ -223,6 +277,37 @@
               (c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">المصدر</a>` : '') +
               (c.licenseUrl ? ` · <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">الرخصة</a>` : '');
           }
+        });
+      }
+
+      const spDietGrid = document.getElementById('spDietGrid');
+      const spDietDetail = document.getElementById('spDietDetail');
+      if (spDietGrid && spDietDetail) {
+        spDietGrid.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-diet-idx]');
+          if (!btn) return;
+          const isAlreadyActive = btn.classList.contains('active');
+          spDietGrid.querySelectorAll('button[data-diet-idx]').forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-expanded', 'false');
+          });
+          if (isAlreadyActive) {
+            spDietDetail.style.display = 'none';
+            return;
+          }
+          const item = dietItems[Number(btn.dataset.dietIdx)];
+          if (!item) return;
+          btn.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+          spDietDetail.innerHTML = `
+            <div class="diet-detail-title">
+              <span>${item.emoji}</span>
+              <span>${esc(item.label)}</span>
+            </div>
+            ${item.examples ? `<div><strong>أمثلة الفرائس:</strong> ${esc(item.examples)}</div>` : ''}
+            ${enrich && enrich.foraging ? `<div style="margin-top:0.3rem;"><strong>أسلوب التغذية:</strong> ${esc(enrich.foraging)}</div>` : ''}
+          `;
+          spDietDetail.style.display = 'block';
         });
       }
 

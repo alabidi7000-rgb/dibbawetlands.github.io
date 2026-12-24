@@ -535,31 +535,79 @@
 
     setModalMediaView('photo');
 
-    // Audio player inside modal
-    if (bird.audio) {
+    // Audio player inside modal (supports multiple behavioral calls per species)
+    const modalClips = (window.BIRD_AUDIO_CLIPS && window.BIRD_AUDIO_CLIPS[bird.id]) || (bird.audio ? [{
+      type: 'call',
+      labelAr: 'نداء عادي',
+      contextAr: '',
+      src: bird.audio,
+      xcid: bird.audioXcid || 'Xeno-canto',
+      recordist: bird.audioRecordist || 'مساهم Xeno-canto',
+      license: bird.audioLicense || '',
+      licenseUrl: bird.audioLicenseUrl || '',
+      sourceUrl: bird.audioSourceUrl || '#',
+      credit: bird.audioCredit || ''
+    }] : []);
+
+    if (modalClips.length) {
+      const renderModalCredit = (c) => {
+        if (!c.credit && !c.xcid) return '';
+        return `
+          <span>المصدر:</span>
+          <a href="${escapeHtml(c.sourceUrl || '#')}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(c.xcid || 'Xeno-canto')}</a>
+          <span aria-hidden="true">·</span>
+          <span>المسجّل:</span>
+          <span class="credit-ltr">${escapeHtml(c.recordist || 'مساهم Xeno-canto')}</span>
+          <span aria-hidden="true">·</span>
+          <span class="credit-ltr">Xeno-canto</span>
+          ${c.license ? `<span aria-hidden="true">·</span> ${c.licenseUrl ? `<a href="${escapeHtml(c.licenseUrl)}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(c.license)}</a>` : `<span class="credit-ltr">${escapeHtml(c.license)}</span>`}` : ''}
+        `;
+      };
+
+      const firstClip = modalClips[0];
       modalAudioBox.innerHTML = `
         <div class="audio-box-label">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
           </svg>
-          <strong>استمع لصوت الطائر</strong>
+          <strong>${modalClips.length > 1 ? `أصوات الطائر ومواضعها (${modalClips.length} تسجيلات)` : 'استمع لصوت الطائر'}</strong>
         </div>
-        <audio controls preload="none" src="${escapeHtml(bird.audio)}" class="modal-audio-el">
-          متصفحك لا يدعم تشغيل الصوت.
-        </audio>
-        ${bird.audioCredit ? `
-          <div class="audio-credit-line" aria-label="حقوق ومصدر التسجيل الصوتي">
-            <span>المصدر:</span>
-            <a href="${escapeHtml(bird.audioSourceUrl || '#')}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(bird.audioXcid || 'Xeno-canto')}</a>
-            <span aria-hidden="true">·</span>
-            <span>المسجّل:</span>
-            <span class="credit-ltr">${escapeHtml(bird.audioRecordist || 'مساهم Xeno-canto')}</span>
-            <span aria-hidden="true">·</span>
-            <span class="credit-ltr">Xeno-canto</span>
-            ${bird.audioLicense ? `<span aria-hidden="true">·</span> ${bird.audioLicenseUrl ? `<a href="${escapeHtml(bird.audioLicenseUrl)}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(bird.audioLicense)}</a>` : `<span class="credit-ltr">${escapeHtml(bird.audioLicense)}</span>`}` : ''}
+        ${modalClips.length > 1 ? `
+          <div class="audio-clip-pills" id="modalAudioPills">
+            ${modalClips.map((c, ci) => `<button type="button" class="audio-clip-pill${ci === 0 ? ' active' : ''}" data-clip-idx="${ci}">${escapeHtml(c.labelAr)}</button>`).join('')}
           </div>
         ` : ''}
+        ${firstClip.contextAr ? `<div class="audio-clip-context" id="modalAudioContext">${escapeHtml(firstClip.contextAr)}</div>` : '<div class="audio-clip-context" id="modalAudioContext" style="display:none;"></div>'}
+        <audio controls preload="none" src="${escapeHtml(firstClip.src)}" class="modal-audio-el" id="modalAudioPlayer">
+          متصفحك لا يدعم تشغيل الصوت.
+        </audio>
+        <div class="audio-credit-line" id="modalAudioCredit" aria-label="حقوق ومصدر التسجيل الصوتي">
+          ${renderModalCredit(firstClip)}
+        </div>
       `;
+
+      const pillsWrap = document.getElementById('modalAudioPills');
+      const playerEl = document.getElementById('modalAudioPlayer');
+      const ctxEl = document.getElementById('modalAudioContext');
+      const credEl = document.getElementById('modalAudioCredit');
+      if (pillsWrap && playerEl) {
+        pillsWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-clip-idx]');
+          if (!btn) return;
+          const c = modalClips[Number(btn.dataset.clipIdx)];
+          if (!c) return;
+          pillsWrap.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+          playerEl.pause();
+          playerEl.src = c.src;
+          playerEl.load();
+          playerEl.play().catch(() => {});
+          if (ctxEl) {
+            ctxEl.textContent = c.contextAr || '';
+            ctxEl.style.display = c.contextAr ? '' : 'none';
+          }
+          if (credEl) credEl.innerHTML = renderModalCredit(c);
+        });
+      }
     } else {
       const folderLink = bird.qrDriveUrl
         ? `<a href="${escapeHtml(bird.qrDriveUrl)}" target="_blank" rel="noopener" class="audio-folder-link">مجلد الصوت على Drive</a>`
@@ -603,31 +651,132 @@
     document.getElementById('modalDescription').textContent = bird.description || '—';
 
     const dietRegistry = (typeof DIET_ICONS !== 'undefined' && Array.isArray(DIET_ICONS)) ? DIET_ICONS : [];
+    const dietCatalog = window.DIET_DETAILS_CATALOG || {};
+    const enrich = (window.SPECIES_ENRICHMENT && window.SPECIES_ENRICHMENT[bird.id]) || null;
 
     const dietSec = document.getElementById('modalDietSection');
     const dietContainer = document.getElementById('modalDiet');
+    const dietDetailEl = document.getElementById('modalDietDetail');
     if (bird.diet) {
       let remDiet = bird.diet;
       const matched = [];
+      const seenKeys = new Set();
       dietRegistry.forEach((item) => {
-        if (remDiet.includes(item.key)) {
-          matched.push(item);
+        if (remDiet.includes(item.key) && !seenKeys.has(item.key)) {
+          const cat = dietCatalog[item.key] || {};
+          matched.push({
+            key: item.key,
+            label: cat.label || item.label,
+            icon: item.icon,
+            emoji: cat.emoji || '',
+            examples: cat.examples || ''
+          });
+          seenKeys.add(item.key);
           remDiet = remDiet.replaceAll(item.key, '');
         }
       });
+      Object.keys(dietCatalog).forEach((key) => {
+        if (remDiet.includes(key) && !seenKeys.has(key)) {
+          const cat = dietCatalog[key];
+          matched.push({
+            key,
+            label: cat.label || key,
+            icon: cat.icon,
+            emoji: cat.emoji || '',
+            examples: cat.examples || ''
+          });
+          seenKeys.add(key);
+          remDiet = remDiet.replaceAll(key, '');
+        }
+      });
+
+      if (dietDetailEl) {
+        dietDetailEl.style.display = 'none';
+        dietDetailEl.innerHTML = '';
+      }
+
       if (matched.length) {
-        dietContainer.innerHTML = matched.map((item) => `
-          <div class="diet-icon-card">
+        dietContainer.innerHTML = matched.map((item, di) => `
+          <button type="button" class="diet-icon-card diet-interactive" data-diet-idx="${di}" aria-expanded="false">
             <img src="${item.icon}" alt="${escapeHtml(item.label)}">
             <span>${escapeHtml(item.label)}</span>
-          </div>
+          </button>
         `).join('');
+
+        dietContainer.onclick = (e) => {
+          const btn = e.target.closest('button[data-diet-idx]');
+          if (!btn || !dietDetailEl) return;
+          const isAlreadyActive = btn.classList.contains('active');
+          dietContainer.querySelectorAll('button[data-diet-idx]').forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-expanded', 'false');
+          });
+          if (isAlreadyActive) {
+            dietDetailEl.style.display = 'none';
+            return;
+          }
+          const item = matched[Number(btn.dataset.dietIdx)];
+          if (!item) return;
+          btn.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+          dietDetailEl.innerHTML = `
+            <div class="diet-detail-title">
+              <span>${item.emoji}</span>
+              <span>${escapeHtml(item.label)}</span>
+            </div>
+            ${item.examples ? `<div><strong>أمثلة الفرائس:</strong> ${escapeHtml(item.examples)}</div>` : ''}
+            ${enrich && enrich.foraging ? `<div style="margin-top:0.3rem;"><strong>أسلوب التغذية:</strong> ${escapeHtml(enrich.foraging)}</div>` : ''}
+          `;
+          dietDetailEl.style.display = 'block';
+        };
       } else {
         dietContainer.textContent = bird.diet;
       }
       dietSec.style.display = 'block';
     } else {
       dietSec.style.display = 'none';
+    }
+
+    const scienceMount = document.getElementById('modalScienceMount');
+    if (scienceMount) {
+      if (enrich) {
+        const habs = (enrich.habitats || []).map((h) => `<span class="habitat-pill">${escapeHtml(h)}</span>`).join('');
+        scienceMount.innerHTML = `
+          <details class="science-accordion">
+            <summary>البطاقة العلمية الموسّعة · الرتبة، باع الجناحين، الموائل والسلوك</summary>
+            <div class="science-accordion-body">
+              <div class="science-mini-grid">
+                <div class="science-mini-cell">
+                  <span>الرتبة العلمية (Order)</span>
+                  <strong>${escapeHtml(enrich.orderAr)} · <em style="font-family:var(--font-latin);font-style:italic;font-weight:500;">${escapeHtml(enrich.orderLat)}</em></strong>
+                </div>
+                <div class="science-mini-cell">
+                  <span>الفصيلة اللاتينية (Family)</span>
+                  <strong style="font-family:var(--font-latin);font-style:italic;">${escapeHtml(enrich.familyLat)}</strong>
+                </div>
+                <div class="science-mini-cell">
+                  <span>باع الجناحين (Wingspan)</span>
+                  <strong>${escapeHtml(enrich.wingspan)}</strong>
+                </div>
+                <div class="science-mini-cell">
+                  <span>فترة النشاط</span>
+                  <strong>${escapeHtml(enrich.activity)}</strong>
+                </div>
+              </div>
+              ${habs ? `
+                <div>
+                  <strong style="color:var(--brand-forest);font-size:0.8rem;">الموائل المفضّلة:</strong>
+                  <div class="habitat-pills">${habs}</div>
+                </div>
+              ` : ''}
+              ${enrich.foraging ? `<div><strong style="color:var(--brand-forest);">أسلوب التغذية والسلوك:</strong> ${escapeHtml(enrich.foraging)}</div>` : ''}
+              ${enrich.fieldTip ? `<div class="field-tip-callout"><strong>علامة التمييز السريعة في الميدان:</strong> ${escapeHtml(enrich.fieldTip)}</div>` : ''}
+            </div>
+          </details>
+        `;
+      } else {
+        scienceMount.innerHTML = '';
+      }
     }
 
     const factSec = document.getElementById('modalFactSection');
