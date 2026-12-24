@@ -535,31 +535,79 @@
 
     setModalMediaView('photo');
 
-    // Audio player inside modal
-    if (bird.audio) {
+    // Audio player inside modal (supports multiple behavioral calls per species)
+    const modalClips = (window.BIRD_AUDIO_CLIPS && window.BIRD_AUDIO_CLIPS[bird.id]) || (bird.audio ? [{
+      type: 'call',
+      labelAr: 'نداء عادي',
+      contextAr: '',
+      src: bird.audio,
+      xcid: bird.audioXcid || 'Xeno-canto',
+      recordist: bird.audioRecordist || 'مساهم Xeno-canto',
+      license: bird.audioLicense || '',
+      licenseUrl: bird.audioLicenseUrl || '',
+      sourceUrl: bird.audioSourceUrl || '#',
+      credit: bird.audioCredit || ''
+    }] : []);
+
+    if (modalClips.length) {
+      const renderModalCredit = (c) => {
+        if (!c.credit && !c.xcid) return '';
+        return `
+          <span>المصدر:</span>
+          <a href="${escapeHtml(c.sourceUrl || '#')}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(c.xcid || 'Xeno-canto')}</a>
+          <span aria-hidden="true">·</span>
+          <span>المسجّل:</span>
+          <span class="credit-ltr">${escapeHtml(c.recordist || 'مساهم Xeno-canto')}</span>
+          <span aria-hidden="true">·</span>
+          <span class="credit-ltr">Xeno-canto</span>
+          ${c.license ? `<span aria-hidden="true">·</span> ${c.licenseUrl ? `<a href="${escapeHtml(c.licenseUrl)}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(c.license)}</a>` : `<span class="credit-ltr">${escapeHtml(c.license)}</span>`}` : ''}
+        `;
+      };
+
+      const firstClip = modalClips[0];
       modalAudioBox.innerHTML = `
         <div class="audio-box-label">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
           </svg>
-          <strong>استمع لصوت الطائر</strong>
+          <strong>${modalClips.length > 1 ? `أصوات الطائر ومواضعها (${modalClips.length} تسجيلات)` : 'استمع لصوت الطائر'}</strong>
         </div>
-        <audio controls preload="none" src="${escapeHtml(bird.audio)}" class="modal-audio-el">
-          متصفحك لا يدعم تشغيل الصوت.
-        </audio>
-        ${bird.audioCredit ? `
-          <div class="audio-credit-line" aria-label="حقوق ومصدر التسجيل الصوتي">
-            <span>المصدر:</span>
-            <a href="${escapeHtml(bird.audioSourceUrl || '#')}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(bird.audioXcid || 'Xeno-canto')}</a>
-            <span aria-hidden="true">·</span>
-            <span>المسجّل:</span>
-            <span class="credit-ltr">${escapeHtml(bird.audioRecordist || 'مساهم Xeno-canto')}</span>
-            <span aria-hidden="true">·</span>
-            <span class="credit-ltr">Xeno-canto</span>
-            ${bird.audioLicense ? `<span aria-hidden="true">·</span> ${bird.audioLicenseUrl ? `<a href="${escapeHtml(bird.audioLicenseUrl)}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(bird.audioLicense)}</a>` : `<span class="credit-ltr">${escapeHtml(bird.audioLicense)}</span>`}` : ''}
+        ${modalClips.length > 1 ? `
+          <div class="audio-clip-pills" id="modalAudioPills">
+            ${modalClips.map((c, ci) => `<button type="button" class="audio-clip-pill${ci === 0 ? ' active' : ''}" data-clip-idx="${ci}">${escapeHtml(c.labelAr)}</button>`).join('')}
           </div>
         ` : ''}
+        ${firstClip.contextAr ? `<div class="audio-clip-context" id="modalAudioContext">${escapeHtml(firstClip.contextAr)}</div>` : '<div class="audio-clip-context" id="modalAudioContext" style="display:none;"></div>'}
+        <audio controls preload="none" src="${escapeHtml(firstClip.src)}" class="modal-audio-el" id="modalAudioPlayer">
+          متصفحك لا يدعم تشغيل الصوت.
+        </audio>
+        <div class="audio-credit-line" id="modalAudioCredit" aria-label="حقوق ومصدر التسجيل الصوتي">
+          ${renderModalCredit(firstClip)}
+        </div>
       `;
+
+      const pillsWrap = document.getElementById('modalAudioPills');
+      const playerEl = document.getElementById('modalAudioPlayer');
+      const ctxEl = document.getElementById('modalAudioContext');
+      const credEl = document.getElementById('modalAudioCredit');
+      if (pillsWrap && playerEl) {
+        pillsWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-clip-idx]');
+          if (!btn) return;
+          const c = modalClips[Number(btn.dataset.clipIdx)];
+          if (!c) return;
+          pillsWrap.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+          playerEl.pause();
+          playerEl.src = c.src;
+          playerEl.load();
+          playerEl.play().catch(() => {});
+          if (ctxEl) {
+            ctxEl.textContent = c.contextAr || '';
+            ctxEl.style.display = c.contextAr ? '' : 'none';
+          }
+          if (credEl) credEl.innerHTML = renderModalCredit(c);
+        });
+      }
     } else {
       const folderLink = bird.qrDriveUrl
         ? `<a href="${escapeHtml(bird.qrDriveUrl)}" target="_blank" rel="noopener" class="audio-folder-link">مجلد الصوت على Drive</a>`
