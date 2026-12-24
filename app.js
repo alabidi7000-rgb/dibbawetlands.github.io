@@ -651,31 +651,132 @@
     document.getElementById('modalDescription').textContent = bird.description || '—';
 
     const dietRegistry = (typeof DIET_ICONS !== 'undefined' && Array.isArray(DIET_ICONS)) ? DIET_ICONS : [];
+    const dietCatalog = window.DIET_DETAILS_CATALOG || {};
+    const enrich = (window.SPECIES_ENRICHMENT && window.SPECIES_ENRICHMENT[bird.id]) || null;
 
     const dietSec = document.getElementById('modalDietSection');
     const dietContainer = document.getElementById('modalDiet');
+    const dietDetailEl = document.getElementById('modalDietDetail');
     if (bird.diet) {
       let remDiet = bird.diet;
       const matched = [];
+      const seenKeys = new Set();
       dietRegistry.forEach((item) => {
-        if (remDiet.includes(item.key)) {
-          matched.push(item);
+        if (remDiet.includes(item.key) && !seenKeys.has(item.key)) {
+          const cat = dietCatalog[item.key] || {};
+          matched.push({
+            key: item.key,
+            label: cat.label || item.label,
+            icon: item.icon,
+            emoji: cat.emoji || '',
+            examples: cat.examples || ''
+          });
+          seenKeys.add(item.key);
           remDiet = remDiet.replaceAll(item.key, '');
         }
       });
+      Object.keys(dietCatalog).forEach((key) => {
+        if (remDiet.includes(key) && !seenKeys.has(key)) {
+          const cat = dietCatalog[key];
+          matched.push({
+            key,
+            label: cat.label || key,
+            icon: cat.icon,
+            emoji: cat.emoji || '',
+            examples: cat.examples || ''
+          });
+          seenKeys.add(key);
+          remDiet = remDiet.replaceAll(key, '');
+        }
+      });
+
+      if (dietDetailEl) {
+        dietDetailEl.style.display = 'none';
+        dietDetailEl.innerHTML = '';
+      }
+
       if (matched.length) {
-        dietContainer.innerHTML = matched.map((item) => `
-          <div class="diet-icon-card">
+        dietContainer.innerHTML = matched.map((item, di) => `
+          <button type="button" class="diet-icon-card diet-interactive" data-diet-idx="${di}" aria-expanded="false">
             <img src="${item.icon}" alt="${escapeHtml(item.label)}">
             <span>${escapeHtml(item.label)}</span>
-          </div>
+          </button>
         `).join('');
+
+        dietContainer.onclick = (e) => {
+          const btn = e.target.closest('button[data-diet-idx]');
+          if (!btn || !dietDetailEl) return;
+          const isAlreadyActive = btn.classList.contains('active');
+          dietContainer.querySelectorAll('button[data-diet-idx]').forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-expanded', 'false');
+          });
+          if (isAlreadyActive) {
+            dietDetailEl.style.display = 'none';
+            return;
+          }
+          const item = matched[Number(btn.dataset.dietIdx)];
+          if (!item) return;
+          btn.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+          dietDetailEl.innerHTML = `
+            <div class="diet-detail-title">
+              <span>${item.emoji}</span>
+              <span>${escapeHtml(item.label)}</span>
+            </div>
+            ${item.examples ? `<div><strong>أمثلة الفرائس:</strong> ${escapeHtml(item.examples)}</div>` : ''}
+            ${enrich && enrich.foraging ? `<div style="margin-top:0.3rem;"><strong>أسلوب التغذية:</strong> ${escapeHtml(enrich.foraging)}</div>` : ''}
+          `;
+          dietDetailEl.style.display = 'block';
+        };
       } else {
         dietContainer.textContent = bird.diet;
       }
       dietSec.style.display = 'block';
     } else {
       dietSec.style.display = 'none';
+    }
+
+    const scienceMount = document.getElementById('modalScienceMount');
+    if (scienceMount) {
+      if (enrich) {
+        const habs = (enrich.habitats || []).map((h) => `<span class="habitat-pill">${escapeHtml(h)}</span>`).join('');
+        scienceMount.innerHTML = `
+          <details class="science-accordion">
+            <summary>البطاقة العلمية الموسّعة · الرتبة، باع الجناحين، الموائل والسلوك</summary>
+            <div class="science-accordion-body">
+              <div class="science-mini-grid">
+                <div class="science-mini-cell">
+                  <span>الرتبة العلمية (Order)</span>
+                  <strong>${escapeHtml(enrich.orderAr)} · <em style="font-family:var(--font-latin);font-style:italic;font-weight:500;">${escapeHtml(enrich.orderLat)}</em></strong>
+                </div>
+                <div class="science-mini-cell">
+                  <span>الفصيلة اللاتينية (Family)</span>
+                  <strong style="font-family:var(--font-latin);font-style:italic;">${escapeHtml(enrich.familyLat)}</strong>
+                </div>
+                <div class="science-mini-cell">
+                  <span>باع الجناحين (Wingspan)</span>
+                  <strong>${escapeHtml(enrich.wingspan)}</strong>
+                </div>
+                <div class="science-mini-cell">
+                  <span>فترة النشاط</span>
+                  <strong>${escapeHtml(enrich.activity)}</strong>
+                </div>
+              </div>
+              ${habs ? `
+                <div>
+                  <strong style="color:var(--brand-forest);font-size:0.8rem;">الموائل المفضّلة:</strong>
+                  <div class="habitat-pills">${habs}</div>
+                </div>
+              ` : ''}
+              ${enrich.foraging ? `<div><strong style="color:var(--brand-forest);">أسلوب التغذية والسلوك:</strong> ${escapeHtml(enrich.foraging)}</div>` : ''}
+              ${enrich.fieldTip ? `<div class="field-tip-callout"><strong>علامة التمييز السريعة في الميدان:</strong> ${escapeHtml(enrich.fieldTip)}</div>` : ''}
+            </div>
+          </details>
+        `;
+      } else {
+        scienceMount.innerHTML = '';
+      }
     }
 
     const factSec = document.getElementById('modalFactSection');

@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261224g">
+  <link rel="stylesheet" href="styles.css?v=20261224p">
 </head>
 <body data-page="home">
 
@@ -636,9 +636,13 @@
             <h4 class="modal-sec-heading">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
               <span>الغذاء</span>
+              <span class="diet-hint">اضغط على أي رمز للتفصيل</span>
             </h4>
             <div class="diet-icons-grid" id="modalDiet"></div>
+            <div class="diet-detail-box" id="modalDietDetail" style="display:none;"></div>
           </div>
+
+          <div id="modalScienceMount"></div>
 
           <div class="modal-section fact-callout" id="modalFactSection">
             <h4 class="modal-sec-heading">
@@ -757,8 +761,9 @@
     </div>
   </footer>
 
-  <script src="data.js?v=20261224o"></script>
-  <script src="data/bird-audio-clips.js?v=20261224o"></script>
-  <script src="app.js?v=20261224o"></script>
+  <script src="data.js?v=20261224p"></script>
+  <script src="data/bird-audio-clips.js?v=20261224p"></script>
+  <script src="data/species-enrichment.js?v=20261224p"></script>
+  <script src="app.js?v=20261224p"></script>
 </body>
 </html>
