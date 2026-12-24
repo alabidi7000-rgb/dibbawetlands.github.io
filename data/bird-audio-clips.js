@@ -1,5 +1,5 @@
 /**
- * رَفيف دِبّا | RAFEF DIBBA — سجل الأصوات المتعددة ومواضع النداءات (لجميع الـ 55 نوعاً)
+ * رَفيف دِبّا | RAFEF DIBBA — سجل الأصوات المتعددة ومواضع النداءات (لجميع الـ 76 نوعاً)
  * يضم تسجيلات موثّقة من Xeno-canto مصنّفة حسب السلوك (نداء عادي، نداء طيران، صوت إنذار/خطر، صوت تزاوج/تغريد أو مستعمرة)
  * مع كامل بيانات المسجِّلين وتراخيص المشاع الإبداعي دون تعديل data.js.
  */
@@ -478,6 +478,1056 @@ window.BIRD_AUDIO_CLIPS = {
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "sourceUrl": "https://xeno-canto.org/1133165",
       "credit": "XC1133165 · Paul Kelly · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-11": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في الأخوار والمياه الساحلية",
+      "src": "assets/audio/bird-11.mp3",
+      "xcid": "XC1151972",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1151972",
+      "credit": "XC1151972 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق في أسراب فوق السواحل والأراضي الرطبة",
+      "src": "assets/audio/bird-11-flight.mp3",
+      "xcid": "XC986875",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/986875",
+      "credit": "XC986875 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-11-alarm.mp3",
+      "xcid": "XC756154",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/756154",
+      "credit": "XC756154 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / مستعمرة",
+      "contextAr": "نداءات موسم التكاثر والتواصل داخل المستعمرات أو العروض الصوتية",
+      "src": "assets/audio/bird-11-breeding.mp3",
+      "xcid": "XC756153",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/756153",
+      "credit": "XC756153 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-12": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في الأخوار والمياه الساحلية",
+      "src": "assets/audio/bird-12.mp3",
+      "xcid": "XC1189534",
+      "recordist": "Paul Kelly",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1189534",
+      "credit": "XC1189534 · Paul Kelly · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق في أسراب فوق السواحل والأراضي الرطبة",
+      "src": "assets/audio/bird-12-flight.mp3",
+      "xcid": "XC1071521",
+      "recordist": "Esperanza Poveda",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1071521",
+      "credit": "XC1071521 · Esperanza Poveda · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-12-alarm.mp3",
+      "xcid": "XC530552",
+      "recordist": "Jordi Calvet",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/530552",
+      "credit": "XC530552 · Jordi Calvet · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / مستعمرة",
+      "contextAr": "نداءات موسم التكاثر والتواصل داخل المستعمرات أو العروض الصوتية",
+      "src": "assets/audio/bird-12-breeding.mp3",
+      "xcid": "XC800221",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/800221",
+      "credit": "XC800221 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-13": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في الأخوار والمياه الساحلية",
+      "src": "assets/audio/bird-13.mp3",
+      "xcid": "XC1165204",
+      "recordist": "Clément Bruneau",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1165204",
+      "credit": "XC1165204 · Clément Bruneau · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق في أسراب فوق السواحل والأراضي الرطبة",
+      "src": "assets/audio/bird-13-flight.mp3",
+      "xcid": "XC793072",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/793072",
+      "credit": "XC793072 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-13-alarm.mp3",
+      "xcid": "XC357398",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/357398",
+      "credit": "XC357398 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / مستعمرة",
+      "contextAr": "نداءات موسم التكاثر والتواصل داخل المستعمرات أو العروض الصوتية",
+      "src": "assets/audio/bird-13-breeding.mp3",
+      "xcid": "XC551531",
+      "recordist": "Nelson Conceição",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/551531",
+      "credit": "XC551531 · Nelson Conceição · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-14": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في الأخوار والمياه الساحلية",
+      "src": "assets/audio/bird-14.mp3",
+      "xcid": "XC765577",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/765577",
+      "credit": "XC765577 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق في أسراب فوق السواحل والأراضي الرطبة",
+      "src": "assets/audio/bird-14-flight.mp3",
+      "xcid": "XC1085685",
+      "recordist": "Andrew Harrop",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1085685",
+      "credit": "XC1085685 · Andrew Harrop · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-14-alarm.mp3",
+      "xcid": "XC986497",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/986497",
+      "credit": "XC986497 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / مستعمرة",
+      "contextAr": "نداءات موسم التكاثر والتواصل داخل المستعمرات أو العروض الصوتية",
+      "src": "assets/audio/bird-14-breeding.mp3",
+      "xcid": "XC986496",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/986496",
+      "credit": "XC986496 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-15": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في الأخوار والمياه الساحلية",
+      "src": "assets/audio/bird-15.mp3",
+      "xcid": "XC1152644",
+      "recordist": "Sunny Tseng",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1152644",
+      "credit": "XC1152644 · Sunny Tseng · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق في أسراب فوق السواحل والأراضي الرطبة",
+      "src": "assets/audio/bird-15-flight.mp3",
+      "xcid": "XC839104",
+      "recordist": "Uku Paal",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/839104",
+      "credit": "XC839104 · Uku Paal · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-15-alarm.mp3",
+      "xcid": "XC801047",
+      "recordist": "Francesco Barberini",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/801047",
+      "credit": "XC801047 · Francesco Barberini · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / مستعمرة",
+      "contextAr": "نداءات موسم التكاثر والتواصل داخل المستعمرات أو العروض الصوتية",
+      "src": "assets/audio/bird-15-breeding.mp3",
+      "xcid": "XC769863",
+      "recordist": "Gil Lissens",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/769863",
+      "credit": "XC769863 · Gil Lissens · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-16": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في الأخوار والمياه الساحلية",
+      "src": "assets/audio/bird-16.mp3",
+      "xcid": "XC1177593",
+      "recordist": "He Wenjin",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1177593",
+      "credit": "XC1177593 · He Wenjin · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق في أسراب فوق السواحل والأراضي الرطبة",
+      "src": "assets/audio/bird-16-flight.mp3",
+      "xcid": "XC778001",
+      "recordist": "Marcin Sołowiej",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/778001",
+      "credit": "XC778001 · Marcin Sołowiej · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-16-alarm.mp3",
+      "xcid": "XC1024402",
+      "recordist": "Richard E. Webster",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1024402",
+      "credit": "XC1024402 · Richard E. Webster · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / مستعمرة",
+      "contextAr": "نداءات موسم التكاثر والتواصل داخل المستعمرات أو العروض الصوتية",
+      "src": "assets/audio/bird-16-breeding.mp3",
+      "xcid": "XC835945",
+      "recordist": "Martin Billard",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/835945",
+      "credit": "XC835945 · Martin Billard · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-17": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-17.mp3",
+      "xcid": "XC1196418",
+      "recordist": "Dillen Ng",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1196418",
+      "credit": "XC1196418 · Dillen Ng · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-17-flight.mp3",
+      "xcid": "XC1194229",
+      "recordist": "Robert Bain",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1194229",
+      "credit": "XC1194229 · Robert Bain · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-17-alarm.mp3",
+      "xcid": "XC1104358",
+      "recordist": "Joan Theng",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1104358",
+      "credit": "XC1104358 · Joan Theng · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-17-breeding.mp3",
+      "xcid": "XC1097310",
+      "recordist": "Uku Paal",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1097310",
+      "credit": "XC1097310 · Uku Paal · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-18": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-18.mp3",
+      "xcid": "XC1052485",
+      "recordist": "Magnus Hellström",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1052485",
+      "credit": "XC1052485 · Magnus Hellström · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-18-flight.mp3",
+      "xcid": "XC903003",
+      "recordist": "Teet Sirotkin",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/903003",
+      "credit": "XC903003 · Teet Sirotkin · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-18-alarm.mp3",
+      "xcid": "XC522821",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/522821",
+      "credit": "XC522821 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-18-breeding.mp3",
+      "xcid": "XC581603",
+      "recordist": "Regina Eidner",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/581603",
+      "credit": "XC581603 · Regina Eidner · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-19": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-19.mp3",
+      "xcid": "XC1203405",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1203405",
+      "credit": "XC1203405 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-19-flight.mp3",
+      "xcid": "XC902620",
+      "recordist": "Lars Mogensen",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/902620",
+      "credit": "XC902620 · Lars Mogensen · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-19-alarm.mp3",
+      "xcid": "XC1156230",
+      "recordist": "Joan Theng",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1156230",
+      "credit": "XC1156230 · Joan Theng · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-19-breeding.mp3",
+      "xcid": "XC26789",
+      "recordist": "Patrik Åberg",
+      "license": "CC BY-NC-SA/3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+      "sourceUrl": "https://xeno-canto.org/26789",
+      "credit": "XC26789 · Patrik Åberg · Xeno-canto · CC BY-NC-SA/3.0"
+    }
+  ],
+  "bird-20": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-20.mp3",
+      "xcid": "XC989093",
+      "recordist": "Esperanza Poveda",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/989093",
+      "credit": "XC989093 · Esperanza Poveda · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-20-flight.mp3",
+      "xcid": "XC471768",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/471768",
+      "credit": "XC471768 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-20-alarm.mp3",
+      "xcid": "XC1195754",
+      "recordist": "João Ferreira Tomás",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1195754",
+      "credit": "XC1195754 · João Ferreira Tomás · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-20-breeding.mp3",
+      "xcid": "XC1101785",
+      "recordist": "Bo Shunqi 薄顺奇",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1101785",
+      "credit": "XC1101785 · Bo Shunqi 薄顺奇 · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-21": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-21.mp3",
+      "xcid": "XC1195389",
+      "recordist": "Julien Birard",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1195389",
+      "credit": "XC1195389 · Julien Birard · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-21-flight.mp3",
+      "xcid": "XC1134899",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1134899",
+      "credit": "XC1134899 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-21-alarm.mp3",
+      "xcid": "XC190732",
+      "recordist": "Jarek Matusiak",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/190732",
+      "credit": "XC190732 · Jarek Matusiak · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-21-breeding.mp3",
+      "xcid": "XC1134900",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1134900",
+      "credit": "XC1134900 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-22": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-22.mp3",
+      "xcid": "XC1199796",
+      "recordist": "João Ferreira Tomás",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1199796",
+      "credit": "XC1199796 · João Ferreira Tomás · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-22-flight.mp3",
+      "xcid": "XC1192464",
+      "recordist": "João Ferreira Tomás",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1192464",
+      "credit": "XC1192464 · João Ferreira Tomás · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-22-alarm.mp3",
+      "xcid": "XC976697",
+      "recordist": "Lennart Jeppsson",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/976697",
+      "credit": "XC976697 · Lennart Jeppsson · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-22-breeding.mp3",
+      "xcid": "XC1142977",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1142977",
+      "credit": "XC1142977 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-23": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-23.mp3",
+      "xcid": "XC1203586",
+      "recordist": "Paul Kelly",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1203586",
+      "credit": "XC1203586 · Paul Kelly · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-23-flight.mp3",
+      "xcid": "XC1167197",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1167197",
+      "credit": "XC1167197 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-23-alarm.mp3",
+      "xcid": "XC190737",
+      "recordist": "Jarek Matusiak",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/190737",
+      "credit": "XC190737 · Jarek Matusiak · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-23-breeding.mp3",
+      "xcid": "XC1168469",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1168469",
+      "credit": "XC1168469 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-24": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-24.mp3",
+      "xcid": "XC1200038",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1200038",
+      "credit": "XC1200038 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-24-flight.mp3",
+      "xcid": "XC1167897",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1167897",
+      "credit": "XC1167897 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-24-alarm.mp3",
+      "xcid": "XC741529",
+      "recordist": "Thomas Bergman",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/741529",
+      "credit": "XC741529 · Thomas Bergman · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-24-breeding.mp3",
+      "xcid": "XC1167242",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1167242",
+      "credit": "XC1167242 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-25": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-25.mp3",
+      "xcid": "XC996357",
+      "recordist": "David Darrell-Lambert",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/996357",
+      "credit": "XC996357 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-25-flight.mp3",
+      "xcid": "XC800553",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/800553",
+      "credit": "XC800553 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-25-alarm.mp3",
+      "xcid": "XC1157756",
+      "recordist": "Magnus Hallgren",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1157756",
+      "credit": "XC1157756 · Magnus Hallgren · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-25-breeding.mp3",
+      "xcid": "XC501879",
+      "recordist": "Olivier SWIFT",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/501879",
+      "credit": "XC501879 · Olivier SWIFT · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-26": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-26.mp3",
+      "xcid": "XC1164924",
+      "recordist": "Walter Wallner",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1164924",
+      "credit": "XC1164924 · Walter Wallner · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-26-flight.mp3",
+      "xcid": "XC1143090",
+      "recordist": "Walter Wallner",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1143090",
+      "credit": "XC1143090 · Walter Wallner · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-26-alarm.mp3",
+      "xcid": "XC1070828",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1070828",
+      "credit": "XC1070828 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-26-breeding.mp3",
+      "xcid": "XC1097391",
+      "recordist": "Norman Schiwora",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1097391",
+      "credit": "XC1097391 · Norman Schiwora · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-27": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-27.mp3",
+      "xcid": "XC1168684",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1168684",
+      "credit": "XC1168684 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-27-flight.mp3",
+      "xcid": "XC1191310",
+      "recordist": "Julien Birard",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1191310",
+      "credit": "XC1191310 · Julien Birard · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-27-alarm.mp3",
+      "xcid": "XC1168682",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1168682",
+      "credit": "XC1168682 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-27-breeding.mp3",
+      "xcid": "XC1168683",
+      "recordist": "Stanislas Wroza",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1168683",
+      "credit": "XC1168683 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-28": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-28.mp3",
+      "xcid": "XC871729",
+      "recordist": "Stein Ø. Nilsen",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/871729",
+      "credit": "XC871729 · Stein Ø. Nilsen · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-28-flight.mp3",
+      "xcid": "XC1190538",
+      "recordist": "rudolf amersfoort",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1190538",
+      "credit": "XC1190538 · rudolf amersfoort · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-28-alarm.mp3",
+      "xcid": "XC27018",
+      "recordist": "Patrik Åberg",
+      "license": "CC BY-NC-SA/3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+      "sourceUrl": "https://xeno-canto.org/27018",
+      "credit": "XC27018 · Patrik Åberg · Xeno-canto · CC BY-NC-SA/3.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-28-breeding.mp3",
+      "xcid": "XC787396",
+      "recordist": "Beatrix Saadi-Varchmin",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/787396",
+      "credit": "XC787396 · Beatrix Saadi-Varchmin · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-29": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-29.mp3",
+      "xcid": "XC1185670",
+      "recordist": "Clément Bruneau",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1185670",
+      "credit": "XC1185670 · Clément Bruneau · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-29-flight.mp3",
+      "xcid": "XC1063932",
+      "recordist": "João Tomás",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1063932",
+      "credit": "XC1063932 · João Tomás · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-29-alarm.mp3",
+      "xcid": "XC664681",
+      "recordist": "Leander Khil",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/664681",
+      "credit": "XC664681 · Leander Khil · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-29-breeding.mp3",
+      "xcid": "XC1099062",
+      "recordist": "Bo Shunqi 薄顺奇",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1099062",
+      "credit": "XC1099062 · Bo Shunqi 薄顺奇 · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-30": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-30.mp3",
+      "xcid": "XC1152027",
+      "recordist": "Gustav Haapalahti",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1152027",
+      "credit": "XC1152027 · Gustav Haapalahti · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-30-flight.mp3",
+      "xcid": "XC1148665",
+      "recordist": "Manuel Grosselet",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1148665",
+      "credit": "XC1148665 · Manuel Grosselet · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-30-alarm.mp3",
+      "xcid": "XC795839",
+      "recordist": "Dominique Guillerme",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/795839",
+      "credit": "XC795839 · Dominique Guillerme · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-30-breeding.mp3",
+      "xcid": "XC956834",
+      "recordist": "julien Birard",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/956834",
+      "credit": "XC956834 · julien Birard · Xeno-canto · CC BY-NC-SA/4.0"
+    }
+  ],
+  "bird-31": [
+    {
+      "type": "call",
+      "labelAr": "نداء عادي",
+      "contextAr": "نداء التواصل العام والحركة في السدود والبرك والأراضي الرطبة",
+      "src": "assets/audio/bird-31.mp3",
+      "xcid": "XC1152027",
+      "recordist": "Gustav Haapalahti",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1152027",
+      "credit": "XC1152027 · Gustav Haapalahti · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "flight",
+      "labelAr": "نداء طيران",
+      "contextAr": "يُسمع أثناء الإقلاع أو التحليق فوق المسطحات المائية والضفاف",
+      "src": "assets/audio/bird-31-flight.mp3",
+      "xcid": "XC1148665",
+      "recordist": "Manuel Grosselet",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/1148665",
+      "credit": "XC1148665 · Manuel Grosselet · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "alarm",
+      "labelAr": "صوت إنذار / خطر",
+      "contextAr": "نداء تحذيري يصدره الطائر عند الشعور بالتهديد أو الاقتراب المفاجئ",
+      "src": "assets/audio/bird-31-alarm.mp3",
+      "xcid": "XC795839",
+      "recordist": "Dominique Guillerme",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/795839",
+      "credit": "XC795839 · Dominique Guillerme · Xeno-canto · CC BY-NC-SA/4.0"
+    },
+    {
+      "type": "breeding",
+      "labelAr": "صوت تزاوج / تغريد",
+      "contextAr": "نداءات وتغريد موسم التكاثر والعروض الصوتية في مناطق التعشيش",
+      "src": "assets/audio/bird-31-breeding.mp3",
+      "xcid": "XC956834",
+      "recordist": "julien Birard",
+      "license": "CC BY-NC-SA/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sourceUrl": "https://xeno-canto.org/956834",
+      "credit": "XC956834 · julien Birard · Xeno-canto · CC BY-NC-SA/4.0"
     }
   ],
   "bird-32": [
