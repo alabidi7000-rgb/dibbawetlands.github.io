@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261224g">
+  <link rel="stylesheet" href="styles.css?v=20261224n">
 </head>
 <body data-page="encyclopedia">
   <div id="rafefHeaderMount"></div>
@@ -37,9 +37,10 @@
 
   <div id="rafefFooterMount"></div>
 
-  <script src="data.js?v=20261224g"></script>
-  <script src="data/platform-data.js?v=20261224g"></script>
-  <script src="shared.js?v=20261224g"></script>
+  <script src="data.js?v=20261224n"></script>
+  <script src="data/platform-data.js?v=20261224n"></script>
+  <script src="data/bird-audio-clips.js?v=20261224n"></script>
+  <script src="shared.js?v=20261224n"></script>
   <script>
     (function () {
       const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
@@ -48,6 +49,16 @@
       const idx = GUIDE_BIRDS.findIndex((b) => b.id === rawId || String(b.number) === rawId);
       const bird = idx >= 0 ? GUIDE_BIRDS[idx] : GUIDE_BIRDS[0];
       const realIdx = idx >= 0 ? idx : 0;
+
+      const clips = (window.BIRD_AUDIO_CLIPS && window.BIRD_AUDIO_CLIPS[bird.id]) || (bird.audio ? [{
+        type: 'call',
+        labelAr: 'التسجيل الموثّق',
+        contextAr: 'نداء موثّق للنوع',
+        src: bird.audio,
+        credit: bird.audioCredit || '',
+        sourceUrl: bird.audioSourceUrl || '',
+        licenseUrl: bird.audioLicenseUrl || ''
+      }] : []);
 
       document.title = `${bird.nameAr} (${bird.scientific}) | رَفيف دِبّا — RAFEF DIBBA`;
       document.getElementById('spCrumb').textContent = `#${bird.number} · ${bird.nameAr}`;
@@ -99,14 +110,22 @@
               <div class="species-meta-cell"><span>حالة التواجد في دبا</span><strong>${esc(bird.residency)}</strong></div>
             </div>
 
-            ${bird.audio ? `
+            ${clips.length ? `
               <div style="margin-top:1rem;padding:1rem;border-radius:var(--radius-md);background:var(--brand-ivory);border:1px solid var(--border-hairline);">
-                <div style="font-size:0.84rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.5rem;">التسجيل الصوتي الموثّق</div>
-                <audio controls preload="none" src="${esc(bird.audio)}" style="width:100%;height:38px;"></audio>
-                <div style="font-size:0.76rem;color:var(--ink-muted);margin-top:0.45rem;">
-                  ${esc(bird.audioCredit || '')}
-                  ${bird.audioSourceUrl ? ` · <a href="${esc(bird.audioSourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">المصدر</a>` : ''}
-                  ${bird.audioLicenseUrl ? ` · <a href="${esc(bird.audioLicenseUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">الرخصة</a>` : ''}
+                <div style="font-size:0.86rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.55rem;">
+                  ${clips.length > 1 ? `أصوات الطائر ومواضعها (${clips.length} تسجيلات موثّقة)` : 'التسجيل الصوتي الموثّق'}
+                </div>
+                ${clips.length > 1 ? `
+                  <div class="audio-clip-pills" id="spAudioPills">
+                    ${clips.map((c, ci) => `<button type="button" class="audio-clip-pill${ci === 0 ? ' active' : ''}" data-clip-idx="${ci}">${esc(c.labelAr)}</button>`).join('')}
+                  </div>
+                ` : ''}
+                <div class="audio-clip-context" id="spAudioContext">${esc(clips[0].contextAr || '')}</div>
+                <audio id="spAudioPlayer" controls preload="none" src="${esc(clips[0].src)}" style="width:100%;height:38px;"></audio>
+                <div id="spAudioCredit" style="font-size:0.76rem;color:var(--ink-muted);margin-top:0.45rem;">
+                  ${esc(clips[0].credit || '')}
+                  ${clips[0].sourceUrl ? ` · <a href="${esc(clips[0].sourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">المصدر</a>` : ''}
+                  ${clips[0].licenseUrl ? ` · <a href="${esc(clips[0].licenseUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">الرخصة</a>` : ''}
                 </div>
               </div>
             ` : ''}
@@ -182,6 +201,30 @@
           if (window.RafefLightbox) window.RafefLightbox.open(img.dataset.lightboxSrc, img.dataset.lightboxCap);
         });
       });
+
+      const pillsWrap = document.getElementById('spAudioPills');
+      const playerEl = document.getElementById('spAudioPlayer');
+      const ctxEl = document.getElementById('spAudioContext');
+      const credEl = document.getElementById('spAudioCredit');
+      if (pillsWrap && playerEl) {
+        pillsWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-clip-idx]');
+          if (!btn) return;
+          const c = clips[Number(btn.dataset.clipIdx)];
+          if (!c) return;
+          pillsWrap.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+          playerEl.pause();
+          playerEl.src = c.src;
+          playerEl.load();
+          playerEl.play().catch(() => {});
+          if (ctxEl) ctxEl.textContent = c.contextAr || '';
+          if (credEl) {
+            credEl.innerHTML = `${esc(c.credit || '')}` +
+              (c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">المصدر</a>` : '') +
+              (c.licenseUrl ? ` · <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">الرخصة</a>` : '');
+          }
+        });
+      }
 
       const copyBtn = document.getElementById('copySpUrlBtn');
       if (copyBtn) {
