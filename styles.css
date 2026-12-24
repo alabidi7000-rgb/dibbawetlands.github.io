@@ -3791,3 +3791,220 @@ select.form-control {
   }
 }
 
+/* ==========================================================================
+   Device-Specific Polish: Desktop (>=1025px) · iPad (681-1024px) · Phone (<=680px)
+   ========================================================================== */
+
+html, body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* iPad / Tablet (Portrait & Landscape: 681px – 1024px) */
+@media (min-width: 681px) and (max-width: 1024px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+  .birds-grid,
+  .birds-grid-3,
+  .portal-grid,
+  .gateway-grid,
+  .editorial-grid,
+  .sound-grid,
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  .modal-backdrop {
+    padding: 1.25rem;
+  }
+  .modal-dialog {
+    max-width: 760px;
+    max-height: 90dvh;
+  }
+  .modal-plate-col {
+    padding: 1.25rem 1.5rem;
+  }
+  .modal-plate-col img,
+  .modal-photo-stage img {
+    max-height: 360px;
+    object-fit: contain;
+    margin-inline: auto;
+  }
+  .species-meta-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .species-info-panel,
+  .species-card-block {
+    padding: 1.35rem;
+  }
+  .diet-icons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .diet-icon-card {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Phone / Mobile (<= 680px) — Smooth, Clear, Touch-Friendly */
+@media (max-width: 680px) {
+  .container {
+    padding-inline: 1rem;
+  }
+  .page-header-inner,
+  .hero-content {
+    padding-block: 1.5rem;
+  }
+  .hero-title,
+  .page-header h1 {
+    font-size: clamp(1.45rem, 6.2vw, 1.9rem);
+    line-height: 1.35;
+  }
+  /* Prevent iOS Safari zoom on inputs */
+  input[type="text"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  /* Balanced cards on mobile */
+  .portal-grid,
+  .gateway-grid,
+  .editorial-grid,
+  .sound-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  /* Comfortable full-sheet modal on phones */
+  .modal-backdrop {
+    padding: 0.45rem;
+    align-items: flex-end;
+  }
+  .modal-dialog {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: 16px 16px 10px 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-close {
+    position: sticky;
+    top: 0.65rem;
+    z-index: 20;
+    width: 38px;
+    height: 38px;
+  }
+  .modal-plate-col {
+    padding: 0.95rem 1rem 1rem;
+  }
+  .modal-info-col {
+    padding: 1.1rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  .modal-facts-grid,
+  .modal-facts-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .modal-actions-split {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  .modal-actions-split .btn,
+  .modal-actions-split button {
+    min-height: 40px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  /* Touch-friendly multi-audio call pills */
+  .audio-clip-pills {
+    gap: 0.45rem;
+  }
+  .audio-clip-pill {
+    min-height: 36px;
+    padding: 0.38rem 0.8rem;
+    font-size: 0.81rem;
+  }
+  /* Symmetrical diet icon grid on phones */
+  .diet-icons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .diet-icon-card {
+    min-width: 0;
+    width: 100%;
+    padding: 0.55rem 0.35rem;
+    min-height: 76px;
+  }
+  .diet-icon-card img {
+    height: 30px;
+  }
+  .diet-icon-card span {
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+  .diet-hint {
+    font-size: 0.7rem;
+  }
+  /* Species standalone page on phones */
+  .species-hero-grid {
+    gap: 1.1rem;
+    margin-bottom: 1.25rem;
+  }
+  .species-info-panel,
+  .species-card-block {
+    padding: 1.05rem;
+    border-radius: var(--radius-md);
+  }
+  .species-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-block: 0.9rem;
+  }
+  .species-meta-cell {
+    padding: 0.6rem 0.7rem;
+  }
+  .species-meta-cell strong {
+    font-size: 0.85rem;
+  }
+  .species-nav-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+  }
+  .species-nav-bar > div,
+  .species-nav-bar a {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .science-accordion summary {
+    padding: 0.72rem 0.8rem;
+    font-size: 0.82rem;
+  }
+  .science-accordion-body {
+    padding: 0.15rem 0.8rem 0.85rem;
+  }
+  /* Footer safe bottom padding for iPhone home indicator */
+  .site-footer {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Compact phones (<= 380px) */
+@media (max-width: 380px) {
+  .diet-icons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
