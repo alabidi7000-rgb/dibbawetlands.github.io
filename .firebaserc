@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "marine-manifest-vskhn",
+    "production": "marine-manifest-vskhn"
+  }
+}

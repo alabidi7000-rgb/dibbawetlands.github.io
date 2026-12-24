@@ -191,7 +191,7 @@
       const isContiguous = nums.length > 1 && (nums[nums.length - 1] - nums[0] === nums.length - 1);
       elSp.textContent = isContiguous ? `${GUIDE_BIRDS.length} نوعاً (${nums[0]}–${nums[nums.length - 1]})` : `${GUIDE_BIRDS.length} نوعاً موثقاً`;
     }
-    if (elPl) elPl.textContent = `${platesCount} لوحة متعددة الوضعيات`;
+    if (elPl) elPl.textContent = platesCount > 0 ? `${platesCount} لوحة متعددة الوضعيات` : 'قيد التحديث العلمي';
     if (elAu) elAu.textContent = audioCount >= 11 ? `${audioCount} تسجيلاً (MP3)` : `${audioCount} تسجيلات MP3`;
     if (elTh) elTh.textContent = `${threatCount} أنواع (NT / VU)`;
 
@@ -524,13 +524,13 @@
 
     // Toggle plate button visibility cleanly
     if (bird.plate) {
+      viewPlateBtn.style.display = '';
       viewPlateBtn.disabled = false;
       viewPlateBtn.title = '';
       viewPlateBtn.textContent = 'لوحة التعرف العلمية';
     } else {
+      viewPlateBtn.style.display = 'none';
       viewPlateBtn.disabled = true;
-      viewPlateBtn.title = 'لوحة التعرف غير مضافة لهذا النوع في ملف الـ PDF بعد';
-      viewPlateBtn.textContent = 'لوحة التعرف (غير مرفقة بعد)';
     }
 
     setModalMediaView('photo');
@@ -890,8 +890,9 @@
     if (lightboxTitle) lightboxTitle.textContent = `${bird.nameAr} (#${bird.number})`;
     if (lightboxSub) lightboxSub.textContent = bird.scientific;
     if (lightboxPlateBtn) {
+      lightboxPlateBtn.style.display = bird.plate ? '' : 'none';
       lightboxPlateBtn.disabled = !bird.plate;
-      lightboxPlateBtn.textContent = bird.plate ? 'لوحة التعرف' : 'لوحة التعرف (غير مرفقة)';
+      lightboxPlateBtn.textContent = 'لوحة التعرف';
     }
     renderLightboxView(view || 'photo');
     mediaLightbox.classList.add('open');
