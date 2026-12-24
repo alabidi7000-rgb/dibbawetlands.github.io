@@ -1,39 +1,53 @@
 :root {
-  /* Color Palette — Musandam Limestone & Khor Teal */
-  --bg-canvas: #F8F6F1;
-  --bg-linen: #EFECE4;
+  /* ========================================================================
+     RAFEF DIBBA | رَفيف دِبّا — Official Brand Tokens (Extracted from Logo)
+     ======================================================================== */
+  --brand-forest: #0B3A2E;          /* أخضر غامق — اللون الرئيسي للهوية */
+  --brand-forest-dark: #072820;     /* أخضر غامق أعمق للخلفيات الداكنة */
+  --brand-teal: #166E65;            /* فيروزي بحري — المياه والخور */
+  --brand-teal-soft: #E4F0EE;       /* تظليل فيروزي هادئ */
+  --brand-kingfisher: #DA7A28;      /* برتقالي الرفراف — إبراز علمي هادئ */
+  --brand-kingfisher-soft: #FBF0E4; /* تظليل برتقالي دافئ */
+  --brand-sand: #C99038;            /* ذهبي رملي — الجبال والسواحل */
+  --brand-sand-soft: #F6EFE0;       /* تظليل رملي دافئ */
+  --brand-ivory: #FAF8F3;           /* أبيض عاجي — خلفيات هادئة */
+
+  /* Semantic Surface & Ink Tokens */
+  --bg-canvas: var(--brand-ivory);
+  --bg-linen: #F1EDE3;
   --bg-surface: #FFFFFF;
-  --bg-deep: #152527;
-  --bg-deep-soft: #1E3336;
+  --bg-deep: var(--brand-forest);
+  --bg-deep-soft: #124B3C;
 
-  --ink-primary: #182428;
-  --ink-secondary: #435156;
-  --ink-muted: #667377;
-  --ink-inverse: #F6F3EC;
-  --ink-inverse-muted: #B7C4C6;
+  --ink-primary: #0F2620;
+  --ink-secondary: #354D46;
+  --ink-muted: #5C706A;
+  --ink-inverse: #FAF8F3;
+  --ink-inverse-muted: #BDD1CB;
 
-  --accent-khor: #1C5C5B;
-  --accent-khor-hover: #144544;
-  --accent-khor-tint: #E5EFEF;
-  --accent-ochre: #9A6A38;
-  --accent-ochre-tint: #F4ECE2;
+  --accent-khor: var(--brand-teal);
+  --accent-khor-hover: var(--brand-forest);
+  --accent-khor-tint: var(--brand-teal-soft);
+  --accent-ochre: var(--brand-sand);
+  --accent-ochre-tint: var(--brand-sand-soft);
+  --accent-kingfisher: var(--brand-kingfisher);
 
-  --border-hairline: #DCD7CB;
-  --border-strong: #C6BFAE;
+  --border-hairline: #E0D9CA;
+  --border-strong: #C9BEA8;
 
   /* Status Botanical Palette */
-  --status-resident-ink: #225A48;
-  --status-resident-bg: #E3EFEA;
-  --status-winter-ink: #23506E;
-  --status-winter-bg: #E4EEF4;
-  --status-passage-ink: #825422;
-  --status-passage-bg: #F3E9DD;
+  --status-resident-ink: #0B3A2E;
+  --status-resident-bg: #E2EFEA;
+  --status-winter-ink: #165B6E;
+  --status-winter-bg: #E3F0F4;
+  --status-passage-ink: #9A5418;
+  --status-passage-bg: #FBF0E4;
 
   /* Documentation Basis Palette */
-  --basis-verified-ink: #1C5C5B;
-  --basis-verified-bg: #E2EEEC;
-  --basis-expected-ink: #6D5D4B;
-  --basis-expected-bg: #EFEAE1;
+  --basis-verified-ink: var(--brand-forest);
+  --basis-verified-bg: var(--brand-teal-soft);
+  --basis-expected-ink: #7A5C28;
+  --basis-expected-bg: var(--brand-sand-soft);
 
   /* Typography */
   --font-display: 'Amiri', 'Traditional Arabic', Georgia, serif;
@@ -42,15 +56,16 @@
 
   /* Sizing & Spacing */
   --container-max: 1220px;
-  --header-h: 76px;
+  --header-h: 78px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* Motion */
+  /* Motion & Elevation */
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-soft: 0 12px 32px -16px rgba(24, 36, 40, 0.14);
-  --shadow-modal: 0 28px 70px -20px rgba(15, 27, 29, 0.35);
+  --shadow-soft: 0 12px 32px -16px rgba(11, 58, 46, 0.14);
+  --shadow-card-hover: 0 18px 36px -18px rgba(11, 58, 46, 0.22);
+  --shadow-modal: 0 28px 70px -20px rgba(7, 40, 32, 0.38);
 }
 
 /* Base Reset */
@@ -2709,4 +2724,272 @@ select.form-control {
   .lightbox-meta strong {
     font-size: 1.08rem;
   }
+}
+
+
+/* ==========================================================================
+   RAFEF DIBBA | رَفيف دِبّا — Phase 1 Official Brand Identity System
+   ========================================================================== */
+
+/* Header Brand Lockup */
+.site-header {
+  background-color: rgba(250, 248, 243, 0.94);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.site-header.scrolled {
+  background-color: rgba(250, 248, 243, 0.985);
+  box-shadow: 0 8px 28px -18px rgba(11, 58, 46, 0.24);
+}
+
+.brand-mark-emblem {
+  width: 52px;
+  height: 52px;
+  background-color: #FFFFFF;
+  border: 1.5px solid rgba(201, 144, 56, 0.45);
+  padding: 2px;
+  box-shadow: 0 3px 12px -5px rgba(11, 58, 46, 0.22);
+  transition: transform 0.25s var(--ease-calm), border-color 0.25s var(--ease-calm);
+}
+
+.brand:hover .brand-mark-emblem {
+  transform: scale(1.03);
+  border-color: var(--brand-sand);
+}
+
+.brand-title {
+  color: var(--brand-forest);
+  font-size: 1.28rem;
+  letter-spacing: 0;
+}
+
+.brand-sub-latin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-teal);
+}
+
+.brand-sub-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--brand-sand);
+  display: inline-block;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--brand-forest);
+}
+
+.nav-link::after {
+  background-color: var(--brand-kingfisher);
+}
+
+.nav-cta {
+  background-color: var(--brand-forest);
+  border-color: var(--brand-forest);
+  color: var(--brand-ivory);
+}
+
+.nav-cta:hover {
+  background-color: var(--brand-teal);
+  border-color: var(--brand-teal);
+}
+
+/* Refined Buttons */
+.btn-primary {
+  background-color: var(--brand-forest);
+  border-color: var(--brand-forest);
+  color: var(--brand-ivory);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-teal);
+  border-color: var(--brand-teal);
+}
+
+.btn-accent {
+  background-color: var(--brand-kingfisher);
+  border-color: var(--brand-kingfisher);
+  color: #FFFFFF;
+}
+
+.btn-accent:hover {
+  background-color: #C2681D;
+  border-color: #C2681D;
+}
+
+.btn-outline {
+  border-color: var(--border-strong);
+  color: var(--brand-forest);
+}
+
+.btn-outline:hover {
+  border-color: var(--brand-teal);
+  background-color: var(--brand-teal-soft);
+  color: var(--brand-forest);
+}
+
+/* Hero Editorial Identity Refinements */
+.hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(7, 40, 32, 0.92) 0%,
+    rgba(11, 58, 46, 0.68) 48%,
+    rgba(11, 58, 46, 0.36) 100%
+  );
+}
+
+.hero-kicker {
+  color: #E8C587;
+}
+
+.hero-authority {
+  background: rgba(7, 40, 32, 0.72);
+  border: 1px solid rgba(201, 144, 56, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+}
+
+.hero-brand-seal {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background-color: rgba(250, 248, 243, 0.97);
+  border: 2px solid rgba(201, 144, 56, 0.65);
+  padding: 5px;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.hero-brand-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-authority-label {
+  color: #E8C587;
+}
+
+/* Scope Strip & Eyebrow Accents */
+.scope-strip {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.scope-value {
+  color: var(--brand-forest);
+}
+
+.eyebrow {
+  color: var(--brand-kingfisher);
+}
+
+/* Refined Species Cards */
+.bird-card {
+  border-color: var(--border-hairline);
+  transition: transform 0.25s var(--ease-calm), box-shadow 0.25s var(--ease-calm), border-color 0.25s var(--ease-calm);
+}
+
+.bird-card:hover {
+  border-color: var(--brand-sand);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.bird-card-action {
+  color: var(--brand-teal);
+}
+
+.bird-card:hover .bird-card-action {
+  color: var(--brand-kingfisher);
+}
+
+/* Group Tabs Active State */
+.group-tab.active {
+  background-color: var(--brand-forest);
+  border-color: var(--brand-forest);
+  color: var(--brand-ivory);
+}
+
+.filter-pill.active {
+  background-color: var(--brand-forest);
+  border-color: var(--brand-forest);
+  color: var(--brand-ivory);
+}
+
+/* Footer with Official White-on-Dark Logo & Subtle Brand Pattern */
+.site-footer {
+  background-color: var(--brand-forest-dark);
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--brand-sand);
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('assets/brand/rafef-pattern.jpg');
+  background-size: 420px 420px;
+  background-repeat: repeat;
+  opacity: 0.045;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.site-footer > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.footer-brand-logo {
+  width: 78px;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+}
+
+.footer-brand-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.footer-brand {
+  margin-bottom: 0;
+}
+
+.footer-brand-latin {
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #E8C587;
+  font-weight: 600;
+}
+
+.footer-heading {
+  color: #E8C587;
 }
