@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>رَفيف AI | RAFEF DIBBA AI ASSISTANT — المساعد العلمي الذكي للطيور</title>
-  <meta name="description" content="رَفيف AI (RAFEF DIBBA AI ASSISTANT) — المساعد العلمي الذكي للطيور والتنوع الأحيائي الساحلي والأراضي الرطبة في ولاية دبا بسلطنة عُمان.">
+  <title>رَفيف AI | RAFEF DIBBA AI ASSISTANT</title>
+  <meta name="description" content="رَفيف AI — المساعد العلمي الذكي لمنصة رَفيف دِبّا.">
   <meta name="theme-color" content="#0B3A2E">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -17,40 +17,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261224l">
-  <link rel="stylesheet" href="assets/css/rafef-ai.css?v=20261224l">
+  <link rel="stylesheet" href="styles.css?v=20261224m">
+  <link rel="stylesheet" href="assets/css/rafef-ai.css?v=20261224m">
 </head>
 <body data-page="rafef-ai">
   <div id="rafefHeaderMount"></div>
 
-  <!-- Compact RAFEF AI Header Strip -->
+  <!-- Minimal RAFEF AI Title Bar -->
   <section class="ai-hero">
     <div class="container ai-hero-inner">
       <div class="ai-hero-brand">
         <div class="ai-hero-seal">
-          <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار رَفيف دِبّا الرسمي">
+          <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار رَفيف دِبّا">
         </div>
         <div>
-          <div class="ai-hero-latin" dir="ltr">RAFEF DIBBA AI ASSISTANT</div>
-          <h1 class="ai-hero-title">رَفيف AI — المساعد العلمي الذكي</h1>
+          <div class="ai-hero-latin" dir="ltr">RAFEF DIBBA AI</div>
+          <h1 class="ai-hero-title">رَفيف AI</h1>
         </div>
       </div>
-
-      <div class="ai-status-pill" id="aiEngineStatus" aria-live="polite">
-        <span class="ai-status-dot"></span>
-        <span>جاري الاتصال...</span>
-      </div>
+      <button type="button" class="btn btn-ghost-light btn-sm" id="aiNewChatBtn">محادثة جديدة</button>
     </div>
   </section>
 
-  <!-- Clean Full-Width Chat Workspace -->
+  <!-- Pure Full-Width Chat Workspace -->
   <main class="container ai-workspace ai-workspace-single">
-    <section class="ai-chat-panel" aria-label="نافذة المحادثة العلمية">
-      <div class="ai-chat-topbar">
-        <strong style="color:var(--brand-forest);font-size:0.9rem;">المحادثة العلمية</strong>
-        <button type="button" class="btn btn-outline btn-sm" id="aiNewChatBtn">محادثة جديدة</button>
-      </div>
-
+    <section class="ai-chat-panel" aria-label="نافذة المحادثة">
       <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
 
       <form class="ai-composer" id="aiForm">
@@ -64,7 +55,7 @@
         </div>
 
         <div class="ai-composer-row">
-          <input type="text" id="aiQuestionInput" class="ai-input" placeholder="اسأل عن أي طائر أو موضوع بيئي، أو ارفع صورة للتعرف..." autocomplete="off">
+          <input type="text" id="aiQuestionInput" class="ai-input" placeholder="اكتب سؤالك هنا..." autocomplete="off">
           <button type="submit" class="btn btn-primary" id="aiSendBtn">إرسال</button>
         </div>
 
@@ -79,7 +70,6 @@
               <input type="file" id="aiAudioInput" accept="audio/*" hidden>
             </label>
           </div>
-          <span>مدعوم بـ Gemini AI وقاعدة بيانات رَفيف دِبّا</span>
         </div>
       </form>
     </section>
@@ -87,9 +77,9 @@
 
   <div id="rafefFooterMount"></div>
 
-  <script src="data.js?v=20261224l"></script>
-  <script src="data/platform-data.js?v=20261224l"></script>
-  <script src="shared.js?v=20261224l"></script>
-  <script src="assets/js/rafef-ai.js?v=20261224l"></script>
+  <script src="data.js?v=20261224m"></script>
+  <script src="data/platform-data.js?v=20261224m"></script>
+  <script src="shared.js?v=20261224m"></script>
+  <script src="assets/js/rafef-ai.js?v=20261224m"></script>
 </body>
 </html>

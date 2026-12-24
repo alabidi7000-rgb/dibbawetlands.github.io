@@ -52,6 +52,8 @@
   }
 
   function addUserMessage(text, imgSrc) {
+    const emptyState = messagesEl.querySelector('.ai-empty-state');
+    if (emptyState) emptyState.remove();
     const div = document.createElement('div');
     div.className = 'ai-msg ai-msg-user';
     div.innerHTML = `
@@ -67,15 +69,15 @@
     div.className = 'ai-msg ai-msg-assistant';
 
     const isGemini = Boolean(payload.aiNarrative);
-    const title = isGemini ? 'رَفيف AI' : (payload.title || 'إجابة رَفيف AI');
-    const localBadge = payload.localStatus ? `<span class="ai-local-badge">${esc(payload.localStatus)}</span>` : '';
+    const title = isGemini ? 'رَفيف AI' : (payload.title || 'رَفيف AI');
+    const localBadge = !isGemini && payload.localStatus ? `<span class="ai-local-badge">${esc(payload.localStatus)}</span>` : '';
     const mainText = payload.aiNarrative || payload.summary || payload.message || '';
 
     const detailsHtml = !isGemini && Array.isArray(payload.details) && payload.details.length
       ? `<ul class="ai-ans-list">${payload.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`
       : '';
 
-    const tableHtml = payload.table && payload.table.headers
+    const tableHtml = !isGemini && payload.table && payload.table.headers
       ? `<div style="overflow-x:auto;"><table class="ai-ans-table"><thead><tr>${payload.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${payload.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
       : '';
 
@@ -93,7 +95,6 @@
 
     const refsHtml = Array.isArray(payload.references) && payload.references.length
       ? `<div class="ai-refs-box">
-           <strong>المراجع والمصادر المعتمدة:</strong>
            <div class="ai-refs-list">${payload.references.map((r) => `
              <a href="${esc(r.url)}" target="_blank" rel="noopener" class="ai-ref-link">${esc(r.nameAr || r.nameEn)} ↗</a>
            `).join('')}</div>
@@ -112,48 +113,37 @@
       ${disclaimerHtml}
       ${refsHtml}
       <div class="ai-msg-actions">
-        <button type="button" class="btn btn-outline btn-sm ai-copy-btn">نسخ الإجابة</button>
+        <button type="button" class="btn btn-outline btn-sm ai-copy-btn">نسخ</button>
       </div>
     `;
 
     const copyBtn = div.querySelector('.ai-copy-btn');
     copyBtn.addEventListener('click', async () => {
-      const plain = [title, mainText, ...(payload.details || [])].filter(Boolean).join('\n');
+      const plain = [mainText, ...(isGemini ? [] : (payload.details || []))].filter(Boolean).join('\n');
       try {
         await navigator.clipboard.writeText(plain);
         copyBtn.textContent = 'تم النسخ ✓';
-        setTimeout(() => { copyBtn.textContent = 'نسخ الإجابة'; }, 1800);
+        setTimeout(() => { copyBtn.textContent = 'نسخ'; }, 1800);
       } catch {}
     });
 
+    const emptyState = messagesEl.querySelector('.ai-empty-state');
+    if (emptyState) emptyState.remove();
     messagesEl.appendChild(div);
     scrollToBottom();
   }
 
   function addWelcome() {
-    messagesEl.innerHTML = '';
-    addAssistantCard({
-      title: 'مرحباً بك في رَفيف AI — المساعد العلمي الذكي',
-      localStatus: 'متصل بقاعدة بيانات رَفيف دِبّا (55 نوعاً)',
-      summary: 'يمكنك طرح أي سؤال بالعربية أو الإنجليزية أو بالاسم العلمي حول طيور ولاية دبا، أو مقارنة نوعين متشابهين، أو استعراض تحليلات المواسم وحالة الحفظ، أو رفع صورة طائر للتحليل البصري.',
-      details: [
-        'أمثلة سريعة: «أخبرني عن بلشون الصخر» · «ما الفرق بين البلشون الرمادي والأرجواني؟» · «ما الموائل التي تعتمد عليها الطيور الساحلية في دبا؟»',
-        'يميز المساعد دائماً بين ما هو مرصود وموثّق في دبا وما هو غير متوفر في قاعدة البيانات الحالية دون اختلاق أي معلومة.'
-      ]
-    });
+    messagesEl.innerHTML = `
+      <div class="ai-empty-state" style="text-align:center;padding:3rem 1rem;color:var(--ink-muted);font-family:var(--font-display);font-size:1.35rem;">
+        كيف يمكنني مساعدتك اليوم؟
+      </div>
+    `;
   }
 
   async function loadHealthAndSidebar() {
-    try {
-      const hRes = await fetch(`${API_BASE}/api/health`);
-      const health = await hRes.json();
-      const modeLabel = health.geminiConfigured
-        ? 'متصل · Gemini AI + رَفيف دِبّا'
-        : `متصل · قاعدة رَفيف دِبّا (${health.speciesCount} نوعاً)`;
-      if (statusEl) statusEl.innerHTML = `<span class="ai-status-dot"></span><span>${esc(modeLabel)}</span>`;
-    } catch {
-      if (statusEl) statusEl.innerHTML = `<span class="ai-status-dot" style="background:#DA7A28;"></span><span>تعذر الاتصال بالخادم</span>`;
-    }
+    // Silent background warmup
+    fetch(`${API_BASE}/api/health`).catch(() => {});
   }
 
   async function submitQuery(questionText) {
