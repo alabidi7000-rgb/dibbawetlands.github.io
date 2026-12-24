@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const API_BASE = 'https://rafef-ai-api-143719802530.europe-west1.run.app';
+  const API_BASE = 'https://dibba-birds-website.vercel.app';
   const esc = (s) => (window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? ''));
 
   const statusEl = document.getElementById('aiEngineStatus');
