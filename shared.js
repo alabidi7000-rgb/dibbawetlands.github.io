@@ -140,7 +140,7 @@
                 <li><a href="habitats.html">الحياة الفطرية والموائل في دبا</a></li>
                 <li><a href="observations.html">الرصد والبيانات الميدانية</a></li>
                 <li><a href="map.html">الخرائط ومواقع الرصد</a></li>
-                <li style="margin-top:0.5rem;"><strong>مركز دبا – إدارة البيئة بمحافظة مسندم</strong></li>
+                <li style="margin-top:0.5rem;"><strong>إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</strong></li>
                 <li>إعداد المادة العلمية: علي العبيدي · سلطنة عُمان</li>
               </ul>
             </div>
