@@ -11,13 +11,13 @@
     { id: 'home', label: 'الرئيسية', href: 'index.html' },
     { id: 'encyclopedia', label: 'موسوعة الطيور', href: 'index.html#guide' },
     { id: 'rafef-ai', label: 'رَفيف AI', href: 'rafef-ai.html' },
+    { id: 'quiz', label: 'اختبر معرفتك', href: 'quiz.html' },
     { id: 'comparisons', label: 'المقارنات العلمية', href: 'comparisons.html' },
     { id: 'articles', label: 'المقالات', href: 'articles.html' },
     { id: 'publications', label: 'الإصدارات', href: 'publications.html' },
     { id: 'gallery', label: 'مكتبة الصور', href: 'gallery.html' },
     { id: 'sounds', label: 'الأصوات', href: 'sounds.html' },
-    { id: 'habitats', label: 'الموائل', href: 'habitats.html' },
-    { id: 'map', label: 'الخرائط', href: 'map.html' }
+    { id: 'habitats', label: 'الموائل', href: 'habitats.html' }
   ];
 
   function escapeHtml(value) {
@@ -102,7 +102,7 @@
   function renderSharedFooter() {
     const mount = document.getElementById('rafefFooterMount');
     if (!mount) return;
-    const totalBirds = typeof GUIDE_BIRDS !== 'undefined' ? GUIDE_BIRDS.length : 55;
+    const totalBirds = typeof GUIDE_BIRDS !== 'undefined' ? GUIDE_BIRDS.length : 76;
 
     mount.innerHTML = `
       <footer class="site-footer">

@@ -1192,8 +1192,98 @@
 
   window.addEventListener('hashchange', openBirdFromHash);
 
+  function initMonthlySpotlight() {
+    const monthsWrap = document.getElementById('spotlightMonths');
+    const gridWrap = document.getElementById('spotlightGrid');
+    const summaryEl = document.getElementById('spotlightSummary');
+    if (!monthsWrap || !gridWrap) return;
+
+    let activeMonth = new Date().getMonth(); // 0..11
+
+    function renderMonth(mIdx) {
+      activeMonth = mIdx;
+      monthsWrap.querySelectorAll('button').forEach((b, i) => {
+        const isAct = i === mIdx;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', String(isAct));
+      });
+
+      const recorded = GUIDE_BIRDS.filter((b) => Array.isArray(b.months) && b.months[mIdx] === 2);
+      const expected = GUIDE_BIRDS.filter((b) => Array.isArray(b.months) && b.months[mIdx] === 1);
+      if (summaryEl) {
+        summaryEl.textContent = `في شهر ${MONTHS_AR[mIdx]}: ${recorded.length} نوعاً بسجلات ميدانية موثّقة في دبا، و${expected.length} نوعاً متوقعاً.`;
+      }
+
+      // Highlight up to 8 diverse birds across groups (prefer field-recorded first)
+      const list = recorded.length >= 8 ? recorded : recorded.concat(expected);
+      const picked = [];
+      const seenGroups = new Set();
+      // First pass: pick up to 2 per group for variety
+      for (const grp of SPECIES_GROUPS) {
+        const inGrp = list.filter((b) => b.group === grp.id);
+        for (const b of inGrp.slice(0, 2)) {
+          if (picked.length < 8) {
+            picked.push(b);
+            seenGroups.add(b.id);
+          }
+        }
+      }
+      for (const b of list) {
+        if (picked.length >= 8) break;
+        if (!seenGroups.has(b.id)) picked.push(b);
+      }
+
+      gridWrap.innerHTML = picked.map((b) => `
+        <button type="button" class="spotlight-card" data-spotlight-id="${escapeHtml(b.id)}">
+          <img src="${escapeHtml(b.photo)}" alt="${escapeHtml(b.nameAr)}" loading="lazy">
+          <div class="spotlight-card-body">
+            <div class="spotlight-card-name">#${b.number} · ${escapeHtml(b.nameAr)}</div>
+            <div class="spotlight-card-sci" dir="ltr">${escapeHtml(b.scientific)}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    monthsWrap.innerHTML = MONTHS_AR.map((m, i) => `
+      <button type="button" class="spotlight-month-btn${i === activeMonth ? ' active' : ''}" role="tab" aria-selected="${i === activeMonth}" data-m-idx="${i}">${m}</button>
+    `).join('');
+
+    monthsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-m-idx]');
+      if (!btn) return;
+      renderMonth(Number(btn.dataset.mIdx));
+    });
+
+    gridWrap.addEventListener('click', (e) => {
+      const card = e.target.closest('button[data-spotlight-id]');
+      if (!card) return;
+      const bird = GUIDE_BIRDS.find((b) => b.id === card.dataset.spotlightId);
+      if (bird) openSpeciesModal(bird);
+    });
+
+    renderMonth(activeMonth);
+  }
+
+  function initHomeArticlesPreview() {
+    const grid = document.getElementById('homeArticlesGrid');
+    if (!grid || typeof RAFEF_ARTICLES === 'undefined' || !RAFEF_ARTICLES.length) return;
+    grid.innerHTML = RAFEF_ARTICLES.slice(0, 3).map((a) => `
+      <a href="articles.html?article=${encodeURIComponent(a.id)}" class="editorial-card" style="padding:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;">
+        ${a.cover ? `<img src="${escapeHtml(a.cover)}" alt="${escapeHtml(a.title)}" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--border-hairline);">` : ''}
+        <div style="padding:1.15rem;display:flex;flex-direction:column;gap:0.45rem;flex:1;">
+          <span class="editorial-card-tag">${escapeHtml(a.category)}</span>
+          <h3 style="margin:0;font-size:1.05rem;line-height:1.45;color:var(--brand-forest);">${escapeHtml(a.title)}</h3>
+          <p style="margin:0;font-size:0.85rem;line-height:1.65;color:var(--ink-secondary);">${escapeHtml(a.summary)}</p>
+          <span class="gateway-link" style="margin-top:auto;padding-top:0.5rem;">اقرأ المقال ←</span>
+        </div>
+      </a>
+    `).join('');
+  }
+
   /* Initial Render */
   initMeta();
+  initMonthlySpotlight();
+  initHomeArticlesPreview();
   renderBirds();
   renderMatrix();
   renderLogs();
