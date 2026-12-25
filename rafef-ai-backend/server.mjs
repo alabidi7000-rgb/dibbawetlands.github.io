@@ -642,17 +642,65 @@ async function handleImageIdentify(body) {
     parsed = { canIdentify: false, photoQualityNote: 'تعذر قراءة استجابة النموذج بشكل منظم. يرجى تجربة صورة أوضح.' };
   }
 
+async function fetchExternalBirdPhoto(scientific, nameEn) {
+  const queries = [scientific, nameEn].filter(Boolean);
+  for (const q of queries) {
+    try {
+      const slug = String(q).trim().replace(/\s+/g, '_');
+      const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3200);
+      const r = await fetch(url, {
+        headers: { 'User-Agent': 'RafefDibba/1.0 (https://dibbawetlands.github.io)' },
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (d && d.thumbnail && d.thumbnail.source) {
+        return {
+          photoUrl: d.thumbnail.source,
+          fullPhotoUrl: d.originalimage?.source || d.thumbnail.source,
+          sourceUrl: d.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(slug)}`,
+          sourceLabel: 'Wikipedia / Wikimedia Commons'
+        };
+      }
+    } catch {
+      // ignore timeout or network failure
+    }
+  }
+  return null;
+}
+
   const localHit = findDibbaSpecies(parsed.scientific, parsed.nameAr);
 
-  if (Array.isArray(parsed.alternatives)) {
-    parsed.alternatives = parsed.alternatives.slice(0, 3).map((alt) => {
-      const hit = findDibbaSpecies(alt.scientific, alt.nameAr);
-      return {
-        ...alt,
-        dibbaMatch: hit ? { id: hit.id, number: hit.number, nameAr: hit.nameAr, photo: hit.photo, residency: hit.residency } : null
-      };
-    });
-  }
+  // Fetch external Wikimedia/Wikipedia photos in parallel for non-Dibba primary & alternative candidates
+  const primaryExtPromise = (!localHit && parsed.canIdentify)
+    ? fetchExternalBirdPhoto(parsed.scientific, parsed.nameEn)
+    : Promise.resolve(null);
+
+  const altPromises = Array.isArray(parsed.alternatives)
+    ? parsed.alternatives.slice(0, 3).map(async (alt) => {
+        const hit = findDibbaSpecies(alt.scientific, alt.nameAr);
+        if (hit) {
+          return {
+            ...alt,
+            dibbaMatch: { id: hit.id, number: hit.number, nameAr: hit.nameAr, photo: hit.photo, residency: hit.residency },
+            externalPhoto: null
+          };
+        }
+        const ext = await fetchExternalBirdPhoto(alt.scientific, alt.nameEn);
+        return {
+          ...alt,
+          dibbaMatch: null,
+          externalPhoto: ext
+        };
+      })
+    : [];
+
+  const [primaryExt, resolvedAlts] = await Promise.all([primaryExtPromise, Promise.all(altPromises)]);
+  if (primaryExt) parsed.externalPhoto = primaryExt;
+  if (resolvedAlts.length) parsed.alternatives = resolvedAlts;
 
   const totalSp = KB.species.length;
   return {
