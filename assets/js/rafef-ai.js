@@ -408,21 +408,44 @@
 
       if (pendingAudio) {
         const aud = pendingAudio;
-        addUserMessage(q || `تحليل تسجيل صوتي: ${aud.fileName}`);
+        const label = q || `تحليل تسجيل صوتي: ${aud.fileName}`;
+        addUserMessage(label);
         clearAttachment();
-        const res = await fetch(`${API_BASE}/api/analyze-audio`, {
+        const res = await fetch(`${API_BASE}/api/identify-audio`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(aud)
+          body: JSON.stringify({ audioBase64: aud.base64, mimeType: aud.mimeType, notes: q })
         });
         const data = await res.json();
-        addAssistantCard({
-          title: data.title,
-          localStatus: 'بنية صوتية جاهزة',
-          summary: data.message,
-          details: [`يمكنك الاستماع ومقارنة الـ ${data.availableReferenceCalls || 299} تسجيلاً مرجعياً موثّقاً في صفحة مكتبة الأصوات.`],
-          references: data.references
-        });
+        if (data.status === 'identified' && data.result) {
+          const r = data.result;
+          const cardPayload = {
+            title: r.canIdentify ? `${r.nameAr || 'نتيجة التعرف الصوتي'} (${r.scientific || ''})` : 'تعذر الجزم بالنوع من التسجيل الصوتي',
+            localStatus: data.localDatabaseStatus?.recordedInDibba
+              ? `موثق في دبا (#${data.localDatabaseStatus.number})`
+              : 'غير مدرج ضمن الـ 76 نوعاً الحالية',
+            summary: r.canIdentify
+              ? `${r.quickSummary || ''} · درجة الثقة: ${r.confidencePercent ? r.confidencePercent + '% · ' : ''}${r.confidence || ''} · نوع النداء: ${r.callTypeAr || 'غير محدد'}`
+              : (r.audioQualityNote || 'يرجى رفع تسجيل أوضح لصوت الطائر بعيداً عن الضوضاء.'),
+            details: [
+              ...(r.acousticBreakdown || []).map((a) => `${a.partAr}: ${a.observationAr}`),
+              r.distinctionNotes ? `نصيحة التمييز: ${r.distinctionNotes}` : null
+            ].filter(Boolean),
+            disclaimer: data.disclaimer,
+            references: data.references
+          };
+          chatHistory.push({ role: 'user', text: label });
+          chatHistory.push({ role: 'model', text: `${cardPayload.title} — ${cardPayload.summary}` });
+          if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+          addAssistantCard(cardPayload);
+        } else {
+          addAssistantCard({
+            title: data.title || 'تحليل الصوت',
+            localStatus: 'التحليل الصوتي',
+            summary: data.error || data.message || 'تعذر تحليل التسجيل الصوتي حالياً.',
+            references: data.references
+          });
+        }
         return;
       }
 
@@ -540,12 +563,23 @@
   audioInput.addEventListener('change', (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    pendingAudio = { fileName: file.name, size: file.size, mimeType: file.type || 'audio/mpeg' };
-    pendingImage = null;
-    previewImg.style.display = 'none';
-    attachName.textContent = file.name;
-    attachMeta.textContent = `ملف صوتي (${Math.round(file.size / 1024)} KB)`;
-    previewWrap.classList.add('visible');
+    if (file.size > 4.2 * 1024 * 1024) {
+      alert('حجم الملف الصوتي يتجاوز 4 ميجابايت. يرجى اختيار مقطع أقصر.');
+      audioInput.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      const base64 = dataUrl.split(',')[1] || '';
+      pendingAudio = { base64, fileName: file.name, size: file.size, mimeType: file.type || 'audio/mpeg' };
+      pendingImage = null;
+      previewImg.style.display = 'none';
+      attachName.textContent = file.name;
+      attachMeta.textContent = `ملف صوتي جاهز للتحليل (${Math.round(file.size / 1024)} KB)`;
+      previewWrap.classList.add('visible');
+    };
+    reader.readAsDataURL(file);
   });
 
   clearAttachBtn.addEventListener('click', clearAttachment);
