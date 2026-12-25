@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261224v">
-  <link rel="stylesheet" href="assets/css/rafef-ai.css?v=20261224t">
+  <link rel="stylesheet" href="assets/css/rafef-ai.css?v=20261225c">
 </head>
 <body data-page="rafef-ai">
   <div id="rafefHeaderMount"></div>
@@ -68,8 +68,18 @@
           <button type="button" class="btn btn-outline btn-sm" id="aiClearAttach">إزالة</button>
         </div>
 
+        <div class="ai-voice-status" id="aiVoiceStatus" aria-live="polite" style="display:none;"></div>
+
         <div class="ai-composer-row">
-          <input type="text" id="aiQuestionInput" class="ai-input" placeholder="اكتب سؤالك هنا..." autocomplete="off">
+          <input type="text" id="aiQuestionInput" class="ai-input" placeholder="اكتب سؤالك أو اضغط الميكروفون للتحدث..." autocomplete="off">
+          <button type="button" class="ai-mic-btn" id="aiMicBtn" title="تحدّث بالميكروفون" aria-label="تحدّث بالميكروفون" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="2.5" width="6" height="11" rx="3"/>
+              <path d="M5 11.5a7 7 0 0 0 14 0"/>
+              <line x1="12" y1="18.5" x2="12" y2="21.5"/>
+              <line x1="8.5" y1="21.5" x2="15.5" y2="21.5"/>
+            </svg>
+          </button>
           <button type="submit" class="btn btn-primary" id="aiSendBtn">إرسال</button>
         </div>
 
@@ -80,7 +90,7 @@
               <input type="file" id="aiImageInput" accept="image/jpeg,image/png,image/webp" hidden>
             </label>
             <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-              <span>🎙️ صوت</span>
+              <span>🎙️ ملف صوتي</span>
               <input type="file" id="aiAudioInput" accept="audio/*" hidden>
             </label>
           </div>
@@ -94,6 +104,6 @@
   <script src="data.js?v=20261224u"></script>
   <script src="data/platform-data.js?v=20261224u"></script>
   <script src="shared.js?v=20261224w"></script>
-  <script src="assets/js/rafef-ai.js?v=20261224t"></script>
+  <script src="assets/js/rafef-ai.js?v=20261225c"></script>
 </body>
 </html>
