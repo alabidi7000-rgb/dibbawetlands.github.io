@@ -105,13 +105,13 @@
         <div class="map-canvas-card">
           <div id="dibbaLeafletMap" aria-label="خريطة ولاية دبا التفاعلية"></div>
 
-          <!-- Clean Legend for Scientific Site Symbols -->
-          <div class="map-legend-bar" aria-label="دليل رموز المواقع المعتمدة">
-            <strong style="color:var(--brand-forest);">رموز المواقع المعتمدة:</strong>
-            <span class="map-legend-item"><span class="map-legend-dot" style="background:#166E65;"></span>الأخوار والقرم</span>
-            <span class="map-legend-item"><span class="map-legend-dot" style="background:#B57D24;"></span>الشواطئ والمسطحات المدّية</span>
-            <span class="map-legend-item"><span class="map-legend-dot" style="background:#0B3A2E;"></span>السواحل الصخرية وبحر عُمان</span>
-            <span class="map-legend-item"><span class="map-legend-dot" style="background:#DA7A28;"></span>السدود والمياه الداخلية</span>
+          <!-- Clean Legend for Scientific Bird Symbols -->
+          <div class="map-legend-bar" aria-label="دليل ألوان الرموز العلمية للطيور">
+            <strong style="color:var(--brand-forest);">دليل الرموز العلمية:</strong>
+            <span class="map-legend-item"><span class="map-legend-dot" style="background:#166E65;"></span>مقيم متكاثر</span>
+            <span class="map-legend-item"><span class="map-legend-dot" style="background:#DA7A28;"></span>مهاجر / زائر شتوي</span>
+            <span class="map-legend-item"><span class="map-legend-dot" style="background:#B57D24;"></span>مهاجر عابر / صيفي</span>
+            <span class="map-legend-item"><span class="map-legend-dot" style="background:#3B6EB5;"></span>نادر / غير منتظم</span>
           </div>
 
           <div class="map-canvas-footer">
@@ -168,7 +168,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="data.js?v=20261225g"></script>
-  <script src="data/platform-data.js?v=20261225g"></script>
+  <script src="data/platform-data.js?v=20261225j"></script>
   <script src="data/species-enrichment.js?v=20261224v"></script>
   <script src="shared.js?v=20261225d"></script>
   <script>
@@ -188,15 +188,17 @@
         rare:     { shortAr: 'نادر', labelAr: 'نادر / غير منتظم', color: '#3B6EB5' }
       };
 
-      /* Clean scientific vector line-art bird icons for verified sites (never cluttered photos!) */
+      /* Clean scientific vector line-art bird icons (NO cluttered photos on map!) */
       const SCIENTIFIC_SITE_SVGS = {
-        // Heron silhouette for Khors & Mangroves
+        // Forked-tail Tern silhouette (الخراشن)
+        tern: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 9.4l-5.6 1.5c-1.1.7-2.4 1.2-3.9 1.3L7.1 17.8l1.6-4.7c-1.6-.2-3.2-.8-4.5-1.7l3.7-.6-5.1-3.3 7.3 1.9c1.8-.9 3.9-1.2 5.9-.8l5.2.8z"/></svg>',
+        // Coastal Gull silhouette (النوارس)
+        gull: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 11.2c-2.6-1.4-5.7-1.4-8.1.1-1.3-2.4-4-3.7-6.9-3.4-1.6.2-3.1.8-4.3 1.8 1.9-.3 3.8.2 5.2 1.5.7.6 1.2 1.4 1.5 2.3l-1.9 1.6 3.7-.3c1.5 1 3.4 1.4 5.3 1 2-.4 3.9-1.8 5.5-4.6z"/></svg>',
+        // Heron silhouette (الأخوار والقرم)
         khor: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.8 4.2l3.7 1.1-3.6.9c-.4 1.3-1.4 2.4-2.1 3.7 1.6.9 2.9 2.4 3 4.3.1 1.6-.8 3-2.3 3.7l-1.2.4v3.4h-1.4v-3.1l-1.4.1v3h-1.4v-3.2c-2-.4-3.7-1.6-4.7-3.4l2.4-.8c.7-1.7 2.2-3 4-3.4.8-1.5 1.8-3 2.6-4.5.4-.7 1.1-1.9 2.4-2.2z"/></svg>',
-        // Wader silhouette for Sandy Beaches & Tidal Flats
+        // Wader silhouette (الشواطئ والمسطحات)
         coast: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.8 6.4l5.2 1.2-5 .9c-.3 1.2-1 2.2-2.1 2.9l2.8 2.6-2.5-.4c-1.1.9-2.5 1.5-4.1 1.5h-.6l1.3 5.2h-1.4l-1.4-5.3c-1.5-.3-2.9-1.1-3.9-2.2l1.8-.8c.8-1.8 2.6-3.1 4.7-3.3.7-1.4 2.1-2.5 3.9-2.5.5 0 1 .1 1.3.2z"/></svg>',
-        // Tern / Seabird in flight for Rocky Coasts & Sea of Oman
-        sea: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 10.6l-5.2 1.4c-1.2.8-2.7 1.3-4.3 1.4L6.8 18l1.7-4.5c-1.7-.3-3.3-1-4.7-2l3.8-.5L2.5 7.4l7.4 2.1c1.7-.9 3.7-1.2 5.7-.9L21 10.6z"/></svg>',
-        // Kingfisher / Inland waterbird silhouette for Dams & Freshwater
+        // Kingfisher silhouette (المياه الداخلية)
         inland: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 9.2L3 10.5l5.6 1c-.1 2.6 1.6 5 4.6 5.7 2.8.6 5.5-.4 7.3-2l-2.6-1.9c-.4-1.5-1.6-2.7-3.4-3.3-1.8-.6-3.2-1.4-4.2-2.6-1-1.1-2.9-.8-3.6.5-.2.4-.2.8-.2 1.3z"/></svg>'
       };
 
@@ -224,58 +226,130 @@
       let currentBase = baseLayers.satellite.addTo(map);
 
       const sitesLayer = L.layerGroup().addTo(map);
+      const speciesPinsLayer = L.layerGroup().addTo(map);
+      const speciesPinMarkers = {};
+      const beachTransect = typeof RAFEF_BEACH_TRANSECT !== 'undefined' ? RAFEF_BEACH_TRANSECT : null;
+      const mappedSpeciesPins = typeof RAFEF_MAP_SPECIES_PINS !== 'undefined' && Array.isArray(RAFEF_MAP_SPECIES_PINS) ? RAFEF_MAP_SPECIES_PINS : [];
       const verifiedSites = typeof RAFEF_VERIFIED_SITES !== 'undefined' && Array.isArray(RAFEF_VERIFIED_SITES) ? RAFEF_VERIFIED_SITES : [];
       const sitesCountBadge = document.getElementById('mapSitesCountBadge');
       const statusLine = document.getElementById('mapStatusLine');
       const sideEyebrow = document.getElementById('mapSideEyebrow');
       const sideTitle = document.getElementById('mapSideTitle');
       const clearSiteFilterBtn = document.getElementById('mapClearSiteFilterBtn');
+      const quickAudio = document.getElementById('mapQuickAudio');
 
       let activeSite = null;
+      let playingBtn = null;
 
-      function renderVerifiedSites() {
-        sitesLayer.clearLayers();
-        sitesCountBadge.textContent = `المواقع المعتمدة: ${verifiedSites.length}`;
-        if (!verifiedSites.length) {
-          statusLine.textContent = 'ولاية دبا — محافظة مسندم، سلطنة عُمان · جاهزة لإدراج إحداثيات الأخوار والسواحل المعتمدة';
+      function playAudioClip(src, btnEl) {
+        if (!src) return;
+        if (playingBtn === btnEl && !quickAudio.paused) {
+          quickAudio.pause();
+          if (btnEl) btnEl.textContent = btnEl.dataset.idleLabel || '🔊';
+          playingBtn = null;
           return;
         }
-        statusLine.textContent = `ولاية دبا — ${verifiedSites.length} مواقع رصد معتمدة · انقر أي موقع لاستعراض طيوره`;
+        if (playingBtn) playingBtn.textContent = playingBtn.dataset.idleLabel || '🔊';
+        quickAudio.src = src;
+        quickAudio.play().catch(() => {});
+        if (btnEl) btnEl.textContent = '⏹';
+        playingBtn = btnEl;
+      }
+      quickAudio.addEventListener('ended', () => {
+        if (playingBtn) { playingBtn.textContent = playingBtn.dataset.idleLabel || '🔊'; playingBtn = null; }
+      });
 
-        verifiedSites.forEach((site) => {
-          if (typeof site.lat !== 'number' || typeof site.lng !== 'number') return;
-          const typeKey = SCIENTIFIC_SITE_SVGS[site.type] ? site.type : 'khor';
-          const count = Array.isArray(site.speciesIds) ? site.speciesIds.length : 0;
+      // Draw subtle coastal transect line along Dibba Beach (start -> end)
+      if (beachTransect && Array.isArray(beachTransect.path) && beachTransect.path.length >= 2) {
+        L.polyline(beachTransect.path, {
+          color: '#2dd4bf',
+          weight: 3,
+          opacity: 0.72,
+          dashArray: '6, 6'
+        }).bindPopup(`<strong>${esc(beachTransect.nameAr)}</strong><div style="font-size:0.78rem;margin-top:0.2rem;">نطاق توزيع النوارس والخراشن على امتداد الشاطئ</div>`).addTo(map);
+      }
+
+      function buildMappedBirdPopup(b, pin, stMeta) {
+        const div = document.createElement('div');
+        div.style.minWidth = '230px';
+        div.innerHTML = `
+          <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.5rem;">
+            <img src="${esc(b.photo)}" alt="${esc(b.nameAr)}" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:2px solid ${stMeta.color};flex-shrink:0;">
+            <div>
+              <strong style="color:#0B3A2E;font-size:0.95rem;display:block;">#${b.number} ${esc(b.nameAr)}</strong>
+              <div style="font-family:var(--font-latin);font-style:italic;font-size:0.75rem;color:#60706b;" dir="ltr">${esc(b.scientific)}</div>
+              <div style="display:flex;gap:0.3rem;flex-wrap:wrap;margin-top:0.28rem;">
+                <span style="background:${stMeta.color};color:#fff;font-size:0.68rem;font-weight:700;padding:0.1rem 0.45rem;border-radius:999px;">${esc(stMeta.shortAr)}</span>
+                <span style="background:#edf2f0;color:#0B3A2E;font-size:0.68rem;font-weight:700;padding:0.1rem 0.45rem;border-radius:999px;">${esc(b.iucnCode)}</span>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:0.78rem;color:#3d4d48;line-height:1.55;margin-bottom:0.45rem;">
+            <div><strong>الحالة في دبا:</strong> ${esc(b.residency)}</div>
+            <div style="color:#166E65;margin-top:0.15rem;">📍 ${esc(pin.zoneAr)}</div>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;padding-top:0.45rem;border-top:1px solid #e6ecea;">
+            ${b.audio ? `<button type="button" class="btn btn-outline btn-sm map-popup-audio" data-idle-label="🔊 صوته" style="padding:0.24rem 0.55rem;font-size:0.75rem;">🔊 صوته</button>` : ''}
+            <a href="species.html?id=${encodeURIComponent(b.id)}" class="btn btn-primary btn-sm" style="padding:0.24rem 0.65rem;font-size:0.75rem;">بطاقة الطائر ←</a>
+            <a href="comparisons.html?a=${encodeURIComponent(b.id)}" style="font-size:0.74rem;color:#166E65;font-weight:700;">قارنه</a>
+          </div>
+        `;
+        const audioBtn = div.querySelector('.map-popup-audio');
+        if (audioBtn && b.audio) {
+          audioBtn.addEventListener('click', () => playAudioClip(b.audio, audioBtn));
+        }
+        return div;
+      }
+
+      function renderMappedSpeciesPins(filteredBirds, shouldFitBounds = false) {
+        speciesPinsLayer.clearLayers();
+        Object.keys(speciesPinMarkers).forEach((k) => delete speciesPinMarkers[k]);
+        const allowedIds = new Set(filteredBirds.map((b) => b.id));
+        const bounds = [];
+        let shown = 0;
+
+        mappedSpeciesPins.forEach((pin) => {
+          if (!allowedIds.has(pin.speciesId)) return;
+          const b = BIRDS.find((item) => item.id === pin.speciesId);
+          if (!b) return;
+          shown += 1;
+          bounds.push([pin.lat, pin.lng]);
+          const stKey = STATUS_META[b.statusKey] ? b.statusKey : 'winter';
+          const stMeta = STATUS_META[stKey];
+          const svg = SCIENTIFIC_SITE_SVGS[pin.symbol] || SCIENTIFIC_SITE_SVGS.tern;
 
           const icon = L.divIcon({
             className: 'rafef-site-marker-wrap',
             html: `
-              <div class="rafef-site-marker rafef-site-marker--${typeKey}">
-                <span class="rafef-site-marker-icon">${SCIENTIFIC_SITE_SVGS[typeKey]}</span>
-                <span>${esc(site.nameAr)}${count ? ` (${count})` : ''}</span>
+              <div class="rafef-site-marker" style="border-color:${stMeta.color};">
+                <span class="rafef-site-marker-icon" style="background:${stMeta.color};">${svg}</span>
+                <span>${esc(b.nameAr)}</span>
               </div>
             `,
-            iconSize: [140, 34],
-            iconAnchor: [70, 17],
+            iconSize: [145, 32],
+            iconAnchor: [72, 16],
             popupAnchor: [0, -18]
           });
 
-          const marker = L.marker([site.lat, site.lng], { icon }).addTo(sitesLayer);
-          marker.bindPopup(`
-            <div style="min-width:210px;">
-              <strong style="color:#0B3A2E;font-size:0.95rem;">${esc(site.nameAr)}</strong>
-              ${site.desc ? `<p style="font-size:0.8rem;color:#4a5d58;margin:0.3rem 0;line-height:1.6;">${esc(site.desc)}</p>` : ''}
-              <div style="font-size:0.74rem;color:#166E65;font-weight:700;">✓ موقع رصد معتمد · ${count} نوعاً موثّقاً</div>
-            </div>
-          `);
-          marker.on('click', () => {
-            activeSite = site;
-            sideEyebrow.textContent = '✓ موقع رصد معتمد في دبا';
-            sideTitle.textContent = site.nameAr;
-            clearSiteFilterBtn.style.display = 'inline-flex';
-            renderExplorer();
-          });
+          const marker = L.marker([pin.lat, pin.lng], { icon }).addTo(speciesPinsLayer);
+          marker.bindPopup(() => buildMappedBirdPopup(b, pin, stMeta), { maxWidth: 280 });
+          speciesPinMarkers[b.id] = { marker, pin };
         });
+
+        sitesCountBadge.textContent = `الرموز المعروضة: ${shown}`;
+        if (!map.hasLayer(flywayGroup)) {
+          statusLine.textContent = `امتداد شاطئ ولاية دبا — يظهر ${shown} من ${mappedSpeciesPins.length} نوعاً موزّعاً بالرموز العلمية (النوارس والخراشن)`;
+        }
+        if (shouldFitBounds && bounds.length) {
+          map.fitBounds(bounds, { padding: [44, 44], maxZoom: 14 });
+        }
+      }
+
+      function renderVerifiedSites(shouldFitBounds = false) {
+        sitesLayer.clearLayers();
+        if (shouldFitBounds && beachTransect && Array.isArray(beachTransect.path)) {
+          map.fitBounds(beachTransect.path, { padding: [44, 44], maxZoom: 14 });
+        }
       }
 
       clearSiteFilterBtn.addEventListener('click', () => {
@@ -405,7 +479,6 @@
       const resetFiltersBtn = document.getElementById('mapResetFiltersBtn');
       const speciesListEl = document.getElementById('mapSpeciesList');
       const summaryEl = document.getElementById('mapSpeciesSummary');
-      const quickAudio = document.getElementById('mapQuickAudio');
 
       let activeStatus = 'all';
       let activeGroup = 'all';
@@ -413,7 +486,7 @@
       let activeHab = 'all';
       let activeMonth = -1;
       let searchQuery = '';
-      let playingBtn = null;
+      let isFirstRender = true;
 
       monthWrap.innerHTML = `<button type="button" class="audio-clip-pill active" data-month="-1">كل الأشهر</button>` +
         MONTHS_AR.map((m, idx) => `<button type="button" class="audio-clip-pill" data-month="${idx}">${esc(m)}</button>`).join('');
@@ -433,7 +506,10 @@
       function renderExplorer() {
         const q = searchQuery.trim().toLowerCase();
         const filtered = BIRDS.filter((b) => {
-          if (activeSite && Array.isArray(activeSite.speciesIds) && !activeSite.speciesIds.includes(b.id)) return false;
+          if (activeSite) {
+            if (Array.isArray(activeSite.speciesIds) && activeSite.speciesIds.length && !activeSite.speciesIds.includes(b.id)) return false;
+            if (Array.isArray(activeSite.groups) && activeSite.groups.length && !activeSite.groups.includes(b.group)) return false;
+          }
           if (activeStatus !== 'all' && b.statusKey !== activeStatus) return false;
           if (activeGroup !== 'all' && b.group !== activeGroup) return false;
           if (activeIucn === 'threatened' && !['NT', 'VU', 'EN', 'CR'].includes(b.iucnCode)) return false;
@@ -450,6 +526,9 @@
           return true;
         });
 
+        renderMappedSpeciesPins(filtered, isFirstRender);
+        isFirstRender = false;
+
         const monthLabel = activeMonth >= 0 ? ` في ${MONTHS_AR[activeMonth]}` : '';
         summaryEl.textContent = `${filtered.length} نوعاً${monthLabel}`;
 
@@ -461,22 +540,24 @@
         speciesListEl.innerHTML = filtered.map((b) => {
           const stKey = STATUS_META[b.statusKey] ? b.statusKey : 'winter';
           const stMeta = STATUS_META[stKey];
+          const hasPin = Boolean(speciesPinMarkers[b.id]);
           const mState = activeMonth >= 0 && Array.isArray(b.months) ? b.months[activeMonth] : 0;
           const mBadge = mState === 2
             ? '<span style="color:var(--brand-teal);font-weight:700;">● سجل ميداني</span>'
             : (mState === 1 ? '<span style="color:var(--brand-sand);font-weight:700;">○ وجود متوقع</span>' : '');
           return `
-            <div class="map-species-row">
+            <div class="map-species-row" ${hasPin ? `data-focus-pin="${esc(b.id)}" style="cursor:pointer;"` : ''}>
               <img src="${esc(b.photo)}" alt="${esc(b.nameAr)}" class="map-species-thumb" style="border:2px solid ${stMeta.color};" loading="lazy">
               <div style="flex:1;min-width:0;">
                 <div style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;">
-                  <a href="species.html?id=${encodeURIComponent(b.id)}" style="font-weight:700;font-size:0.88rem;color:var(--brand-forest);">#${b.number} ${esc(b.nameAr)}</a>
+                  <a href="species.html?id=${encodeURIComponent(b.id)}" style="font-weight:700;font-size:0.88rem;color:var(--brand-forest);" onclick="event.stopPropagation()">#${b.number} ${esc(b.nameAr)}</a>
                   <span style="background:${stMeta.color};color:#fff;font-size:0.65rem;font-weight:700;padding:0.06rem 0.4rem;border-radius:999px;">${esc(stMeta.shortAr)}</span>
+                  ${hasPin ? '<span style="font-size:0.66rem;color:var(--brand-teal);font-weight:700;">📍 على الشاطئ</span>' : ''}
                 </div>
                 <div style="font-family:var(--font-latin);font-style:italic;font-size:0.73rem;color:var(--ink-muted);" dir="ltr">${esc(b.scientific)}</div>
                 <div style="font-size:0.72rem;color:var(--ink-secondary);margin-top:0.1rem;">${mBadge ? mBadge + ' · ' : ''}${esc(b.iucnCode)}</div>
               </div>
-              ${b.audio ? `<button type="button" class="btn btn-outline btn-sm map-play-btn" data-audio="${esc(b.audio)}" title="استمع لصوت ${esc(b.nameAr)}" style="padding:0.3rem 0.5rem;font-size:0.78rem;">🔊</button>` : ''}
+              ${b.audio ? `<button type="button" class="btn btn-outline btn-sm map-play-btn" data-audio="${esc(b.audio)}" data-idle-label="🔊" title="استمع لصوت ${esc(b.nameAr)}" style="padding:0.3rem 0.5rem;font-size:0.78rem;">🔊</button>` : ''}
             </div>
           `;
         }).join('');
@@ -533,22 +614,22 @@
 
       speciesListEl.addEventListener('click', (e) => {
         const btn = e.target.closest('.map-play-btn');
-        if (!btn) return;
-        const src = btn.dataset.audio;
-        if (playingBtn === btn && !quickAudio.paused) {
-          quickAudio.pause(); btn.textContent = '🔊'; playingBtn = null; return;
+        if (btn) {
+          e.stopPropagation();
+          playAudioClip(btn.dataset.audio, btn);
+          return;
         }
-        if (playingBtn) playingBtn.textContent = '🔊';
-        quickAudio.src = src;
-        quickAudio.play().catch(() => {});
-        btn.textContent = '⏹';
-        playingBtn = btn;
-      });
-      quickAudio.addEventListener('ended', () => {
-        if (playingBtn) { playingBtn.textContent = '🔊'; playingBtn = null; }
+        const row = e.target.closest('[data-focus-pin]');
+        if (!row) return;
+        const entry = speciesPinMarkers[row.dataset.focusPin];
+        if (entry) {
+          if (map.hasLayer(flywayGroup)) map.removeLayer(flywayGroup);
+          map.flyTo([entry.pin.lat, entry.pin.lng], 15, { duration: 0.9 });
+          setTimeout(() => entry.marker.openPopup(), 450);
+        }
       });
 
-      renderVerifiedSites();
+      renderVerifiedSites(false);
       renderExplorer();
     })();
   </script>
