@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الخرائط ومواقع الرصد في دبا | رَفيف دِبّا — RAFEF DIBBA</title>
-  <meta name="description" content="قسم الخرائط ومواقع الرصد الميداني في ولاية دبا بسلطنة عُمان ضمن منصة رَفيف دِبّا.">
+  <title>الأطلس والخرائط التفاعلية لولاية دبا | رَفيف دِبّا — RAFEF DIBBA</title>
+  <meta name="description" content="خرائط تفاعلية بالأقمار الصناعية والتضاريس ومسار الهجرة الإقليمي لطيور السواحل والأراضي الرطبة في ولاية دبا بمحافظة مسندم — إدارة البيئة بمحافظة مسندم، مركز البيئة بولاية دبا.">
   <meta name="theme-color" content="#0B3A2E">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261224v">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css?v=20261225e">
 </head>
 <body data-page="map">
   <div id="rafefHeaderMount"></div>
@@ -24,47 +25,549 @@
   <section class="page-banner">
     <div class="container">
       <nav class="page-breadcrumb" aria-label="مسار التنقل">
-        <a href="index.html">الرئيسية</a> / <span>الخرائط ومواقع الرصد</span>
+        <a href="index.html">الرئيسية</a> / <span>الخرائط التفاعلية</span>
       </nav>
-      <h1 class="page-banner-title">الخرائط ومواقع الرصد في ولاية دبا</h1>
+      <h1 class="page-banner-title">الأطلس والخرائط التفاعلية لولاية دبا</h1>
       <p class="page-banner-lead">
-        فضاء مخصص لعرض مواقع الرصد الموثّقة والأخوار والشواطئ وموائل القرم والأنواع المرتبطة بكل موقع في ولاية دبا.
+        استكشف ساحل وخيران وجبال ولاية دبا عبر صور الأقمار الصناعية والتضاريس، وتتبع مسار الهجرة الإقليمي، وصفِّ أنواع الدليل الـ 76 حسب الموئل والشهر، أو سجّل نقاط رصدك الميدانية محلياً على جهازك.
       </p>
     </div>
   </section>
 
   <main class="section">
     <div class="container">
-      <div class="science-notice">
-        <strong>التزام بالدقة الجغرافية والعلمية:</strong> لم تُدرج أي إحداثيات أو نقاط رصد غير موثقة في هذه المرحلة. بمجرد اعتماد قائمة مواقع الرصد وإحداثياتها الرسمية من صاحب المشروع وإضافتها إلى مصفوفة <code>RAFEF_VERIFIED_SITES</code> في ملف <code>data/platform-data.js</code>، ستُفعّل الخريطة التفاعلية تلقائياً لربط كل موقع بالأنواع المسجلة فيه ومواسم تواجدها.
+      <!-- Interactive Controls Toolbar -->
+      <div class="map-toolbar" role="region" aria-label="أدوات التحكم بالخريطة">
+        <div class="map-toolbar-group">
+          <span style="font-size:0.8rem;font-weight:700;color:var(--brand-forest);">طبقة الخريطة:</span>
+          <button type="button" class="audio-clip-pill active" data-basemap="satellite">🛰️ أقمار صناعية</button>
+          <button type="button" class="audio-clip-pill" data-basemap="streets">🗺️ معالم وشوارع</button>
+          <button type="button" class="audio-clip-pill" data-basemap="topo">⛰️ تضاريس</button>
+        </div>
+
+        <div class="map-toolbar-group">
+          <button type="button" class="btn btn-outline btn-sm" id="mapViewDibbaBtn">📍 ولاية دبا (مقرّب)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="mapViewFlywayBtn">🧭 مسار الهجرة الإقليمي</button>
+          <button type="button" class="btn btn-primary btn-sm" id="mapTogglePinModeBtn">📌 أضف نقطة رصد على جهازك</button>
+          <button type="button" class="btn btn-outline btn-sm" id="mapLocateMeBtn" title="تحديد موقعي الحالي عبر GPS">🎯 موقعي</button>
+        </div>
       </div>
 
-      <span class="eyebrow">البيئات المستهدفة في خريطة دبا</span>
-      <h2 class="section-title" style="margin-bottom:1.25rem;">الطبقات الجغرافية المخطط إدماجها</h2>
-      <div class="cards-grid-3">
-        <article class="editorial-card">
-          <span class="editorial-card-tag">طبقة 01</span>
-          <h3>الأخوار وموائل أشجار القرم</h3>
-          <p>تحديد نطاقات الأخوار الساحلية ومواقع القرم التي تحتضن البلشونات والطيور المقيمة والعابرة.</p>
-        </article>
-        <article class="editorial-card">
-          <span class="editorial-card-tag">طبقة 02</span>
-          <h3>الشواطئ والمسطحات المدّية</h3>
-          <p>توثيق مناطق الجزر وتغذية الطيور الخواضة والنوارس والخراشن على امتداد ساحل دبا.</p>
-        </article>
-        <article class="editorial-card">
-          <span class="editorial-card-tag">طبقة 03</span>
-          <h3>تجمعات المياه والسدود ونقاط الرصد</h3>
-          <p>ربط السدود وبرك المياه المعالجة بسجلات التواجد الموسمي للأنواع الموثقة في الموسوعة.</p>
-        </article>
+      <!-- Personal Field Pin Form (Hidden until user clicks Add Pin or taps map in pin mode) -->
+      <div class="map-pin-modal-bar" id="mapPinDrawer" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <div>
+            <strong style="color:var(--brand-forest);font-size:0.94rem;">📌 تسجيل نقطة رصد ميدانية شخصية (محفوظة على جهازك فقط)</strong>
+            <div id="mapPinCoordHint" style="font-size:0.8rem;color:var(--ink-secondary);margin-top:0.15rem;">
+              انقر على أي موضع في الخريطة لتحديد الإحداثيات، أو اضغط زر «🎯 موقعي» لاستخدام GPS جهازك.
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="mapClosePinBtn">إغلاق</button>
+        </div>
+
+        <form id="mapPinForm" class="map-pin-form-grid">
+          <select id="pinSpeciesSelect" class="map-pin-input" required aria-label="اختر نوع الطائر"></select>
+          <select id="pinHabitatSelect" class="map-pin-input" aria-label="الموئل">
+            <option value="الأخوار الساحلية">الأخوار الساحلية</option>
+            <option value="أشجار القرم">أشجار القرم</option>
+            <option value="المسطحات المدّية والطينية">المسطحات المدّية والطينية</option>
+            <option value="تجمعات المياه والسدود">تجمعات المياه والسدود</option>
+            <option value="السواحل الصخرية وبحر عُمان">السواحل الصخرية وبحر عُمان</option>
+          </select>
+          <input type="number" id="pinCountInput" class="map-pin-input" min="1" max="5000" value="1" placeholder="عدد الأفراد" aria-label="عدد الأفراد">
+          <input type="date" id="pinDateInput" class="map-pin-input" aria-label="تاريخ الرصد">
+          <input type="text" id="pinNotesInput" class="map-pin-input" placeholder="ملاحظة ميدانية (اختياري)..." aria-label="ملاحظات">
+          <button type="submit" class="btn btn-primary btn-sm" id="pinSaveBtn" disabled>حفظ النقطة على الخريطة</button>
+        </form>
+      </div>
+
+      <!-- Main Split Atlas Layout: Map + Live Species/Habitat Explorer -->
+      <div class="map-atlas-grid">
+        <!-- Left/Main: Interactive Leaflet Map -->
+        <div class="map-canvas-card">
+          <div id="dibbaLeafletMap" aria-label="خريطة تفاعلية لولاية دبا بمحافظة مسندم"></div>
+          <div class="map-canvas-footer">
+            <span id="mapStatusLine">ولاية دبا — محافظة مسندم، سلطنة عُمان (25.6194°N, 56.2618°E)</span>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+              <span id="mapPersonalPinsCount" style="font-weight:700;color:var(--brand-forest);">نقاطك المحفوظة: 0</span>
+              <button type="button" class="btn btn-outline btn-sm" id="mapExportCsvBtn" style="display:none;padding:0.25rem 0.6rem;font-size:0.75rem;">تصدير CSV</button>
+              <button type="button" class="btn btn-outline btn-sm" id="mapExportGeoJsonBtn" style="display:none;padding:0.25rem 0.6rem;font-size:0.75rem;">تصدير GeoJSON</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Habitat & Monthly Species Explorer -->
+        <aside class="map-side-panel" aria-label="مستكشف الطيور حسب الموئل والموسم">
+          <div>
+            <span class="eyebrow" style="margin-bottom:0.2rem;">تصفية تفاعلية لدليل الـ 76 نوعاً</span>
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;color:var(--brand-forest);margin:0;">طيور دبا حسب الموئل والشهر</h2>
+          </div>
+
+          <!-- Habitat Pills -->
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--ink-secondary);margin-bottom:0.35rem;">اختر الموئل البيئي:</div>
+            <div class="audio-clip-pills" id="mapHabitatFilters" style="margin-bottom:0;">
+              <button type="button" class="audio-clip-pill active" data-hab="all">الكل (76)</button>
+              <button type="button" class="audio-clip-pill" data-hab="khor">الأخوار الساحلية</button>
+              <button type="button" class="audio-clip-pill" data-hab="mangroves">أشجار القرم</button>
+              <button type="button" class="audio-clip-pill" data-hab="flats">المسطحات الطينية</button>
+              <button type="button" class="audio-clip-pill" data-hab="pools">المياه العذبة والسدود</button>
+              <button type="button" class="audio-clip-pill" data-hab="rocky-open">السواحل وبحر عُمان</button>
+            </div>
+          </div>
+
+          <!-- Month Selector -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--ink-secondary);">التواجد الشهري في دبا:</span>
+              <span id="mapSpeciesSummary" style="font-size:0.76rem;font-weight:700;color:var(--brand-teal);">76 نوعاً</span>
+            </div>
+            <div class="map-month-strip" id="mapMonthFilters"></div>
+          </div>
+
+          <!-- Filtered Species List -->
+          <div class="map-species-list" id="mapSpeciesList"></div>
+          <audio id="mapQuickAudio" preload="none" style="display:none;"></audio>
+        </aside>
+      </div>
+
+      <!-- Scientific Transparency & Protection Notice -->
+      <div class="science-notice" style="margin-top:1.35rem;">
+        <strong>الالتزام بالدقة الجغرافية وحماية الحياة الفطرية:</strong> تعرض الخريطة النطاق الجغرافي العام لولاية دبا ومسار الهجرة الإقليمي (الآسيوي – الشرقي الأفريقي) دون نشر إحداثيات تعشيش أو مواقع حساسة للأنواع المهددة أو غير الموثّقة. كما تُحفظ «نقاط الرصد الشخصية» محلياً على جهازك فقط ويمكنك تصديرها بصيغة <code>CSV</code> أو <code>GeoJSON</code> لمراجعتها واعتمادها عبر <strong>إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</strong>.
       </div>
     </div>
   </main>
 
   <div id="rafefFooterMount"></div>
 
-  <script src="data.js?v=20261224u"></script>
-  <script src="data/platform-data.js?v=20261224u"></script>
-  <script src="shared.js?v=20261224w"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js?v=20261224v"></script>
+  <script src="data/platform-data.js?v=20261224v"></script>
+  <script src="data/species-enrichment.js?v=20261224v"></script>
+  <script src="shared.js?v=20261225d"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const esc = (s) => (window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? ''));
+      const DIBBA_CENTER = [25.6194, 56.2618];
+      const PINS_KEY = 'rafef_map_personal_pins_v1';
+      const MONTHS_AR = typeof MONTHS !== 'undefined' ? MONTHS : ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+      const BIRDS = typeof GUIDE_BIRDS !== 'undefined' ? GUIDE_BIRDS : [];
+      const ENRICH = window.SPECIES_ENRICHMENT || {};
+
+      /* ---------------- 1. Initialize Leaflet Map ---------------- */
+      const map = L.map('dibbaLeafletMap', {
+        center: DIBBA_CENTER,
+        zoom: 13,
+        zoomControl: true
+      });
+
+      const baseLayers = {
+        satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 18,
+          attribution: 'Imagery © Esri, Maxar, Earthstar Geographics'
+        }),
+        streets: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '© OpenStreetMap contributors'
+        }),
+        topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+          maxZoom: 17,
+          attribution: '© OpenTopoMap (CC-BY-SA)'
+        })
+      };
+      let currentBase = baseLayers.satellite.addTo(map);
+
+      // Official Dibba General Landmark Marker (using RAFEF DIBBA circular emblem)
+      const dibbaEmblemIcon = L.divIcon({
+        className: 'rafef-map-emblem-pin',
+        html: '<div style="width:42px;height:42px;border-radius:50%;background:#ffffff;border:2.5px solid #0B3A2E;box-shadow:0 4px 12px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;"><img src="assets/brand/rafef-dibba-emblem.png" alt="ولاية دبا" style="width:38px;height:38px;object-fit:contain;"></div>',
+        iconSize: [42, 42],
+        iconAnchor: [21, 21]
+      });
+
+      L.marker(DIBBA_CENTER, { icon: dibbaEmblemIcon })
+        .addTo(map)
+        .bindPopup(`
+          <div style="min-width:210px;">
+            <strong style="color:#0B3A2E;font-size:0.98rem;">ولاية دبا — محافظة مسندم</strong>
+            <div style="font-size:0.8rem;color:#4a5d58;margin:0.25rem 0 0.45rem;">إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</div>
+            <div style="font-size:0.8rem;line-height:1.6;">
+              تضم سواحل وأخوار وموائل الولاية <strong>${BIRDS.length} نوعاً موثّقاً</strong> في دليل رَفيف دِبّا عبر 5 مجموعات رئيسية.
+            </div>
+          </div>
+        `);
+
+      /* ---------------- 2. Regional Migration Flyway Layer ---------------- */
+      const flywayGroup = L.layerGroup();
+      const flywayRoutes = [
+        {
+          name: 'مسار الهجرة الآسيوي – الشرقي الأفريقي (القادم من سيبيريا وآسيا الوسطى)',
+          color: '#DA7A28',
+          coords: [[52.0, 68.0], [42.0, 62.0], [32.5, 58.5], [25.6194, 56.2618], [17.0, 54.1], [5.0, 44.0], [-4.0, 39.6]],
+          note: 'تعبر عبره ملايين الطيور الخواضة والمائية (الدريجات، الطيطوي، القطقاطيات، الخراشن) وتتخذ من سواحل دبا ومسندم محطة استراحة وتغذية وتشتية.'
+        },
+        {
+          name: 'فرع الهجرة نحو شبه القارة الهندية وبحر العرب',
+          color: '#166E65',
+          coords: [[25.6194, 56.2618], [23.6, 58.6], [21.5, 65.0], [18.9, 72.8]],
+          note: 'تربط المياه الساحلية لبحر عُمان بين مسندم وبحر العرب وشبه القارة الهندية لحركة الطيور البحرية والنوارس والغاق السقطري.'
+        }
+      ];
+
+      flywayRoutes.forEach((rt) => {
+        L.polyline(rt.coords, {
+          color: rt.color,
+          weight: 3.5,
+          opacity: 0.88,
+          dashArray: '9, 7'
+        }).bindPopup(`<strong>${esc(rt.name)}</strong><p style="margin:0.35rem 0 0;font-size:0.82rem;line-height:1.6;">${esc(rt.note)}</p>`).addTo(flywayGroup);
+      });
+
+      /* ---------------- 3. Verified Sites Layer (Auto-loads when RAFEF_VERIFIED_SITES is populated) ---------------- */
+      const verifiedSites = typeof RAFEF_VERIFIED_SITES !== 'undefined' && Array.isArray(RAFEF_VERIFIED_SITES) ? RAFEF_VERIFIED_SITES : [];
+      verifiedSites.forEach((site) => {
+        if (typeof site.lat !== 'number' || typeof site.lng !== 'number') return;
+        L.circleMarker([site.lat, site.lng], {
+          radius: 9,
+          color: '#0B3A2E',
+          fillColor: '#166E65',
+          fillOpacity: 0.85,
+          weight: 2
+        }).bindPopup(`<strong>${esc(site.nameAr)}</strong><p style="margin:0.3rem 0 0;font-size:0.82rem;">${esc(site.desc || '')}</p>`).addTo(map);
+      });
+
+      /* ---------------- 4. Base Map & View Controls ---------------- */
+      const statusLine = document.getElementById('mapStatusLine');
+      document.querySelectorAll('[data-basemap]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.basemap;
+          if (!baseLayers[key]) return;
+          map.removeLayer(currentBase);
+          currentBase = baseLayers[key].addTo(map);
+          document.querySelectorAll('[data-basemap]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.getElementById('mapViewDibbaBtn').addEventListener('click', () => {
+        if (map.hasLayer(flywayGroup)) map.removeLayer(flywayGroup);
+        map.flyTo(DIBBA_CENTER, 13, { duration: 1.1 });
+        statusLine.textContent = 'ولاية دبا — محافظة مسندم، سلطنة عُمان (25.6194°N, 56.2618°E)';
+      });
+
+      document.getElementById('mapViewFlywayBtn').addEventListener('click', () => {
+        if (!map.hasLayer(flywayGroup)) flywayGroup.addTo(map);
+        map.flyTo([25.6, 56.3], 4, { duration: 1.2 });
+        statusLine.textContent = 'مسار الهجرة الآسيوي – الشرقي الأفريقي عبر سواحل مسندم وولاية دبا';
+      });
+
+      /* ---------------- 5. Personal Local Field Pins (localStorage + CSV/GeoJSON Export) ---------------- */
+      const pinDrawer = document.getElementById('mapPinDrawer');
+      const togglePinBtn = document.getElementById('mapTogglePinModeBtn');
+      const closePinBtn = document.getElementById('mapClosePinBtn');
+      const locateMeBtn = document.getElementById('mapLocateMeBtn');
+      const pinCoordHint = document.getElementById('mapPinCoordHint');
+      const pinForm = document.getElementById('mapPinForm');
+      const pinSpeciesSelect = document.getElementById('pinSpeciesSelect');
+      const pinHabitatSelect = document.getElementById('pinHabitatSelect');
+      const pinCountInput = document.getElementById('pinCountInput');
+      const pinDateInput = document.getElementById('pinDateInput');
+      const pinNotesInput = document.getElementById('pinNotesInput');
+      const pinSaveBtn = document.getElementById('pinSaveBtn');
+      const pinsCountEl = document.getElementById('mapPersonalPinsCount');
+      const exportCsvBtn = document.getElementById('mapExportCsvBtn');
+      const exportGeoJsonBtn = document.getElementById('mapExportGeoJsonBtn');
+
+      pinDateInput.value = new Date().toISOString().slice(0, 10);
+      pinSpeciesSelect.innerHTML = BIRDS.map((b) => `<option value="${esc(b.id)}">#${b.number} — ${esc(b.nameAr)} (${esc(b.scientific)})</option>`).join('');
+
+      let pinModeActive = false;
+      let draftLatLng = null;
+      let draftMarker = null;
+      const personalLayer = L.layerGroup().addTo(map);
+
+      function loadPins() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(PINS_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function savePins(list) {
+        try { localStorage.setItem(PINS_KEY, JSON.stringify(list)); } catch {}
+        renderPins();
+      }
+
+      function renderPins() {
+        personalLayer.clearLayers();
+        const pins = loadPins();
+        pinsCountEl.textContent = `نقاطك المحفوظة: ${pins.length}`;
+        exportCsvBtn.style.display = pins.length ? 'inline-flex' : 'none';
+        exportGeoJsonBtn.style.display = pins.length ? 'inline-flex' : 'none';
+
+        pins.forEach((p) => {
+          const bird = BIRDS.find((b) => b.id === p.speciesId);
+          const marker = L.circleMarker([p.lat, p.lng], {
+            radius: 8,
+            color: '#ffffff',
+            fillColor: '#DA7A28',
+            fillOpacity: 0.95,
+            weight: 2.5
+          }).addTo(personalLayer);
+
+          const popupEl = document.createElement('div');
+          popupEl.style.minWidth = '200px';
+          popupEl.innerHTML = `
+            <div style="display:flex;gap:0.55rem;align-items:center;margin-bottom:0.45rem;">
+              ${bird ? `<img src="${esc(bird.photo)}" alt="${esc(bird.nameAr)}" style="width:46px;height:46px;border-radius:8px;object-fit:cover;">` : ''}
+              <div>
+                <strong style="color:#0B3A2E;font-size:0.92rem;">${esc(bird ? bird.nameAr : p.speciesName)}</strong>
+                <div style="font-size:0.74rem;color:#667570;">العدد: ${esc(p.count)} · ${esc(p.date)}</div>
+              </div>
+            </div>
+            <div style="font-size:0.78rem;color:#3d4d48;">الموئل: ${esc(p.habitat)}</div>
+            ${p.notes ? `<div style="font-size:0.78rem;color:#556660;margin-top:0.25rem;">${esc(p.notes)}</div>` : ''}
+            <div style="font-size:0.72rem;color:#788882;margin-top:0.35rem;" dir="ltr">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.5rem;">
+              ${bird ? `<a href="species.html?id=${encodeURIComponent(bird.id)}" style="color:#166E65;font-weight:700;font-size:0.78rem;">بطاقة الطائر ↗</a>` : '<span></span>'}
+              <button type="button" data-del-pin="${esc(p.id)}" style="background:none;border:none;color:#b83227;font-weight:700;font-size:0.76rem;cursor:pointer;">حذف النقطة</button>
+            </div>
+          `;
+          popupEl.querySelector('[data-del-pin]')?.addEventListener('click', () => {
+            savePins(loadPins().filter((item) => item.id !== p.id));
+          });
+          marker.bindPopup(popupEl);
+        });
+      }
+
+      function setDraftPoint(lat, lng) {
+        draftLatLng = { lat, lng };
+        if (draftMarker) map.removeLayer(draftMarker);
+        draftMarker = L.circleMarker([lat, lng], {
+          radius: 9,
+          color: '#0B3A2E',
+          fillColor: '#C99038',
+          fillOpacity: 0.9,
+          weight: 2.5
+        }).addTo(map);
+        pinCoordHint.textContent = `تم تحديد الموقع: ${lat.toFixed(5)}°N, ${lng.toFixed(5)}°E — اختر الطائر ثم اضغط «حفظ النقطة».`;
+        pinSaveBtn.disabled = false;
+      }
+
+      togglePinBtn.addEventListener('click', () => {
+        pinModeActive = !pinModeActive;
+        pinDrawer.style.display = pinModeActive ? 'block' : 'none';
+        togglePinBtn.textContent = pinModeActive ? '✓ وضع إضافة النقطة مفعّل' : '📌 أضف نقطة رصد على جهازك';
+        if (!pinModeActive && draftMarker) {
+          map.removeLayer(draftMarker);
+          draftMarker = null;
+          draftLatLng = null;
+          pinSaveBtn.disabled = true;
+        }
+      });
+
+      closePinBtn.addEventListener('click', () => {
+        pinModeActive = false;
+        pinDrawer.style.display = 'none';
+        togglePinBtn.textContent = '📌 أضف نقطة رصد على جهازك';
+        if (draftMarker) { map.removeLayer(draftMarker); draftMarker = null; }
+        draftLatLng = null;
+        pinSaveBtn.disabled = true;
+      });
+
+      map.on('click', (ev) => {
+        if (!pinModeActive) return;
+        setDraftPoint(ev.latlng.lat, ev.latlng.lng);
+      });
+
+      locateMeBtn.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          alert('المتصفح لا يدعم تحديد الموقع الجغرافي GPS.');
+          return;
+        }
+        locateMeBtn.disabled = true;
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            locateMeBtn.disabled = false;
+            const { latitude, longitude } = pos.coords;
+            map.flyTo([latitude, longitude], 15, { duration: 1 });
+            if (pinModeActive) setDraftPoint(latitude, longitude);
+            else {
+              L.circleMarker([latitude, longitude], { radius: 7, color: '#ffffff', fillColor: '#166E65', fillOpacity: 0.9, weight: 2 })
+                .addTo(map)
+                .bindPopup('موقعك الحالي (GPS)').openPopup();
+            }
+          },
+          () => {
+            locateMeBtn.disabled = false;
+            alert('تعذر الوصول إلى موقعك الحالي. تأكد من السماح بصلاحية الموقع.');
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+
+      pinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!draftLatLng) return;
+        const bird = BIRDS.find((b) => b.id === pinSpeciesSelect.value);
+        const list = loadPins();
+        list.unshift({
+          id: 'pin_' + Date.now(),
+          speciesId: pinSpeciesSelect.value,
+          speciesName: bird ? bird.nameAr : pinSpeciesSelect.value,
+          scientific: bird ? bird.scientific : '',
+          habitat: pinHabitatSelect.value,
+          count: Math.max(1, Number(pinCountInput.value) || 1),
+          date: pinDateInput.value || new Date().toISOString().slice(0, 10),
+          notes: pinNotesInput.value.trim(),
+          lat: draftLatLng.lat,
+          lng: draftLatLng.lng
+        });
+        savePins(list);
+        pinNotesInput.value = '';
+        if (draftMarker) { map.removeLayer(draftMarker); draftMarker = null; }
+        draftLatLng = null;
+        pinSaveBtn.disabled = true;
+        pinCoordHint.textContent = '✓ تم حفظ النقطة على الخريطة! انقر موضعاً جديداً لإضافة رصد آخر.';
+      });
+
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      exportCsvBtn.addEventListener('click', () => {
+        const pins = loadPins();
+        const header = 'date,species_ar,scientific,count,habitat,lat,lng,notes\n';
+        const rows = pins.map((p) => [p.date, p.speciesName, p.scientific, p.count, p.habitat, p.lat, p.lng, p.notes]
+          .map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+        triggerDownload('rafef-dibba-field-pins.csv', '\uFEFF' + header + rows, 'text/csv;charset=utf-8');
+      });
+
+      exportGeoJsonBtn.addEventListener('click', () => {
+        const pins = loadPins();
+        const fc = {
+          type: 'FeatureCollection',
+          features: pins.map((p) => ({
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+            properties: { species_ar: p.speciesName, scientific: p.scientific, count: p.count, habitat: p.habitat, date: p.date, notes: p.notes }
+          }))
+        };
+        triggerDownload('rafef-dibba-field-pins.geojson', JSON.stringify(fc, null, 2), 'application/geo+json');
+      });
+
+      /* ---------------- 6. Interactive Habitat & Month Species Explorer ---------------- */
+      const habWrap = document.getElementById('mapHabitatFilters');
+      const monthWrap = document.getElementById('mapMonthFilters');
+      const speciesListEl = document.getElementById('mapSpeciesList');
+      const summaryEl = document.getElementById('mapSpeciesSummary');
+      const quickAudio = document.getElementById('mapQuickAudio');
+
+      let activeHab = 'all';
+      let activeMonth = -1; // -1 = all months
+      let playingBtn = null;
+
+      // Render 12-month filter pills
+      monthWrap.innerHTML = `<button type="button" class="audio-clip-pill active" data-month="-1">كل الأشهر</button>` +
+        MONTHS_AR.map((m, idx) => `<button type="button" class="audio-clip-pill" data-month="${idx}">${esc(m)}</button>`).join('');
+
+      function matchesHabitat(bird, habKey) {
+        if (habKey === 'all') return true;
+        const e = ENRICH[bird.id] || {};
+        const habText = ((e.habitatsAr || []).join(' ') + ' ' + (bird.description || '')).toLowerCase();
+        if (habKey === 'khor') return bird.group === 'herons' || bird.group === 'large-waterbirds' || /خور|اخوار|أخوار/.test(habText);
+        if (habKey === 'mangroves') return bird.group === 'herons' || bird.id === 'bird-18' || /قرم|مانغروف/.test(habText);
+        if (habKey === 'flats') return bird.group === 'waders' || /طيني|مدّي|مدي|مسطح/.test(habText);
+        if (habKey === 'pools') return bird.group === 'inland-waterbirds' || /سد|برك|عذب|معالج/.test(habText);
+        if (habKey === 'rocky-open') return bird.group === 'seabirds' || /صخري|بحر|مفتوح/.test(habText);
+        return true;
+      }
+
+      function renderSpeciesExplorer() {
+        const filtered = BIRDS.filter((b) => {
+          if (!matchesHabitat(b, activeHab)) return false;
+          if (activeMonth >= 0) {
+            const val = Array.isArray(b.months) ? b.months[activeMonth] : 0;
+            return val === 2 || val === 1;
+          }
+          return true;
+        });
+
+        const monthLabel = activeMonth >= 0 ? ` في ${MONTHS_AR[activeMonth]}` : '';
+        summaryEl.textContent = `${filtered.length} نوعاً${monthLabel}`;
+
+        if (!filtered.length) {
+          speciesListEl.innerHTML = '<div style="text-align:center;padding:1.5rem 0.5rem;color:var(--ink-muted);font-size:0.86rem;">لا توجد أنواع مطابقة لهذا المزيج من الموئل والشهر.</div>';
+          return;
+        }
+
+        speciesListEl.innerHTML = filtered.map((b) => {
+          const mState = activeMonth >= 0 && Array.isArray(b.months) ? b.months[activeMonth] : 0;
+          const mBadge = mState === 2
+            ? '<span style="color:var(--brand-teal);font-weight:700;">● سجل ميداني</span>'
+            : (mState === 1 ? '<span style="color:var(--brand-sand);font-weight:700;">○ وجود متوقع</span>' : esc(b.residency));
+          return `
+            <div class="map-species-row">
+              <img src="${esc(b.photo)}" alt="${esc(b.nameAr)}" class="map-species-thumb" loading="lazy">
+              <div style="flex:1;min-width:0;">
+                <a href="species.html?id=${encodeURIComponent(b.id)}" style="font-weight:700;font-size:0.9rem;color:var(--brand-forest);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${b.number} ${esc(b.nameAr)}</a>
+                <div style="font-family:var(--font-latin);font-style:italic;font-size:0.74rem;color:var(--ink-muted);" dir="ltr">${esc(b.scientific)}</div>
+                <div style="font-size:0.73rem;color:var(--ink-secondary);margin-top:0.15rem;">${mBadge} · ${esc(b.iucnCode)}</div>
+              </div>
+              ${b.audio ? `<button type="button" class="btn btn-outline btn-sm map-play-btn" data-audio="${esc(b.audio)}" title="استمع لصوت ${esc(b.nameAr)}" style="padding:0.32rem 0.55rem;font-size:0.8rem;">🔊</button>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      habWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-hab]');
+        if (!btn) return;
+        activeHab = btn.dataset.hab;
+        habWrap.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        renderSpeciesExplorer();
+      });
+
+      monthWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-month]');
+        if (!btn) return;
+        activeMonth = Number(btn.dataset.month);
+        monthWrap.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        renderSpeciesExplorer();
+      });
+
+      speciesListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.map-play-btn');
+        if (!btn) return;
+        const src = btn.dataset.audio;
+        if (playingBtn === btn && !quickAudio.paused) {
+          quickAudio.pause();
+          btn.textContent = '🔊';
+          playingBtn = null;
+          return;
+        }
+        if (playingBtn) playingBtn.textContent = '🔊';
+        quickAudio.src = src;
+        quickAudio.play().catch(() => {});
+        btn.textContent = '⏹';
+        playingBtn = btn;
+      });
+      quickAudio.addEventListener('ended', () => {
+        if (playingBtn) { playingBtn.textContent = '🔊'; playingBtn = null; }
+      });
+
+      renderPins();
+      renderSpeciesExplorer();
+    })();
+  </script>
 </body>
 </html>

@@ -17,7 +17,8 @@
     { id: 'articles', label: 'المقالات', href: 'articles.html' },
     { id: 'publications', label: 'الإصدارات', href: 'publications.html' },
     { id: 'sounds', label: 'الأصوات', href: 'sounds.html' },
-    { id: 'habitats', label: 'الموائل', href: 'habitats.html' }
+    { id: 'habitats', label: 'الموائل', href: 'habitats.html' },
+    { id: 'map', label: 'الخرائط', href: 'map.html' }
   ];
 
   function escapeHtml(value) {
@@ -117,7 +118,7 @@
                 </div>
               </div>
               <p class="footer-desc">
-                منصة علمية رقمية متخصصة في توثيق واستكشاف الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان — وتضم إصدار <strong>دليل طيور السواحل والأراضي الرطبة بولاية دبا</strong>، إعداد <strong>علي العبيدي</strong>.
+                منصة علمية رقمية متخصصة في توثيق واستكشاف الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان — وتضم إصدار <strong>دليل طيور السواحل والأراضي الرطبة بولاية دبا</strong>.
               </p>
             </div>
 
@@ -146,7 +147,7 @@
                   </div>
                   <div><strong>إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</strong></div>
                 </li>
-                <li>إعداد المادة العلمية: علي العبيدي · سلطنة عُمان</li>
+                <li>سلطنة عُمان</li>
               </ul>
             </div>
           </div>
