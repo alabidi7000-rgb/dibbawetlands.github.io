@@ -950,7 +950,7 @@
   copyCitationBtn.addEventListener('click', async () => {
     if (!state.activeBird) return;
     const b = state.activeBird;
-    const citation = `${b.nameAr} (${b.nameEn}, ${b.scientific}) — دليل طيور السواحل والأراضي الرطبة بولاية دبا (النوع #${b.number})، إعداد: علي العبيدي، إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا، 2026.`;
+    const citation = `${b.nameAr} (${b.nameEn}, ${b.scientific}) — دليل طيور السواحل والأراضي الرطبة بولاية دبا (النوع #${b.number})، إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا، 2026.`;
     try {
       await navigator.clipboard.writeText(citation);
       copyCitationBtn.textContent = 'تم النسخ';
