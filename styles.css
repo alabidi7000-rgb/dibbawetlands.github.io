@@ -4468,6 +4468,49 @@ html, body {
   gap: 0.48rem;
 }
 
+.ea-logo-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(201, 144, 56, 0.38);
+  border-radius: 10px;
+  padding: 0.4rem 0.72rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.ea-logo-plate img {
+  display: block;
+  width: auto;
+  height: 44px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.ea-logo-plate--hero {
+  margin: 0.55rem auto 0.35rem;
+}
+
+.ea-logo-plate--hero img {
+  height: 48px;
+}
+
+.ea-logo-plate--footer {
+  margin: 0.65rem 0 0.4rem;
+}
+
+.ea-logo-plate--footer img {
+  height: 42px;
+}
+
+.ea-logo-inline {
+  display: block;
+  width: auto;
+  height: 40px;
+  margin-bottom: 0.35rem;
+  object-fit: contain;
+}
+
 .id-mode-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;

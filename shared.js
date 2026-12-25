@@ -140,7 +140,12 @@
                 <li><a href="habitats.html">الحياة الفطرية والموائل في دبا</a></li>
                 <li><a href="observations.html">الرصد والبيانات الميدانية</a></li>
                 <li><a href="map.html">الخرائط ومواقع الرصد</a></li>
-                <li style="margin-top:0.5rem;"><strong>إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</strong></li>
+                <li style="margin-top:0.5rem;">
+                  <div class="ea-logo-plate ea-logo-plate--footer">
+                    <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان">
+                  </div>
+                  <div><strong>إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</strong></div>
+                </li>
                 <li>إعداد المادة العلمية: علي العبيدي · سلطنة عُمان</li>
               </ul>
             </div>
