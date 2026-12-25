@@ -642,6 +642,22 @@ async function handleImageIdentify(body) {
     parsed = { canIdentify: false, photoQualityNote: 'تعذر قراءة استجابة النموذج بشكل منظم. يرجى تجربة صورة أوضح.' };
   }
 
+  const { localHit, enrichedParsed } = await enrichIdentifyCandidates(parsed);
+  const totalSp = KB.species.length;
+  return {
+    status: 200,
+    payload: {
+      status: 'identified',
+      mode: 'image',
+      modelUsed,
+      result: enrichedParsed,
+      localDatabaseStatus: buildLocalStatus(localHit, totalSp),
+      disclaimer: 'تنبيه علمي إلزامي: التعرف البصري بالذكاء الاصطناعي هو مساعدة تشخيصية مبدئية فقط، ولا يُعد سجل رصد ميداني مؤكداً في دبا إلا بعد التحقق العلمي.',
+      references: pickRefs(['rafef-dibba-guide', 'avilist', 'cornell', 'oman-birds'])
+    }
+  };
+}
+
 async function fetchExternalBirdPhoto(scientific, nameEn) {
   const queries = [scientific, nameEn].filter(Boolean);
   for (const q of queries) {
@@ -672,9 +688,9 @@ async function fetchExternalBirdPhoto(scientific, nameEn) {
   return null;
 }
 
+async function enrichIdentifyCandidates(parsed) {
   const localHit = findDibbaSpecies(parsed.scientific, parsed.nameAr);
 
-  // Fetch external Wikimedia/Wikipedia photos in parallel for non-Dibba primary & alternative candidates
   const primaryExtPromise = (!localHit && parsed.canIdentify)
     ? fetchExternalBirdPhoto(parsed.scientific, parsed.nameEn)
     : Promise.resolve(null);
@@ -699,35 +715,174 @@ async function fetchExternalBirdPhoto(scientific, nameEn) {
     : [];
 
   const [primaryExt, resolvedAlts] = await Promise.all([primaryExtPromise, Promise.all(altPromises)]);
-  if (primaryExt) parsed.externalPhoto = primaryExt;
-  if (resolvedAlts.length) parsed.alternatives = resolvedAlts;
+  const enriched = { ...parsed };
+  if (primaryExt) enriched.externalPhoto = primaryExt;
+  if (resolvedAlts.length) enriched.alternatives = resolvedAlts;
+  return { localHit, enrichedParsed: enriched };
+}
 
+function buildLocalStatus(localHit, totalSp) {
+  return localHit
+    ? {
+        recordedInDibba: true,
+        id: localHit.id,
+        number: localHit.number,
+        nameAr: localHit.nameAr,
+        scientific: localHit.scientific,
+        photo: localHit.photo,
+        audio: localHit.audio,
+        residency: localHit.residency,
+        iucnLabel: localHit.iucnLabel,
+        iucnCode: localHit.iucnCode
+      }
+    : {
+        recordedInDibba: false,
+        note: `النوع المقترح غير مدرج ضمن الأنواع الـ ${totalSp} الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا.`
+      };
+}
+
+async function handleAudioIdentify(body) {
+  const { audioBase64, mimeType: rawMime, notes, habitat } = body || {};
+  const cleanMime = String(rawMime || '').split(';')[0].trim().toLowerCase();
+  const mimeMap = {
+    'audio/webm': 'audio/webm',
+    'audio/mp4': 'audio/mp4',
+    'audio/m4a': 'audio/mp4',
+    'audio/x-m4a': 'audio/mp4',
+    'audio/mpeg': 'audio/mp3',
+    'audio/mp3': 'audio/mp3',
+    'audio/wav': 'audio/wav',
+    'audio/x-wav': 'audio/wav',
+    'audio/ogg': 'audio/ogg',
+    'audio/aac': 'audio/aac',
+    'audio/flac': 'audio/flac'
+  };
+  const geminiMime = mimeMap[cleanMime];
+  if (!audioBase64 || !geminiMime) {
+    return { status: 400, payload: { error: 'يرجى تسجيل صوت أو رفع ملف صوتي صالح (MP3 / WAV / M4A / OGG / WEBM).' } };
+  }
+  const approxBytes = Math.ceil((audioBase64.length * 3) / 4);
+  if (approxBytes > 5 * 1024 * 1024) {
+    return { status: 413, payload: { error: 'حجم الملف الصوتي يتجاوز الحد المسموح به (5 ميجابايت). جرّب تسجيلاً أقصر (10–25 ثانية).' } };
+  }
+  if (approxBytes < 1200) {
+    return { status: 400, payload: { error: 'التسجيل الصوتي قصير جداً أو فارغ. يرجى التسجيل لمدة 3 ثوانٍ على الأقل.' } };
+  }
+
+  if (!GEMINI_API_KEY) {
+    return { status: 503, payload: { error: 'خدمة تحليل الأصوات غير مفعّلة على الخادم حالياً.' } };
+  }
+
+  const audioPrompt = `أنت خبير عالمي في علم أصوات الطيور (Bioacoustics) والتعرّف الصوتي على الطيور (على غرار Merlin Sound ID وBirdNET) ومتخصص في طيور سلطنة عُمان وشبه الجزيرة العربية والعالم.
+استمع بتركيز للتسجيل الصوتي المرفق وحلّل النداءات والأصوات الطيرية فيه بدقة علمية.
+الموئل المذكور من الراصد: ${habitat || 'غير محدد'}.
+ملاحظات إضافية: ${notes || 'لا توجد'}.
+
+أجب بصيغة JSON صالحة فقط بدون أي markdown أو نص خارج JSON وفق البنية التالية بدقة:
+{
+  "canIdentify": true,
+  "hasBirdSound": true,
+  "nameAr": "الاسم العربي المعتمد للنوع الأرجح",
+  "nameEn": "English Common Name",
+  "scientific": "Genus species",
+  "family": "اسم الفصيلة بالعربية والإنجليزية",
+  "order": "اسم الرتبة بالعربية",
+  "confidence": "مرتفعة أو متوسطة أو منخفضة",
+  "confidencePercent": 84,
+  "callTypeAr": "نداء طيران / نداء تواصل / تغريد / نداء خطر / صرخة ساحلية",
+  "quickSummary": "وصف موجز وواضح للصوت المسموع وسبب ترجيح هذا النوع (جملتان)",
+  "acousticBreakdown": [
+    { "partAr": "نوع النداء", "observationAr": "هل هو نداء طيران أم تغريد أم نداء خطر أم نداء تواصل؟" },
+    { "partAr": "طبقة الصوت والنبرة", "observationAr": "وصف التردد والنبرة (حاد، صفيري، مبحوح، خشِن، رقيق)" },
+    { "partAr": "الإيقاع والوتيرة", "observationAr": "وصف تكرار المقاطع والفاصل الزمني وطول النداء" },
+    { "partAr": "وضوح التسجيل والبيئة", "observationAr": "مدى وضوح صوت الطائر مقارنة بضوضاء الرياح أو الأمواج أو الأصوات المتداخلة" }
+  ],
+  "alternatives": [
+    {
+      "nameAr": "اسم نوع بديل مشابه الصوت",
+      "nameEn": "Alternative Bird Name",
+      "scientific": "Genus species",
+      "confidencePercent": 18,
+      "whyDiffers": "الفرق الصوتي الدقيق بين نداء هذا النوع والنوع الأرجح"
+    }
+  ],
+  "distinctionNotes": "نصيحة ميدانية عملية للتمييز الصوتي بين هذا الطائر وأقرب الأنواع المشابهة",
+  "audioQualityNote": "ملاحظة موجزة عن جودة التسجيل أو سبب عدم إمكانية التحديد إن تعذّر ذلك"
+}
+قواعد علمية صارمة:
+- إذا كان التسجيل صامتاً أو يحتوي فقط على ضوضاء رياح أو كلام بشري أو سيارات أو كان صوت الطائر ضعيفاً جداً أو متداخلاً بحيث لا يمكن الترجيح بمسؤولية، اجعل canIdentify=false وconfidencePercent=0 واشرح السبب بوضوح في audioQualityNote ولا تخمّن نوعاً عشوائياً.
+- أعطِ confidencePercent واقعياً (غالباً أقل من التعرف بالصورة إذا كان هناك ضوضاء خلفية).
+- اذكر حتى 2 إلى 3 احتمالات بديلة مشابهة الصوت في alternatives.`;
+
+  const modelsToTry = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+  let raw = null;
+  let modelUsed = null;
+  const errs = [];
+
+  for (const m of modelsToTry) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                role: 'user',
+                parts: [
+                  { text: audioPrompt },
+                  { inlineData: { mimeType: geminiMime, data: audioBase64 } }
+                ]
+              }],
+              generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+            })
+          }
+        );
+        if (!resp.ok) {
+          errs.push(`${m}:HTTP_${resp.status}`);
+          if (resp.status === 503 && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 800));
+            continue;
+          }
+          break;
+        }
+        raw = await resp.json();
+        modelUsed = m;
+        break;
+      } catch (e) {
+        errs.push(`${m}:${e.message}`);
+        break;
+      }
+    }
+    if (raw) break;
+  }
+
+  if (!raw) {
+    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة التحليل الصوتي حالياً. يرجى المحاولة بعد لحظات.' } };
+  }
+
+  const txt = raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+  let parsed = {};
+  try {
+    const cleaned = txt.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+    parsed = JSON.parse(cleaned);
+  } catch {
+    parsed = { canIdentify: false, audioQualityNote: 'تعذر قراءة نتيجة التحليل الصوتي بشكل منظم. يرجى تجربة تسجيل أوضح.' };
+  }
+
+  const { localHit, enrichedParsed } = await enrichIdentifyCandidates(parsed);
   const totalSp = KB.species.length;
   return {
     status: 200,
     payload: {
       status: 'identified',
+      mode: 'audio',
       modelUsed,
-      result: parsed,
-      localDatabaseStatus: localHit
-        ? {
-            recordedInDibba: true,
-            id: localHit.id,
-            number: localHit.number,
-            nameAr: localHit.nameAr,
-            scientific: localHit.scientific,
-            photo: localHit.photo,
-            audio: localHit.audio,
-            residency: localHit.residency,
-            iucnLabel: localHit.iucnLabel,
-            iucnCode: localHit.iucnCode
-          }
-        : {
-            recordedInDibba: false,
-            note: `النوع المقترح غير مدرج ضمن الأنواع الـ ${totalSp} الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا.`
-          },
-      disclaimer: 'تنبيه علمي إلزامي: التعرف البصري بالذكاء الاصطناعي هو مساعدة تشخيصية مبدئية فقط، ولا يُعد سجل رصد ميداني مؤكداً في دبا إلا بعد التحقق العلمي.',
-      references: pickRefs(['rafef-dibba-guide', 'avilist', 'cornell', 'oman-birds'])
+      result: enrichedParsed,
+      localDatabaseStatus: buildLocalStatus(localHit, totalSp),
+      disclaimer: 'تنبيه علمي إلزامي: التعرف الصوتي بالذكاء الاصطناعي هو مؤشر تشخيصي مساعد فقط، ويُنصح بمقارنته مع التسجيلات المرجعية الموثّقة (Xeno-canto) ولا يُعد سجل رصد ميداني مؤكداً في دبا إلا بعد التحقق العلمي.',
+      references: pickRefs(['rafef-dibba-guide', 'xeno-canto', 'cornell', 'avilist'])
     }
   };
 }
@@ -766,7 +921,7 @@ const server = http.createServer(async (req, res) => {
         referencesCount: KB.references.length,
         geminiConfigured: Boolean(GEMINI_API_KEY),
         visionReady: Boolean(GEMINI_API_KEY),
-        audioClassifierReady: false,
+        audioClassifierReady: Boolean(GEMINI_API_KEY),
         annualArchiveLoaded: KB.observationsArchive.records.length > 0,
         updatedAt: KB.generatedAt
       }, origin);
@@ -813,6 +968,13 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/identify-image') {
       const body = await readJsonBody(req, 7 * 1024 * 1024);
       const out = await handleImageIdentify(body);
+      sendJson(res, out.status, out.payload, origin);
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/identify-audio') {
+      const body = await readJsonBody(req, 7 * 1024 * 1024);
+      const out = await handleAudioIdentify(body);
       sendJson(res, out.status, out.payload, origin);
       return;
     }

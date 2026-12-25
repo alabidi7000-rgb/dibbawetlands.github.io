@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>كاشف رَفيف | RAFEF ID — أداة التعرّف على الطيور بالصورة</title>
-  <meta name="description" content="كاشف رَفيف (RAFEF ID) — أداة التعرّف البصري الذكي على الطيور بالصورة، مربوطة بدليل الـ 76 نوعاً وأصوات Xeno-canto في ولاية دبا بسلطنة عُمان.">
+  <title>كاشف رَفيف | RAFEF ID — التعرّف على الطيور بالصورة والصوت</title>
+  <meta name="description" content="كاشف رَفيف (RAFEF ID) — أداة التعرّف الذكي على الطيور بالصورة والصوت، مربوطة بدليل الـ 76 نوعاً وأصوات Xeno-canto في ولاية دبا بسلطنة عُمان.">
   <meta name="theme-color" content="#0B3A2E">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261225a">
+  <link rel="stylesheet" href="styles.css?v=20261225b">
 </head>
 <body data-page="identify">
   <div id="rafefHeaderMount"></div>
@@ -28,7 +28,7 @@
       </nav>
       <h1 class="page-banner-title">كاشف رَفيف · RAFEF ID</h1>
       <p class="page-banner-lead">
-        أداة التعرّف البصري الخاصة بمنصة رَفيف دِبّا — التقط صورة طائر بكاميرا هاتفك أو ارفعها ليحلّلها الذكاء الاصطناعي فوراً ويربطها بدليل الـ 76 نوعاً وأصوات Xeno-canto الموثّقة.
+        أداة التعرّف البصري والصوتي الخاصة بمنصة رَفيف دِبّا — صوّر الطائر أو سجّل صوته مباشرة ليحلّله الذكاء الاصطناعي ويربطه بدليل الـ 76 نوعاً وأصوات Xeno-canto الموثّقة.
       </p>
     </div>
   </section>
@@ -36,69 +36,147 @@
   <main class="section">
     <div class="container">
       <div class="id-studio-shell">
-        <!-- Upload / Capture Zone -->
-        <section class="id-upload-card" id="idUploadCard" aria-label="رفع أو تصوير طائر">
-          <div class="id-dropzone" id="idDropzone">
-            <div id="idEmptyPrompt">
-              <div class="id-camera-badge" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Subtle camera viewfinder corners -->
-                  <path d="M8 17V11.5C8 9.6 9.6 8 11.5 8H17" stroke="#C99038" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M47 8H52.5C54.4 8 56 9.6 56 11.5V17" stroke="#C99038" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M8 47V52.5C8 54.4 9.6 56 11.5 56H17" stroke="#C99038" stroke-width="2.2" stroke-linecap="round"/>
-                  <!-- Lens glass tint -->
-                  <circle cx="29" cy="29" r="18.5" fill="#166E65" fill-opacity="0.09"/>
-                  <!-- Lens optical reflection -->
-                  <path d="M17.5 21.5C19.6 17.5 23.6 14.7 28.4 14.3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.85"/>
-                  <!-- Kingfisher-inspired bird inside lens -->
-                  <path d="M21.2 25.4L14.5 27.1L21.5 28.5C21.2 31.8 23.4 35.1 27.6 36.1C31.7 37.1 35.7 35.6 38.4 33.4L42.8 36.4L40.6 31.1C40.1 29.8 38.6 28.3 36.4 27.5C33.4 26.4 31.1 25.1 29.3 23.1C27.5 21.1 23.8 21.3 22 23.4C21.5 24 21.3 24.7 21.2 25.4Z" fill="#0B3A2E"/>
-                  <!-- Teal wing highlight -->
-                  <path d="M27.2 27.2C30.8 26.9 35.3 28.5 38.1 31.9C34.4 32.8 30.2 32.1 27.4 29.9C26.7 29.3 26.5 27.3 27.2 27.2Z" fill="#166E65"/>
-                  <!-- Kingfisher orange breast accent -->
-                  <path d="M21.8 29.4C22.4 32.6 24.9 35.1 28.7 35.8C30.8 36.2 32.6 35.9 34.1 35.2C30.9 34.5 27.6 33.2 25.3 30.8C24.2 29.7 22.9 29.3 21.8 29.4Z" fill="#DA7A28"/>
-                  <!-- Bird eye -->
-                  <circle cx="24.5" cy="24.9" r="1.2" fill="#FAF8F3"/>
-                  <!-- Magnifying lens outer rim -->
-                  <circle cx="29" cy="29" r="18.5" stroke="#0B3A2E" stroke-width="3.2"/>
-                  <!-- Lens handle -->
-                  <path d="M43 43L54 54" stroke="#0B3A2E" stroke-width="4.8" stroke-linecap="round"/>
-                  <path d="M45.2 45.2L47.8 47.8" stroke="#C99038" stroke-width="4.8" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--brand-forest);margin:0.4rem 0 0.3rem;">صوّر الطائر أو ارفع صورته هنا</h2>
-              <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 1.15rem;">
-                يدعم صور JPG وPNG وWEBP · يتم ضغط الصورة تلقائياً لتسريع التحليل على الهاتف
-              </p>
-              <div class="id-upload-actions">
-                <label class="btn btn-primary" style="cursor:pointer;">
-                  <span class="id-btn-label">
-                    <svg class="rafef-lens-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <circle cx="12.5" cy="12.5" r="8.8" stroke="currentColor" stroke-width="2.1"/>
-                      <path d="M19.1 19.1L24.5 24.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
-                      <path d="M8.8 11L5.4 11.9L8.9 12.6C8.8 14.3 10 15.9 12.1 16.4C14.2 16.9 16.1 16.1 17.4 15L19.4 16.4L18.4 13.9C18 13.1 17.2 12.4 16.1 12C14.6 11.4 13.6 10.8 12.7 9.8C11.8 8.8 10 8.9 9.1 10C8.9 10.3 8.8 10.6 8.8 11Z" fill="currentColor"/>
-                      <circle cx="10.4" cy="10.7" r="0.7" fill="#DA7A28"/>
-                    </svg>
-                    <span>التقط صورة بالكاميرا</span>
-                  </span>
-                  <input type="file" id="idCameraInput" accept="image/*" capture="environment" hidden>
-                </label>
-                <label class="btn btn-outline" style="cursor:pointer;">
-                  <span>🖼️ اختر من المعرض</span>
-                  <input type="file" id="idFileInput" accept="image/jpeg,image/png,image/webp" hidden>
-                </label>
-              </div>
-            </div>
+        <!-- Mode Switcher + Capture Zone -->
+        <section class="id-upload-card" id="idUploadCard" aria-label="التعرّف على الطيور بالصورة أو الصوت">
+          <div class="id-mode-tabs" role="tablist" aria-label="طريقة التعرّف">
+            <button type="button" class="id-mode-tab active" id="modePhotoTab" role="tab" aria-selected="true" aria-controls="photoModePanel">
+              <svg class="rafef-lens-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12.5" cy="12.5" r="8.8" stroke="currentColor" stroke-width="2.1"/>
+                <path d="M19.1 19.1L24.5 24.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+                <path d="M8.8 11L5.4 11.9L8.9 12.6C8.8 14.3 10 15.9 12.1 16.4C14.2 16.9 16.1 16.1 17.4 15L19.4 16.4L18.4 13.9C18 13.1 17.2 12.4 16.1 12C14.6 11.4 13.6 10.8 12.7 9.8C11.8 8.8 10 8.9 9.1 10C8.9 10.3 8.8 10.6 8.8 11Z" fill="currentColor"/>
+                <circle cx="10.4" cy="10.7" r="0.7" fill="#DA7A28"/>
+              </svg>
+              <span>التعرّف بالصورة</span>
+            </button>
+            <button type="button" class="id-mode-tab" id="modeSoundTab" role="tab" aria-selected="false" aria-controls="soundModePanel">
+              <svg class="rafef-lens-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M7.5 13.5L4 14.5L7.6 15.3C7.5 17.2 8.9 19 11.2 19.6C13.5 20.1 15.7 19.2 17.1 18L19.4 19.6L18.3 16.8C17.9 15.9 17 15.1 15.8 14.6C14.2 14 13 13.3 12 12.2C11 11.1 9 11.2 8 12.4C7.7 12.7 7.6 13.1 7.5 13.5Z" fill="currentColor"/>
+                <circle cx="9.3" cy="13.2" r="0.7" fill="#DA7A28"/>
+                <path d="M18.8 10.2C20.2 11.3 20.8 13.1 20.3 14.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21.6 7.5C24.1 9.6 25 13 24.1 16.2" stroke="#166E65" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>التعرّف بالصوت</span>
+            </button>
+          </div>
 
-            <div id="idPreviewWrap" style="display:none;">
-              <img id="idPreviewImg" src="" alt="معاينة صورة الطائر" class="id-preview-img">
-              <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin-top:0.85rem;">
-                <button type="button" class="btn btn-primary" id="idAnalyzeBtn">✨ تعرّف على الطائر الآن</button>
-                <button type="button" class="btn btn-outline btn-sm" id="idResetBtn">تغيير الصورة</button>
+          <!-- PHOTO MODE PANEL -->
+          <div id="photoModePanel" role="tabpanel" aria-labelledby="modePhotoTab">
+            <div class="id-dropzone" id="idDropzone">
+              <div id="idEmptyPrompt">
+                <div class="id-camera-badge" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 17V11.5C8 9.6 9.6 8 11.5 8H17" stroke="#C99038" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M47 8H52.5C54.4 8 56 9.6 56 11.5V17" stroke="#C99038" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M8 47V52.5C8 54.4 9.6 56 11.5 56H17" stroke="#C99038" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="29" cy="29" r="18.5" fill="#166E65" fill-opacity="0.09"/>
+                    <path d="M17.5 21.5C19.6 17.5 23.6 14.7 28.4 14.3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.85"/>
+                    <path d="M21.2 25.4L14.5 27.1L21.5 28.5C21.2 31.8 23.4 35.1 27.6 36.1C31.7 37.1 35.7 35.6 38.4 33.4L42.8 36.4L40.6 31.1C40.1 29.8 38.6 28.3 36.4 27.5C33.4 26.4 31.1 25.1 29.3 23.1C27.5 21.1 23.8 21.3 22 23.4C21.5 24 21.3 24.7 21.2 25.4Z" fill="#0B3A2E"/>
+                    <path d="M27.2 27.2C30.8 26.9 35.3 28.5 38.1 31.9C34.4 32.8 30.2 32.1 27.4 29.9C26.7 29.3 26.5 27.3 27.2 27.2Z" fill="#166E65"/>
+                    <path d="M21.8 29.4C22.4 32.6 24.9 35.1 28.7 35.8C30.8 36.2 32.6 35.9 34.1 35.2C30.9 34.5 27.6 33.2 25.3 30.8C24.2 29.7 22.9 29.3 21.8 29.4Z" fill="#DA7A28"/>
+                    <circle cx="24.5" cy="24.9" r="1.2" fill="#FAF8F3"/>
+                    <circle cx="29" cy="29" r="18.5" stroke="#0B3A2E" stroke-width="3.2"/>
+                    <path d="M43 43L54 54" stroke="#0B3A2E" stroke-width="4.8" stroke-linecap="round"/>
+                    <path d="M45.2 45.2L47.8 47.8" stroke="#C99038" stroke-width="4.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--brand-forest);margin:0.4rem 0 0.3rem;">صوّر الطائر أو ارفع صورته هنا</h2>
+                <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 1.15rem;">
+                  يدعم صور JPG وPNG وWEBP · يتم ضغط الصورة تلقائياً لتسريع التحليل على الهاتف
+                </p>
+                <div class="id-upload-actions">
+                  <label class="btn btn-primary" style="cursor:pointer;">
+                    <span class="id-btn-label">
+                      <svg class="rafef-lens-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="12.5" cy="12.5" r="8.8" stroke="currentColor" stroke-width="2.1"/>
+                        <path d="M19.1 19.1L24.5 24.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+                        <path d="M8.8 11L5.4 11.9L8.9 12.6C8.8 14.3 10 15.9 12.1 16.4C14.2 16.9 16.1 16.1 17.4 15L19.4 16.4L18.4 13.9C18 13.1 17.2 12.4 16.1 12C14.6 11.4 13.6 10.8 12.7 9.8C11.8 8.8 10 8.9 9.1 10C8.9 10.3 8.8 10.6 8.8 11Z" fill="currentColor"/>
+                        <circle cx="10.4" cy="10.7" r="0.7" fill="#DA7A28"/>
+                      </svg>
+                      <span>التقط صورة بالكاميرا</span>
+                    </span>
+                    <input type="file" id="idCameraInput" accept="image/*" capture="environment" hidden>
+                  </label>
+                  <label class="btn btn-outline" style="cursor:pointer;">
+                    <span>🖼️ اختر من المعرض</span>
+                    <input type="file" id="idFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+                  </label>
+                </div>
+              </div>
+
+              <div id="idPreviewWrap" style="display:none;">
+                <img id="idPreviewImg" src="" alt="معاينة صورة الطائر" class="id-preview-img">
+                <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin-top:0.85rem;">
+                  <button type="button" class="btn btn-primary" id="idAnalyzeBtn">✨ تعرّف على الطائر الآن</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="idResetBtn">تغيير الصورة</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Optional Local Context -->
+          <!-- SOUND MODE PANEL -->
+          <div id="soundModePanel" role="tabpanel" aria-labelledby="modeSoundTab" style="display:none;">
+            <div class="id-dropzone" id="idSoundDropzone">
+              <div id="idSoundIdlePrompt">
+                <div class="id-camera-badge" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="24" fill="#166E65" fill-opacity="0.08"/>
+                    <!-- Acoustic sound waves -->
+                    <path d="M40 21C44 24.5 45.8 30.2 44.2 35.6" stroke="#166E65" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M45.5 16.5C51.4 21.6 53.8 29.8 51.6 37.8" stroke="#C99038" stroke-width="2.6" stroke-linecap="round"/>
+                    <!-- Singing bird silhouette -->
+                    <path d="M18.5 29.5L11.5 27.6L18.2 32.4C18.3 36.2 21 39.8 25.5 40.9C29.9 42 34.2 40.3 37.1 37.9L41.8 41.1L39.4 35.4C38.8 34 37.2 32.4 34.8 31.5C31.7 30.3 29.2 28.9 27.3 26.8C25.3 24.6 21.4 24.9 19.4 27.2C18.9 27.9 18.6 28.7 18.5 29.5Z" fill="#0B3A2E"/>
+                    <path d="M25.2 31.3C29 31 33.7 32.7 36.7 36.3C32.8 37.3 28.3 36.5 25.4 34.2C24.7 33.6 24.5 31.4 25.2 31.3Z" fill="#166E65"/>
+                    <path d="M19.2 33.7C19.8 37.1 22.5 39.8 26.6 40.6C28.8 41 30.8 40.7 32.4 39.9C29 39.2 25.4 37.8 22.9 35.2C21.8 34 20.4 33.6 19.2 33.7Z" fill="#DA7A28"/>
+                    <circle cx="22.1" cy="28.9" r="1.25" fill="#FAF8F3"/>
+                  </svg>
+                </div>
+                <h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--brand-forest);margin:0.4rem 0 0.3rem;">استمع لصوت الطائر أو ارفع تسجيلاً صوتياً</h2>
+                <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 1.15rem;">
+                  سجّل 5 إلى 25 ثانية من صوت الطائر بوضوح (بعيداً عن الرياح قدر الإمكان)، أو ارفع ملف MP3 / M4A / WAV / OGG
+                </p>
+                <div class="id-upload-actions">
+                  <button type="button" class="btn btn-primary" id="idStartRecBtn">
+                    <span class="id-btn-label">
+                      <svg class="rafef-lens-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="10.2" y="4" width="7.6" height="12.5" rx="3.8" stroke="currentColor" stroke-width="2.1"/>
+                        <path d="M6.5 13.5C6.5 17.6 9.8 20.8 14 20.8C18.2 20.8 21.5 17.6 21.5 13.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                        <path d="M14 20.8V24.5M10.5 24.5H17.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                      </svg>
+                      <span>ابدأ الاستماع والتسجيل</span>
+                    </span>
+                  </button>
+                  <label class="btn btn-outline" style="cursor:pointer;">
+                    <span>📁 اختر ملفاً صوتياً</span>
+                    <input type="file" id="idAudioFileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac" hidden>
+                  </label>
+                </div>
+              </div>
+
+              <div id="idRecordingWrap" class="id-rec-live" style="display:none;">
+                <div class="id-rec-status">
+                  <span class="id-rec-dot" aria-hidden="true"></span>
+                  <span>جارٍ الاستماع والتسجيل…</span>
+                  <span id="idRecTimer" dir="ltr">00:00 / 00:25</span>
+                </div>
+                <canvas id="idWaveCanvas" class="id-wave-canvas" width="440" height="76" aria-label="موجة الصوت المباشرة"></canvas>
+                <p style="font-size:0.82rem;color:var(--ink-secondary);margin:0;">وجّه الميكروفون نحو مصدر صوت الطائر ثم اضغط إيقاف عند انتهاء النداء</p>
+                <button type="button" class="btn btn-accent" id="idStopRecBtn">⏹ إيقاف التسجيل ومعاينة الصوت</button>
+              </div>
+
+              <div id="idAudioPreviewWrap" style="display:none;">
+                <div class="id-audio-preview-box">
+                  <div style="font-size:0.84rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.5rem;" id="idAudioPreviewLabel">🔊 تسجيلك جاهز للتحليل</div>
+                  <audio id="idUserAudioPreview" controls style="width:100%;height:40px;"></audio>
+                </div>
+                <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin-top:0.9rem;">
+                  <button type="button" class="btn btn-primary" id="idAnalyzeAudioBtn">✨ حلّل الصوت وتعرّف على الطائر</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="idResetAudioBtn">تسجيل جديد</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Local Context (Shared for both Photo and Sound) -->
           <div class="id-context-bar">
             <div style="font-size:0.8rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.45rem;">بيئة الرصد (اختياري — ترفع دقة التحديد):</div>
             <div class="audio-clip-pills" id="idHabitatPills" style="margin-bottom:0.65rem;">
@@ -108,25 +186,25 @@
               <button type="button" class="audio-clip-pill" data-hab="سد أو بركة مياه عذبة">سد / بركة عذبة</button>
               <button type="button" class="audio-clip-pill" data-hab="مزرعة أو سهل مفتوح">مزرعة / سهل</button>
             </div>
-            <input type="text" id="idNotesInput" class="id-notes-input" placeholder="ملاحظة اختيارية (مثلاً: كان يغوص في الماء، أو يطير في سرب فوق الشاطئ)...">
+            <input type="text" id="idNotesInput" class="id-notes-input" placeholder="ملاحظة اختيارية (مثلاً: سُمِع فجراً قرب القرم، أو كان يطير في سرب فوق الشاطئ)...">
           </div>
         </section>
 
         <!-- Loading State -->
         <section id="idLoadingCard" class="id-result-card" style="display:none;text-align:center;padding:2.4rem 1.25rem;">
           <div class="id-spinner" aria-hidden="true"></div>
-          <h3 style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin:0.85rem 0 0.3rem;">جارٍ تحليل المنقار والريش والعلامات التشخيصية...</h3>
-          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;">يتم مطابقة الصورة مع قاعدة بيانات رَفيف دِبّا (76 نوعاً) والمراجع العلمية</p>
+          <h3 id="idLoadingTitle" style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin:0.85rem 0 0.3rem;">جارٍ تحليل المنقار والريش والعلامات التشخيصية...</h3>
+          <p id="idLoadingSub" style="font-size:0.86rem;color:var(--ink-muted);margin:0;">يتم مطابقة البيانات مع قاعدة بيانات رَفيف دِبّا (76 نوعاً) والمراجع العلمية</p>
         </section>
 
         <!-- Result Card -->
         <section id="idResultMount" style="display:none;"></section>
 
-        <!-- Personal Visual History on Device -->
+        <!-- Personal History on Device -->
         <section id="idHistorySection" style="display:none;margin-top:2rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
             <div>
-              <span class="eyebrow">سجلك البصري على هذا الجهاز</span>
+              <span class="eyebrow">سجلك على هذا الجهاز</span>
               <h2 style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin:0;">آخر الطيور التي تعرّفت عليها</h2>
             </div>
             <button type="button" class="btn btn-outline btn-sm" id="idClearHistoryBtn">مسح السجل</button>
@@ -147,10 +225,19 @@
     (function () {
       'use strict';
 
-      const API_URL = 'https://dibba-birds-website.vercel.app/api/identify-image';
+      const API_IMAGE_URL = 'https://dibba-birds-website.vercel.app/api/identify-image';
+      const API_AUDIO_URL = 'https://dibba-birds-website.vercel.app/api/identify-audio';
       const HIST_KEY = 'rafef_bird_id_history_v1';
+      const MAX_REC_SECONDS = 25;
       const esc = (s) => (window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? ''));
 
+      // Tabs & Panels
+      const modePhotoTab = document.getElementById('modePhotoTab');
+      const modeSoundTab = document.getElementById('modeSoundTab');
+      const photoModePanel = document.getElementById('photoModePanel');
+      const soundModePanel = document.getElementById('soundModePanel');
+
+      // Photo UI
       const dropzone = document.getElementById('idDropzone');
       const emptyPrompt = document.getElementById('idEmptyPrompt');
       const previewWrap = document.getElementById('idPreviewWrap');
@@ -159,18 +246,62 @@
       const fileInput = document.getElementById('idFileInput');
       const analyzeBtn = document.getElementById('idAnalyzeBtn');
       const resetBtn = document.getElementById('idResetBtn');
+
+      // Sound UI
+      const soundIdlePrompt = document.getElementById('idSoundIdlePrompt');
+      const recordingWrap = document.getElementById('idRecordingWrap');
+      const audioPreviewWrap = document.getElementById('idAudioPreviewWrap');
+      const startRecBtn = document.getElementById('idStartRecBtn');
+      const stopRecBtn = document.getElementById('idStopRecBtn');
+      const audioFileInput = document.getElementById('idAudioFileInput');
+      const recTimerEl = document.getElementById('idRecTimer');
+      const waveCanvas = document.getElementById('idWaveCanvas');
+      const userAudioPreview = document.getElementById('idUserAudioPreview');
+      const audioPreviewLabel = document.getElementById('idAudioPreviewLabel');
+      const analyzeAudioBtn = document.getElementById('idAnalyzeAudioBtn');
+      const resetAudioBtn = document.getElementById('idResetAudioBtn');
+
+      // Shared UI
       const habitatPills = document.getElementById('idHabitatPills');
       const notesInput = document.getElementById('idNotesInput');
       const loadingCard = document.getElementById('idLoadingCard');
+      const loadingTitle = document.getElementById('idLoadingTitle');
+      const loadingSub = document.getElementById('idLoadingSub');
       const resultMount = document.getElementById('idResultMount');
       const historySection = document.getElementById('idHistorySection');
       const historyGrid = document.getElementById('idHistoryGrid');
       const clearHistoryBtn = document.getElementById('idClearHistoryBtn');
 
+      let activeMode = 'photo';
       let currentImage = null; // { base64, mimeType, dataUrl, thumbUrl }
+      let currentAudio = null; // { base64, mimeType, objectUrl, label }
       let selectedHabitat = '';
 
-      /* Smart client-side compression so even 12MB phone camera photos upload in < 1s */
+      // Recording state
+      let mediaRecorder = null;
+      let mediaStream = null;
+      let audioCtx = null;
+      let waveRaf = null;
+      let recTimerInterval = null;
+      let recSeconds = 0;
+      let recChunks = [];
+
+      function switchMode(mode) {
+        activeMode = mode === 'sound' ? 'sound' : 'photo';
+        modePhotoTab.classList.toggle('active', activeMode === 'photo');
+        modePhotoTab.setAttribute('aria-selected', String(activeMode === 'photo'));
+        modeSoundTab.classList.toggle('active', activeMode === 'sound');
+        modeSoundTab.setAttribute('aria-selected', String(activeMode === 'sound'));
+        photoModePanel.style.display = activeMode === 'photo' ? 'block' : 'none';
+        soundModePanel.style.display = activeMode === 'sound' ? 'block' : 'none';
+        if (activeMode === 'photo') stopActiveRecording(false);
+        resultMount.style.display = 'none';
+      }
+
+      modePhotoTab.addEventListener('click', () => switchMode('photo'));
+      modeSoundTab.addEventListener('click', () => switchMode('sound'));
+
+      /* ---------------- PHOTO HANDLING ---------------- */
       function prepareImage(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -194,7 +325,6 @@
               const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
               const base64 = dataUrl.split(',')[1] || '';
 
-              // Tiny thumbnail for localStorage history
               const tCanvas = document.createElement('canvas');
               const tw = 160;
               const th = Math.round((h / w) * tw);
@@ -228,28 +358,12 @@
       cameraInput.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
       fileInput.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
 
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('dragover');
-      });
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
       dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
       dropzone.addEventListener('drop', (e) => {
         e.preventDefault();
         dropzone.classList.remove('dragover');
         handleFile(e.dataTransfer?.files?.[0]);
-      });
-
-      habitatPills.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-hab]');
-        if (!btn) return;
-        const already = btn.classList.contains('active');
-        habitatPills.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
-        if (already) {
-          selectedHabitat = '';
-        } else {
-          btn.classList.add('active');
-          selectedHabitat = btn.dataset.hab;
-        }
       });
 
       resetBtn.addEventListener('click', () => {
@@ -261,6 +375,188 @@
         emptyPrompt.style.display = 'block';
         resultMount.style.display = 'none';
         resultMount.innerHTML = '';
+      });
+
+      /* ---------------- SOUND HANDLING (MIC + FILE) ---------------- */
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('تعذر قراءة الملف الصوتي.'));
+          reader.onload = () => {
+            const str = String(reader.result || '');
+            const idx = str.indexOf(',');
+            resolve(idx >= 0 ? str.slice(idx + 1) : str);
+          };
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      function inferAudioMime(file) {
+        if (file.type && file.type.startsWith('audio/')) return file.type;
+        const name = (file.name || '').toLowerCase();
+        if (name.endsWith('.mp3')) return 'audio/mpeg';
+        if (name.endsWith('.wav')) return 'audio/wav';
+        if (name.endsWith('.m4a') || name.endsWith('.mp4')) return 'audio/mp4';
+        if (name.endsWith('.ogg')) return 'audio/ogg';
+        if (name.endsWith('.webm')) return 'audio/webm';
+        if (name.endsWith('.aac')) return 'audio/aac';
+        return 'audio/mpeg';
+      }
+
+      function drawWaveform(analyser) {
+        const ctx = waveCanvas.getContext('2d');
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const render = () => {
+          waveRaf = requestAnimationFrame(render);
+          analyser.getByteTimeDomainData(data);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, waveCanvas.width, waveCanvas.height);
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = '#166E65';
+          ctx.beginPath();
+          const slice = waveCanvas.width / data.length;
+          let x = 0;
+          for (let i = 0; i < data.length; i++) {
+            const v = data[i] / 128.0;
+            const y = (v * waveCanvas.height) / 2;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+            x += slice;
+          }
+          ctx.lineTo(waveCanvas.width, waveCanvas.height / 2);
+          ctx.stroke();
+        };
+        render();
+      }
+
+      function stopActiveRecording(keepPreview = true) {
+        if (recTimerInterval) { clearInterval(recTimerInterval); recTimerInterval = null; }
+        if (waveRaf) { cancelAnimationFrame(waveRaf); waveRaf = null; }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          if (!keepPreview) recChunks = [];
+          try { mediaRecorder.stop(); } catch {}
+        }
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream = null;
+        }
+        if (audioCtx) {
+          try { audioCtx.close(); } catch {}
+          audioCtx = null;
+        }
+      }
+
+      function setAudioReady(blob, mimeType, label) {
+        if (currentAudio && currentAudio.objectUrl) {
+          try { URL.revokeObjectURL(currentAudio.objectUrl); } catch {}
+        }
+        if (blob.size > 4.2 * 1024 * 1024) {
+          alert('حجم الملف الصوتي يتجاوز 4 ميجابايت. يرجى اختيار مقطع أقصر (5 إلى 25 ثانية).');
+          return;
+        }
+        const objectUrl = URL.createObjectURL(blob);
+        blobToBase64(blob).then((base64) => {
+          currentAudio = { base64, mimeType, objectUrl, label };
+          userAudioPreview.src = objectUrl;
+          audioPreviewLabel.textContent = label || '🔊 تسجيلك جاهز للتحليل';
+          soundIdlePrompt.style.display = 'none';
+          recordingWrap.style.display = 'none';
+          audioPreviewWrap.style.display = 'block';
+          resultMount.style.display = 'none';
+          resultMount.innerHTML = '';
+        }).catch((err) => {
+          alert(err.message || 'تعذر تجهيز الملف الصوتي.');
+        });
+      }
+
+      startRecBtn.addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          alert('المتصفح الحالي لا يدعم التسجيل المباشر بالميكروفون. يمكنك استخدام زر «اختر ملفاً صوتياً» لرفع تسجيل من جهازك.');
+          return;
+        }
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const preferred = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+          const chosenMime = preferred.find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+          mediaRecorder = chosenMime ? new MediaRecorder(mediaStream, { mimeType: chosenMime }) : new MediaRecorder(mediaStream);
+          recChunks = [];
+          recSeconds = 0;
+
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+          };
+          mediaRecorder.onstop = () => {
+            if (!recChunks.length) return;
+            const finalMime = mediaRecorder.mimeType || chosenMime || 'audio/webm';
+            const blob = new Blob(recChunks, { type: finalMime });
+            const secTxt = recSeconds ? ` (${recSeconds} ثانية)` : '';
+            setAudioReady(blob, finalMime, `🎙️ تسجيل مباشر${secTxt} — جاهز للتحليل`);
+          };
+
+          // Live waveform visualizer
+          const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextCls) {
+            audioCtx = new AudioContextCls();
+            const src = audioCtx.createMediaStreamSource(mediaStream);
+            const analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 1024;
+            src.connect(analyser);
+            drawWaveform(analyser);
+          }
+
+          soundIdlePrompt.style.display = 'none';
+          audioPreviewWrap.style.display = 'none';
+          recordingWrap.style.display = 'flex';
+          resultMount.style.display = 'none';
+          recTimerEl.textContent = `00:00 / 00:${String(MAX_REC_SECONDS).padStart(2, '0')}`;
+
+          mediaRecorder.start(250);
+          recTimerInterval = setInterval(() => {
+            recSeconds += 1;
+            recTimerEl.textContent = `00:${String(recSeconds).padStart(2, '0')} / 00:${String(MAX_REC_SECONDS).padStart(2, '0')}`;
+            if (recSeconds >= MAX_REC_SECONDS) stopActiveRecording(true);
+          }, 1000);
+        } catch (err) {
+          stopActiveRecording(false);
+          alert('تعذر الوصول إلى الميكروفون. يرجى السماح بصلاحية الميكروفون من إعدادات المتصفح، أو رفع ملف صوتي مباشرة.');
+        }
+      });
+
+      stopRecBtn.addEventListener('click', () => stopActiveRecording(true));
+
+      audioFileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        setAudioReady(file, inferAudioMime(file), `📁 ${file.name}`);
+      });
+
+      resetAudioBtn.addEventListener('click', () => {
+        stopActiveRecording(false);
+        if (currentAudio && currentAudio.objectUrl) {
+          try { URL.revokeObjectURL(currentAudio.objectUrl); } catch {}
+        }
+        currentAudio = null;
+        audioFileInput.value = '';
+        userAudioPreview.src = '';
+        audioPreviewWrap.style.display = 'none';
+        recordingWrap.style.display = 'none';
+        soundIdlePrompt.style.display = 'block';
+        resultMount.style.display = 'none';
+        resultMount.innerHTML = '';
+      });
+
+      /* ---------------- SHARED CONTEXT & HISTORY ---------------- */
+      habitatPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-hab]');
+        if (!btn) return;
+        const already = btn.classList.contains('active');
+        habitatPills.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        if (already) {
+          selectedHabitat = '';
+        } else {
+          btn.classList.add('active');
+          selectedHabitat = btn.dataset.hab;
+        }
       });
 
       function saveHistoryEntry(entry) {
@@ -283,9 +579,9 @@
         historySection.style.display = 'block';
         historyGrid.innerHTML = list.map((h) => `
           <div class="id-history-card">
-            ${h.thumbUrl ? `<img src="${h.thumbUrl}" alt="${esc(h.nameAr)}">` : ''}
+            ${h.thumbUrl ? `<img src="${esc(h.thumbUrl)}" alt="${esc(h.nameAr)}">` : `<div style="height:105px;display:flex;align-items:center;justify-content:center;background:var(--brand-teal-soft);color:var(--brand-forest);font-size:1.7rem;">🔊</div>`}
             <div class="id-history-body">
-              <div style="font-weight:700;font-size:0.88rem;color:var(--brand-forest);">${esc(h.nameAr)}</div>
+              <div style="font-weight:700;font-size:0.88rem;color:var(--brand-forest);">${h.mode === 'audio' ? '🔊 ' : ''}${esc(h.nameAr)}</div>
               <div style="font-family:var(--font-latin);font-style:italic;font-size:0.74rem;color:var(--ink-muted);" dir="ltr">${esc(h.scientific || '')}</div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.35rem;font-size:0.74rem;">
                 <span style="color:var(--brand-teal);font-weight:600;">${h.confidencePercent ? h.confidencePercent + '%' : ''}</span>
@@ -301,7 +597,9 @@
         renderHistory();
       });
 
-      function renderResult(data) {
+      /* ---------------- UNIFIED RESULT RENDERER (PHOTO + SOUND) ---------------- */
+      function renderResult(data, mode) {
+        const isAudio = mode === 'audio';
         const r = data.result || {};
         const local = data.localDatabaseStatus || {};
 
@@ -309,13 +607,15 @@
           resultMount.innerHTML = `
             <article class="id-result-card">
               <span class="editorial-card-tag">تعذّر الجزم بالنوع</span>
-              <h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--brand-forest);margin:0.5rem 0;">لم نتمكّن من تحديد الطائر بدقة من هذه الصورة</h2>
-              <p style="line-height:1.8;color:var(--ink-secondary);">${esc(r.photoQualityNote || 'يرجى التقاط صورة أوضح أو أقرب بحيث يظهر المنقار والرأس ونمط الريش بشكل واضح.')}</p>
-              <button type="button" class="btn btn-primary btn-sm" id="idTryAgainBtn">جرّب صورة أخرى</button>
+              <h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--brand-forest);margin:0.5rem 0;">
+                ${isAudio ? 'لم نتمكّن من تحديد الطائر بدقة من هذا التسجيل الصوتي' : 'لم نتمكّن من تحديد الطائر بدقة من هذه الصورة'}
+              </h2>
+              <p style="line-height:1.8;color:var(--ink-secondary);">${esc((isAudio ? r.audioQualityNote : r.photoQualityNote) || (isAudio ? 'يرجى تسجيل مقطع أوضح لصوت الطائر لمدة 5–15 ثانية بعيداً عن ضوضاء الرياح أو الحديث.' : 'يرجى التقاط صورة أوضح أو أقرب بحيث يظهر المنقار والرأس ونمط الريش بشكل واضح.'))}</p>
+              <button type="button" class="btn btn-primary btn-sm" id="idTryAgainBtn">${isAudio ? 'جرّب تسجيلاً آخر' : 'جرّب صورة أخرى'}</button>
             </article>
           `;
           resultMount.style.display = 'block';
-          document.getElementById('idTryAgainBtn')?.addEventListener('click', () => resetBtn.click());
+          document.getElementById('idTryAgainBtn')?.addEventListener('click', () => (isAudio ? resetAudioBtn.click() : resetBtn.click()));
           return;
         }
 
@@ -327,45 +627,43 @@
           ? window.BIRD_AUDIO_CLIPS[dibbaBird.id]
           : (dibbaBird && dibbaBird.audio ? [{ labelAr: 'نداء عادي', contextAr: '', src: dibbaBird.audio, credit: dibbaBird.audioCredit || '' }] : []);
 
-        const diagList = Array.isArray(r.diagnosticBreakdown) && r.diagnosticBreakdown.length
-          ? r.diagnosticBreakdown
-          : (Array.isArray(r.diagnosticMarks) ? r.diagnosticMarks.map((m, i) => ({ partAr: `علامة تشخيصية ${i + 1}`, observationAr: m })) : []);
+        const breakdownList = isAudio
+          ? (Array.isArray(r.acousticBreakdown) ? r.acousticBreakdown : [])
+          : (Array.isArray(r.diagnosticBreakdown) && r.diagnosticBreakdown.length
+              ? r.diagnosticBreakdown
+              : (Array.isArray(r.diagnosticMarks) ? r.diagnosticMarks.map((m, i) => ({ partAr: `علامة تشخيصية ${i + 1}`, observationAr: m })) : []));
 
         const alts = Array.isArray(r.alternatives) ? r.alternatives.filter((a) => a && (a.nameAr || a.scientific)) : [];
 
-        resultMount.innerHTML = `
-          <article class="id-result-card">
-            <div class="id-result-top">
-              <div>
-                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;margin-bottom:0.45rem;">
-                  <span class="editorial-card-tag">النوع الأرجح</span>
-                  ${r.plumageStage ? `<span class="habitat-pill">${esc(r.plumageStage)}</span>` : ''}
-                  ${local.recordedInDibba ? `<span class="id-dibba-badge">✓ موثّق في دبا (#${local.number})</span>` : `<span class="habitat-pill">غير مدرج ضمن الـ 76 نوعاً الحالية</span>`}
-                </div>
-                <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.05rem);color:var(--brand-forest);margin:0;">${esc(dibbaBird ? dibbaBird.nameAr : (r.nameAr || 'طائر'))}</h2>
-                <div style="font-size:0.92rem;color:var(--ink-secondary);margin-top:0.2rem;">
-                  <span>${esc(r.nameEn || '')}</span>
-                  ${r.scientific ? ` · <em style="font-family:var(--font-latin);font-style:italic;" dir="ltr">${esc(r.scientific)}</em>` : ''}
-                </div>
-                <div style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.25rem;">
-                  ${r.order ? `الرتبة: ${esc(r.order)} · ` : ''}${r.family ? `الفصيلة: ${esc(r.family)}` : ''}
-                </div>
-              </div>
+        // Media comparison section (Photo mode: user photo vs ref photo; Sound mode: user audio + ref bird photo)
+        let mediaComparisonHtml = '';
+        if (isAudio) {
+          const refImgHtml = dibbaBird
+            ? `
+              <figure class="id-photo-box">
+                <img src="${esc(dibbaBird.photo)}" alt="${esc(dibbaBird.nameAr)} — مرجع رَفيف دِبّا" data-id-zoom="${esc(dibbaBird.photo)}" data-id-cap="${esc(dibbaBird.nameAr)} — دليل رَفيف دِبّا" style="cursor:zoom-in;">
+                <figcaption>صورة مرجعية من دليل رَفيف دِبّا (#${dibbaBird.number})</figcaption>
+              </figure>
+            `
+            : (r.externalPhoto && r.externalPhoto.photoUrl ? `
+              <figure class="id-photo-box">
+                <img src="${esc(r.externalPhoto.photoUrl)}" alt="${esc(r.nameAr || r.scientific)}" data-id-zoom="${esc(r.externalPhoto.fullPhotoUrl || r.externalPhoto.photoUrl)}" data-id-cap="${esc(r.nameAr || '')} (${esc(r.scientific || '')}) — Wikimedia Commons" style="cursor:zoom-in;">
+                <figcaption>صورة مرجعية · <a href="${esc(r.externalPhoto.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">Wikimedia / Wikipedia ↗</a></figcaption>
+              </figure>
+            ` : '');
 
-              <div class="id-confidence-box">
-                <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.35rem;">
-                  <span>درجة الثقة البصرية</span>
-                  <span>${pct ? `${pct}% · ` : ''}${esc(r.confidence || '')}</span>
-                </div>
-                <div class="quiz-progress-track" style="margin:0;">
-                  <div class="quiz-progress-fill" style="width:${pct || 75}%;"></div>
-                </div>
+          mediaComparisonHtml = `
+            <div class="id-compare-photos">
+              <div class="id-photo-box" style="display:flex;flex-direction:column;justify-content:center;padding:1rem;">
+                <div style="font-size:0.84rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.6rem;">🎙️ تسجيلك الصوتي الذي تم تحليله</div>
+                ${currentAudio && currentAudio.objectUrl ? `<audio controls src="${esc(currentAudio.objectUrl)}" style="width:100%;height:40px;"></audio>` : ''}
+                ${r.audioQualityNote ? `<p style="font-size:0.78rem;color:var(--ink-secondary);margin:0.65rem 0 0;line-height:1.6;">${esc(r.audioQualityNote)}</p>` : ''}
               </div>
+              ${refImgHtml}
             </div>
-
-            ${r.quickSummary ? `<p style="line-height:1.85;color:var(--ink-primary);margin:1rem 0 1.25rem;font-size:0.96rem;">${esc(r.quickSummary)}</p>` : ''}
-
-            <!-- Visual Comparison: User Photo vs Dibba or Wikimedia Reference Photo -->
+          `;
+        } else {
+          mediaComparisonHtml = `
             <div class="id-compare-photos">
               <figure class="id-photo-box">
                 <img src="${currentImage.dataUrl}" alt="صورتك المرفوعة" data-id-zoom="${currentImage.dataUrl}" data-id-cap="صورتك المرفوعة" style="cursor:zoom-in;">
@@ -383,8 +681,45 @@
                 </figure>
               ` : '')}
             </div>
+          `;
+        }
 
-            <!-- Dibba Local Status + Live Audio Verification -->
+        resultMount.innerHTML = `
+          <article class="id-result-card">
+            <div class="id-result-top">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;margin-bottom:0.45rem;">
+                  <span class="editorial-card-tag">${isAudio ? '🔊 النوع الأرجح صوتياً' : 'النوع الأرجح'}</span>
+                  ${isAudio && r.callTypeAr ? `<span class="habitat-pill">${esc(r.callTypeAr)}</span>` : ''}
+                  ${!isAudio && r.plumageStage ? `<span class="habitat-pill">${esc(r.plumageStage)}</span>` : ''}
+                  ${local.recordedInDibba ? `<span class="id-dibba-badge">✓ موثّق في دبا (#${local.number})</span>` : `<span class="habitat-pill">غير مدرج ضمن الـ 76 نوعاً الحالية</span>`}
+                </div>
+                <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.05rem);color:var(--brand-forest);margin:0;">${esc(dibbaBird ? dibbaBird.nameAr : (r.nameAr || 'طائر'))}</h2>
+                <div style="font-size:0.92rem;color:var(--ink-secondary);margin-top:0.2rem;">
+                  <span>${esc(r.nameEn || '')}</span>
+                  ${r.scientific ? ` · <em style="font-family:var(--font-latin);font-style:italic;" dir="ltr">${esc(r.scientific)}</em>` : ''}
+                </div>
+                <div style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.25rem;">
+                  ${r.order ? `الرتبة: ${esc(r.order)} · ` : ''}${r.family ? `الفصيلة: ${esc(r.family)}` : ''}
+                </div>
+              </div>
+
+              <div class="id-confidence-box">
+                <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.35rem;">
+                  <span>${isAudio ? 'درجة الثقة الصوتية' : 'درجة الثقة البصرية'}</span>
+                  <span>${pct ? `${pct}% · ` : ''}${esc(r.confidence || '')}</span>
+                </div>
+                <div class="quiz-progress-track" style="margin:0;">
+                  <div class="quiz-progress-fill" style="width:${pct || 75}%;"></div>
+                </div>
+              </div>
+            </div>
+
+            ${r.quickSummary ? `<p style="line-height:1.85;color:var(--ink-primary);margin:1rem 0 1.25rem;font-size:0.96rem;">${esc(r.quickSummary)}</p>` : ''}
+
+            ${mediaComparisonHtml}
+
+            <!-- Dibba Local Status + Live Xeno-canto Reference Audio -->
             ${dibbaBird ? `
               <div class="id-dibba-panel">
                 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;margin-bottom:0.75rem;">
@@ -402,7 +737,7 @@
 
                 ${clips.length ? `
                   <div style="padding-top:0.75rem;border-top:1px solid var(--border-hairline);">
-                    <div style="font-size:0.82rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.45rem;">🔊 استمع لصوته للتأكد الميداني (${clips.length} تسجيلات):</div>
+                    <div style="font-size:0.82rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.45rem;">🔊 ${isAudio ? 'قارن تسجيلك بالتسجيل المرجعي الموثّق لهذا الطائر' : 'استمع لصوته للتأكد الميداني'} (${clips.length} تسجيلات):</div>
                     <div class="audio-clip-pills" id="idAudioPills">
                       ${clips.map((c, i) => `<button type="button" class="audio-clip-pill${i === 0 ? ' active' : ''}" data-clip-idx="${i}">${esc(c.labelAr)}</button>`).join('')}
                     </div>
@@ -413,16 +748,18 @@
               </div>
             ` : `
               <div class="science-notice" style="margin-top:1rem;">
-                ${esc(local.note || '')} يمكنك طرح سؤال تفصيلي عنه في <a href="rafef-ai.html?q=${encodeURIComponent('أخبرني بالتفصيل عن ' + (r.nameAr || '') + ' (' + (r.scientific || '') + ') وهل يمكن مشاهدته في سلطنة عُمان؟')}" style="color:var(--brand-teal);font-weight:700;text-decoration:underline;">رَفيف AI ↗</a>.
+                ${esc(local.note || '')} يمكنك طرح سؤال تفصيلي عنه في <a href="rafef-ai.html?q=${encodeURIComponent('أخبرني بالتفصيل عن ' + (r.nameAr || '') + ' (' + (r.scientific || '') + ') وصوته وهل يمكن مشاهدته في سلطنة عُمان؟')}" style="color:var(--brand-teal);font-weight:700;text-decoration:underline;">رَفيف AI ↗</a>.
               </div>
             `}
 
-            <!-- Diagnostic Anatomy Breakdown -->
-            ${diagList.length ? `
+            <!-- Diagnostic / Acoustic Breakdown -->
+            ${breakdownList.length ? `
               <div style="margin-top:1.35rem;">
-                <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--brand-forest);margin-bottom:0.65rem;">العلامات التشخيصية التي رُصدت في الصورة</h3>
+                <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--brand-forest);margin-bottom:0.65rem;">
+                  ${isAudio ? 'الخصائص الصوتية التي رُصدت في التسجيل' : 'العلامات التشخيصية التي رُصدت في الصورة'}
+                </h3>
                 <div class="science-mini-grid">
-                  ${diagList.map((d) => `
+                  ${breakdownList.map((d) => `
                     <div class="science-mini-cell">
                       <span>${esc(d.partAr)}</span>
                       <strong style="font-weight:500;color:var(--ink-primary);line-height:1.6;">${esc(d.observationAr)}</strong>
@@ -441,7 +778,9 @@
             <!-- Alternative Candidates (with Dibba or Wikimedia Photos!) -->
             ${alts.length ? `
               <div style="margin-top:1.45rem;">
-                <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--brand-forest);margin-bottom:0.65rem;">احتمالات بديلة مشابهة (انقر على الصورة للتكبير)</h3>
+                <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--brand-forest);margin-bottom:0.65rem;">
+                  ${isAudio ? 'احتمالات بديلة مشابهة الصوت (انقر على الصورة للتكبير)' : 'احتمالات بديلة مشابهة (انقر على الصورة للتكبير)'}
+                </h3>
                 <div class="id-alts-list">
                   ${alts.map((alt) => {
                     const altImg = alt.dibbaMatch ? alt.dibbaMatch.photo : (alt.externalPhoto && alt.externalPhoto.photoUrl ? alt.externalPhoto.photoUrl : '');
@@ -477,14 +816,12 @@
         resultMount.style.display = 'block';
         resultMount.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-        // Enable click-to-zoom lightbox on all comparison & alternative bird photos
         resultMount.querySelectorAll('[data-id-zoom]').forEach((imgEl) => {
           imgEl.addEventListener('click', () => {
             if (window.RafefLightbox) window.RafefLightbox.open(imgEl.dataset.idZoom, imgEl.dataset.idCap || '');
           });
         });
 
-        // Wire audio switcher pills if matched in Dibba
         const pillsWrap = document.getElementById('idAudioPills');
         const playerEl = document.getElementById('idAudioPlayer');
         const credEl = document.getElementById('idAudioCredit');
@@ -503,24 +840,31 @@
           });
         }
 
-        // Save to local device visual history
+        const thumbForHistory = isAudio
+          ? (dibbaBird ? dibbaBird.photo : (r.externalPhoto && r.externalPhoto.photoUrl ? r.externalPhoto.photoUrl : ''))
+          : (currentImage ? currentImage.thumbUrl : '');
+
         saveHistoryEntry({
+          mode: isAudio ? 'audio' : 'photo',
           nameAr: dibbaBird ? dibbaBird.nameAr : (r.nameAr || 'طائر'),
           scientific: dibbaBird ? dibbaBird.scientific : (r.scientific || ''),
           confidencePercent: pct,
           dibbaId: dibbaBird ? dibbaBird.id : '',
-          thumbUrl: currentImage.thumbUrl,
+          thumbUrl: thumbForHistory,
           date: new Intl.DateTimeFormat('ar-OM', { month: 'short', day: 'numeric' }).format(new Date())
         });
       }
 
+      /* ---------------- ANALYZE HANDLERS ---------------- */
       analyzeBtn.addEventListener('click', async () => {
         if (!currentImage) return;
         analyzeBtn.disabled = true;
+        loadingTitle.textContent = 'جارٍ تحليل المنقار والريش والعلامات التشخيصية...';
+        loadingSub.textContent = 'يتم مطابقة الصورة مع قاعدة بيانات رَفيف دِبّا (76 نوعاً) والمراجع العلمية';
         loadingCard.style.display = 'block';
         resultMount.style.display = 'none';
         try {
-          const resp = await fetch(API_URL, {
+          const resp = await fetch(API_IMAGE_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -531,24 +875,62 @@
             })
           });
           const data = await resp.json();
-          loadingCard.style.display = 'none';
-          if (!resp.ok || data.error) {
-            resultMount.innerHTML = `<div class="id-result-card"><strong style="color:#B42318;">تعذر التحليل:</strong> ${esc(data.error || 'حدث خطأ مؤقت، يرجى المحاولة مجدداً.')}</div>`;
-            resultMount.style.display = 'block';
-          } else if (data.status === 'identified') {
-            renderResult(data);
-          } else {
-            resultMount.innerHTML = `<div class="id-result-card"><strong>${esc(data.title || 'تنبيه')}</strong><p>${esc(data.message || '')}</p></div>`;
-            resultMount.style.display = 'block';
-          }
-        } catch {
-          loadingCard.style.display = 'none';
-          resultMount.innerHTML = `<div class="id-result-card"><strong style="color:#B42318;">تعذر الاتصال بالخادم حالياً.</strong> يرجى التحقق من الإنترنت والمحاولة مرة أخرى.</div>`;
+          if (!resp.ok) throw new Error(data.error || 'تعذر تحليل الصورة حالياً.');
+          renderResult(data, 'photo');
+        } catch (err) {
+          resultMount.innerHTML = `
+            <article class="id-result-card">
+              <span class="editorial-card-tag">تنبيه تقني</span>
+              <h2 style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin:0.5rem 0;">تعذر إتمام التحليل</h2>
+              <p style="color:var(--ink-secondary);">${esc(err.message || 'يرجى التحقق من الاتصال والمحاولة مرة أخرى.')}</p>
+            </article>
+          `;
           resultMount.style.display = 'block';
         } finally {
+          loadingCard.style.display = 'none';
           analyzeBtn.disabled = false;
         }
       });
+
+      analyzeAudioBtn.addEventListener('click', async () => {
+        if (!currentAudio) return;
+        analyzeAudioBtn.disabled = true;
+        loadingTitle.textContent = 'جارٍ تحليل الترددات والنداءات الصوتية للطائر...';
+        loadingSub.textContent = 'يتم مطابقة الصوت مع قاعدة بيانات رَفيف دِبّا (76 نوعاً) ومكتبة Xeno-canto المرجعية';
+        loadingCard.style.display = 'block';
+        resultMount.style.display = 'none';
+        try {
+          const resp = await fetch(API_AUDIO_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              audioBase64: currentAudio.base64,
+              mimeType: currentAudio.mimeType,
+              habitat: selectedHabitat,
+              notes: notesInput.value.trim()
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || 'تعذر تحليل الصوت حالياً.');
+          renderResult(data, 'audio');
+        } catch (err) {
+          resultMount.innerHTML = `
+            <article class="id-result-card">
+              <span class="editorial-card-tag">تنبيه تقني</span>
+              <h2 style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin:0.5rem 0;">تعذر إتمام التحليل الصوتي</h2>
+              <p style="color:var(--ink-secondary);">${esc(err.message || 'يرجى التحقق من الاتصال والمحاولة مرة أخرى.')}</p>
+            </article>
+          `;
+          resultMount.style.display = 'block';
+        } finally {
+          loadingCard.style.display = 'none';
+          analyzeAudioBtn.disabled = false;
+        }
+      });
+
+      // Allow deep-linking directly to sound mode via ?mode=sound
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'sound') switchMode('sound');
 
       renderHistory();
     })();
