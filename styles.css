@@ -4435,17 +4435,37 @@ html, body {
 }
 
 .id-camera-badge {
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 0.65rem;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 0.75rem;
   border-radius: 50%;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f1f7f5 100%);
+  border: 1.5px solid rgba(22, 110, 101, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.7rem;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 8px 22px rgba(11, 58, 46, 0.1);
+}
+
+.id-camera-badge svg {
+  width: 58px;
+  height: 58px;
+  display: block;
+}
+
+.rafef-lens-icon {
+  width: 1.3em;
+  height: 1.3em;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.id-btn-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
 }
 
 .id-upload-actions {
