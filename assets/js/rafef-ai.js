@@ -1,14 +1,18 @@
 /**
  * رَفيف AI | RAFEF DIBBA AI ASSISTANT — Frontend Controller
- * Connects securely to the Cloud Run Backend API (zero API keys in browser).
+ * Connects securely to the Serverless Backend API (zero API keys in browser).
+ * Includes automatic per-device multi-thread conversation memory (localStorage).
  */
 (function () {
   'use strict';
 
   const API_BASE = 'https://dibba-birds-website.vercel.app';
+  const STORAGE_THREADS_KEY = 'rafef_ai_threads_v1';
+  const STORAGE_ACTIVE_KEY = 'rafef_ai_active_v1';
+  const MAX_THREADS = 20;
+  const MAX_MSGS_PER_THREAD = 40;
   const esc = (s) => (window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? ''));
 
-  const statusEl = document.getElementById('aiEngineStatus');
   const messagesEl = document.getElementById('aiMessages');
   const formEl = document.getElementById('aiForm');
   const inputEl = document.getElementById('aiQuestionInput');
@@ -22,12 +26,164 @@
   const clearAttachBtn = document.getElementById('aiClearAttach');
   const newChatBtn = document.getElementById('aiNewChatBtn');
 
+  const historyWrap = document.getElementById('aiHistoryWrap');
+  const historyToggle = document.getElementById('aiHistoryToggle');
+  const historyCountEl = document.getElementById('aiHistoryCount');
+  const historyMenu = document.getElementById('aiHistoryMenu');
+  const historyList = document.getElementById('aiHistoryList');
+  const clearAllBtn = document.getElementById('aiClearAllBtn');
+
   let activeMode = 'auto';
   let pendingImage = null; // { base64, mimeType, fileName, size }
   let pendingAudio = null; // { fileName, size, mimeType }
   let lastAnalytics = null;
-  let chatHistory = []; // multi-turn conversational memory
+  let chatHistory = []; // multi-turn conversational memory sent to Gemini
+  let threads = [];
+  let activeThreadId = null;
 
+  /* ---------- Persistent Local Memory Helpers ---------- */
+  function loadThreads() {
+    try {
+      const raw = localStorage.getItem(STORAGE_THREADS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((t) => t && t.id && Array.isArray(t.messages)) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveThreads() {
+    try {
+      const trimmed = threads
+        .slice()
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+        .slice(0, MAX_THREADS);
+      threads = trimmed;
+      localStorage.setItem(STORAGE_THREADS_KEY, JSON.stringify(threads));
+      if (activeThreadId) {
+        localStorage.setItem(STORAGE_ACTIVE_KEY, activeThreadId);
+      } else {
+        localStorage.removeItem(STORAGE_ACTIVE_KEY);
+      }
+    } catch {
+      // Ignore quota errors gracefully
+    }
+    renderHistoryMenu();
+  }
+
+  function getActiveThread() {
+    return threads.find((t) => t.id === activeThreadId) || null;
+  }
+
+  function ensureActiveThread(firstTitleText) {
+    let t = getActiveThread();
+    if (!t) {
+      const id = 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const cleanTitle = String(firstTitleText || 'محادثة جديدة').trim().slice(0, 48);
+      t = { id, title: cleanTitle || 'محادثة جديدة', updatedAt: Date.now(), messages: [] };
+      threads.unshift(t);
+      activeThreadId = id;
+    }
+    return t;
+  }
+
+  function recordMessage(role, entry) {
+    const t = ensureActiveThread(role === 'user' ? entry.text : 'محادثة');
+    if (role === 'user' && (!t.title || t.title === 'محادثة جديدة') && entry.text) {
+      t.title = String(entry.text).trim().slice(0, 48);
+    }
+    t.messages.push({ role, ...entry, ts: Date.now() });
+    if (t.messages.length > MAX_MSGS_PER_THREAD) {
+      t.messages = t.messages.slice(-MAX_MSGS_PER_THREAD);
+    }
+    t.updatedAt = Date.now();
+    saveThreads();
+  }
+
+  function rebuildChatHistoryFromThread(t) {
+    chatHistory = [];
+    if (!t || !Array.isArray(t.messages)) return;
+    t.messages.forEach((m) => {
+      if (m.role === 'user' && m.text) {
+        chatHistory.push({ role: 'user', text: m.text });
+      } else if (m.role === 'assistant' && m.payload) {
+        const txt = m.payload.aiNarrative || m.payload.summary || m.payload.message || m.payload.title || '';
+        if (txt) chatHistory.push({ role: 'model', text: txt });
+      }
+    });
+    if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+  }
+
+  function formatShortDate(ts) {
+    if (!ts) return '';
+    try {
+      return new Intl.DateTimeFormat('ar-OM', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ts));
+    } catch {
+      return '';
+    }
+  }
+
+  function closeHistoryMenu() {
+    if (!historyMenu || !historyToggle) return;
+    historyMenu.classList.remove('open');
+    historyToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function renderHistoryMenu() {
+    if (!historyWrap || !historyList || !historyCountEl) return;
+    const saved = threads.filter((t) => t.messages && t.messages.length > 0);
+    historyCountEl.textContent = String(saved.length);
+    if (!saved.length) {
+      historyWrap.style.display = 'none';
+      closeHistoryMenu();
+      return;
+    }
+    historyWrap.style.display = '';
+    historyList.innerHTML = saved.map((t) => `
+      <div class="ai-history-item${t.id === activeThreadId ? ' active' : ''}" data-thread-id="${esc(t.id)}">
+        <button type="button" class="ai-history-open" data-open-thread="${esc(t.id)}">
+          <span class="ai-history-title">${esc(t.title || 'محادثة')}</span>
+          <span class="ai-history-meta">${esc(formatShortDate(t.updatedAt))} · ${Math.ceil(t.messages.length / 2)} سؤال</span>
+        </button>
+        <button type="button" class="ai-history-del" data-del-thread="${esc(t.id)}" title="حذف المحادثة" aria-label="حذف المحادثة">×</button>
+      </div>
+    `).join('');
+  }
+
+  function openThread(id) {
+    const t = threads.find((item) => item.id === id);
+    if (!t) return;
+    activeThreadId = t.id;
+    try { localStorage.setItem(STORAGE_ACTIVE_KEY, activeThreadId); } catch {}
+    rebuildChatHistoryFromThread(t);
+    messagesEl.innerHTML = '';
+    if (!t.messages.length) {
+      addWelcome();
+    } else {
+      t.messages.forEach((m) => {
+        if (m.role === 'user') {
+          addUserMessage(m.text, null, false);
+        } else if (m.role === 'assistant' && m.payload) {
+          addAssistantCard(m.payload, false);
+        }
+      });
+    }
+    renderHistoryMenu();
+    closeHistoryMenu();
+  }
+
+  function startNewChat() {
+    clearAttachment();
+    activeThreadId = null;
+    chatHistory = [];
+    try { localStorage.removeItem(STORAGE_ACTIVE_KEY); } catch {}
+    addWelcome();
+    renderHistoryMenu();
+    closeHistoryMenu();
+    if (inputEl) inputEl.focus();
+  }
+
+  /* ---------- Rendering Helpers ---------- */
   function formatProse(text) {
     return esc(text)
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
@@ -51,7 +207,7 @@
     previewWrap.classList.remove('visible');
   }
 
-  function addUserMessage(text, imgSrc) {
+  function addUserMessage(text, imgSrc, persist = true) {
     const emptyState = messagesEl.querySelector('.ai-empty-state');
     if (emptyState) emptyState.remove();
     const div = document.createElement('div');
@@ -62,9 +218,12 @@
     `;
     messagesEl.appendChild(div);
     scrollToBottom();
+    if (persist) {
+      recordMessage('user', { text });
+    }
   }
 
-  function addAssistantCard(payload) {
+  function addAssistantCard(payload, persist = true) {
     const div = document.createElement('article');
     div.className = 'ai-msg ai-msg-assistant';
 
@@ -131,6 +290,23 @@
     if (emptyState) emptyState.remove();
     messagesEl.appendChild(div);
     scrollToBottom();
+
+    if (persist) {
+      // Save compact copy (strip any bulky non-essential fields)
+      const compactPayload = {
+        title: payload.title,
+        aiNarrative: payload.aiNarrative,
+        localStatus: payload.localStatus,
+        summary: payload.summary,
+        message: payload.message,
+        details: payload.details,
+        table: payload.table,
+        matchedSpecies: payload.matchedSpecies,
+        disclaimer: payload.disclaimer,
+        references: payload.references
+      };
+      recordMessage('assistant', { payload: compactPayload });
+    }
   }
 
   function addWelcome() {
@@ -142,7 +318,6 @@
   }
 
   async function loadHealthAndSidebar() {
-    // Silent background warmup
     fetch(`${API_BASE}/api/health`).catch(() => {});
   }
 
@@ -156,7 +331,8 @@
     try {
       if (pendingImage) {
         const imgSnapshot = pendingImage;
-        addUserMessage(q || `تحليل صورة طائر: ${imgSnapshot.fileName}`, `data:${imgSnapshot.mimeType};base64,${imgSnapshot.base64}`);
+        const label = q || `تحليل صورة طائر: ${imgSnapshot.fileName}`;
+        addUserMessage(label, `data:${imgSnapshot.mimeType};base64,${imgSnapshot.base64}`);
         clearAttachment();
         const res = await fetch(`${API_BASE}/api/identify-image`, {
           method: 'POST',
@@ -166,11 +342,11 @@
         const data = await res.json();
         if (data.status === 'identified' && data.result) {
           const r = data.result;
-          addAssistantCard({
+          const cardPayload = {
             title: r.canIdentify ? `${r.nameAr || 'نتيجة التعرف البصري'} (${r.scientific || ''})` : 'تعذر الجزم بالنوع من الصورة',
             localStatus: data.localDatabaseStatus?.recordedInDibba
               ? `موثق في دبا (#${data.localDatabaseStatus.number})`
-              : 'غير مدرج ضمن الـ 55 نوعاً الحالية',
+              : 'غير مدرج ضمن الـ 76 نوعاً الحالية',
             summary: r.canIdentify
               ? `درجة الثقة: ${r.confidence || 'غير محددة'} · الفصيلة: ${r.family || 'غير محددة'} · الاسم الإنجليزي: ${r.nameEn || ''}`
               : (r.photoQualityNote || 'يرجى رفع صورة أوضح أو بزاوية إضافية لإظهار المنقار والريش بوضوح.'),
@@ -181,11 +357,15 @@
             ].filter(Boolean),
             disclaimer: data.disclaimer,
             references: data.references
-          });
+          };
+          chatHistory.push({ role: 'user', text: label });
+          chatHistory.push({ role: 'model', text: `${cardPayload.title} — ${cardPayload.summary}` });
+          if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+          addAssistantCard(cardPayload);
         } else {
           addAssistantCard({
             title: data.title || 'تحليل الصورة',
-            localStatus: 'رؤية حاسوبية — بانتظار مفتاح Gemini',
+            localStatus: 'رؤية حاسوبية',
             summary: data.message || data.error || 'تعذر تحليل الصورة.',
             disclaimer: data.disclaimer,
             references: data.references
@@ -208,7 +388,7 @@
           title: data.title,
           localStatus: 'بنية صوتية جاهزة',
           summary: data.message,
-          details: [`يمكنك الاستماع ومقارنة الـ ${data.availableReferenceCalls || 55} تسجيلاً مرجعياً موثّقاً في صفحة مكتبة الأصوات.`],
+          details: [`يمكنك الاستماع ومقارنة الـ ${data.availableReferenceCalls || 299} تسجيلاً مرجعياً موثّقاً في صفحة مكتبة الأصوات.`],
           references: data.references
         });
         return;
@@ -218,19 +398,19 @@
       const res = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q, mode: activeMode, history: chatHistory.slice(-8) })
+        body: JSON.stringify({ question: q, mode: activeMode, history: chatHistory.slice(-10) })
       });
       const data = await res.json();
       if (!res.ok) {
-        addAssistantCard({ title: 'تنبيه', summary: data.error || 'حدث خطأ أثناء معالجة السؤال.' });
+        addAssistantCard({ title: 'تنبيه', summary: data.error || 'حدث خطأ أثناء معالجة السؤال.' }, false);
       } else {
         chatHistory.push({ role: 'user', text: q });
         chatHistory.push({ role: 'model', text: data.aiNarrative || data.summary || data.title || '' });
-        if (chatHistory.length > 16) chatHistory = chatHistory.slice(-16);
+        if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
         addAssistantCard(data);
       }
     } catch {
-      addAssistantCard({ title: 'تعذر الاتصال', summary: 'تعذر الاتصال بخادم رَفيف AI على Cloud Run. يرجى المحاولة لاحقاً.' });
+      addAssistantCard({ title: 'تعذر الاتصال', summary: 'تعذر الاتصال بخادم رَفيف AI حالياً. يرجى المحاولة لاحقاً.' }, false);
     } finally {
       sendBtn.disabled = false;
       sendBtn.textContent = 'إرسال';
@@ -247,20 +427,58 @@
     submitQuery(q);
   });
 
-  const shortcutsEl = document.getElementById('aiShortcuts');
-  if (shortcutsEl) {
-    shortcutsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.ai-shortcut-btn');
-      if (!btn) return;
-      document.querySelectorAll('.ai-shortcut-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      activeMode = btn.dataset.mode || 'auto';
-      if (activeMode === 'vision') {
-        imageInput.click();
+  if (historyToggle && historyMenu) {
+    historyToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !historyMenu.classList.contains('open');
+      historyMenu.classList.toggle('open', willOpen);
+      historyToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if (!historyWrap.contains(e.target)) closeHistoryMenu();
+    });
+  }
+
+  if (historyList) {
+    historyList.addEventListener('click', (e) => {
+      const delBtn = e.target.closest('[data-del-thread]');
+      if (delBtn) {
+        e.stopPropagation();
+        const delId = delBtn.dataset.delThread;
+        threads = threads.filter((t) => t.id !== delId);
+        if (activeThreadId === delId) {
+          activeThreadId = threads[0]?.id || null;
+          if (activeThreadId) {
+            saveThreads();
+            openThread(activeThreadId);
+          } else {
+            saveThreads();
+            startNewChat();
+          }
+        } else {
+          saveThreads();
+        }
         return;
       }
-      if (btn.dataset.prompt) {
-        submitQuery(btn.dataset.prompt);
+      const openBtn = e.target.closest('[data-open-thread]');
+      if (openBtn) {
+        openThread(openBtn.dataset.openThread);
       }
+    });
+  }
+
+  if (clearAllBtn) {
+    clearAllBtn.addEventListener('click', () => {
+      threads = [];
+      activeThreadId = null;
+      chatHistory = [];
+      try {
+        localStorage.removeItem(STORAGE_THREADS_KEY);
+        localStorage.removeItem(STORAGE_ACTIVE_KEY);
+      } catch {}
+      addWelcome();
+      renderHistoryMenu();
+      closeHistoryMenu();
     });
   }
 
@@ -299,34 +517,28 @@
   });
 
   clearAttachBtn.addEventListener('click', clearAttachment);
-  newChatBtn.addEventListener('click', () => {
-    clearAttachment();
-    chatHistory = [];
-    addWelcome();
-  });
+  newChatBtn.addEventListener('click', startNewChat);
 
-  const exportCsvBtn = document.getElementById('aiExportAnalyticsCsv');
-  if (exportCsvBtn) {
-    exportCsvBtn.addEventListener('click', () => {
-      if (!lastAnalytics) return;
-      const rows = [
-        ['Month', 'Field_Records_Species_Count', 'Expected_Species_Count'],
-        ...lastAnalytics.monthly.map((m) => [m.month, m.fieldRecordsSpecies, m.expectedSpecies])
-      ];
-      const csv = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      a.download = 'rafef-dibba-monthly-analytics.csv';
-      a.click();
-    });
-  }
-
-  /* Init */
-  addWelcome();
+  /* Init: Restore saved device memory or start fresh for ?q= deep links */
+  threads = loadThreads();
+  renderHistoryMenu();
   loadHealthAndSidebar();
 
   const urlQ = new URLSearchParams(window.location.search).get('q');
   if (urlQ) {
+    // Deep link from a species page starts a fresh thread while preserving past threads
+    activeThreadId = null;
+    chatHistory = [];
+    addWelcome();
     setTimeout(() => submitQuery(urlQ), 350);
+  } else {
+    let savedActive = null;
+    try { savedActive = localStorage.getItem(STORAGE_ACTIVE_KEY); } catch {}
+    const target = threads.find((t) => t.id === savedActive) || threads[0];
+    if (target && target.messages && target.messages.length) {
+      openThread(target.id);
+    } else {
+      addWelcome();
+    }
   }
 })();

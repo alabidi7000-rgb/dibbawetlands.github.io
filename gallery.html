@@ -52,8 +52,8 @@
 
   <div id="rafefFooterMount"></div>
 
-  <script src="data.js?v=20261224r"></script>
-  <script src="data/platform-data.js?v=20261224r"></script>
+  <script src="data.js?v=20261224s"></script>
+  <script src="data/platform-data.js?v=20261224s"></script>
   <script src="shared.js?v=20261224g"></script>
   <script>
     (function () {
@@ -68,6 +68,11 @@
           items.push({ type: 'plates', src: b.plate, title: `${b.nameAr} — لوحة التعرف`, sub: b.scientific, tag: `لوحة علمية · #${b.number}`, href: `species.html?id=${encodeURIComponent(b.id)}`, isPlate: true });
         }
       });
+
+      const platesTabBtn = document.querySelector('#galleryTabs [data-tab="plates"]');
+      if (platesTabBtn && !items.some((it) => it.type === 'plates')) {
+        platesTabBtn.style.display = 'none';
+      }
 
       const seenHabImg = new Set();
       RAFEF_HABITATS_EXTENDED.forEach((h) => {
