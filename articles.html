@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261224q">
+  <link rel="stylesheet" href="styles.css?v=20261224u">
 </head>
 <body data-page="articles">
   <div id="rafefHeaderMount"></div>
@@ -28,54 +28,198 @@
       </nav>
       <h1 class="page-banner-title">المقالات والكتابات العلمية المتخصصة</h1>
       <p class="page-banner-lead">
-        مساحة تحريرية للموضوعات المعرفية والبحثية والتوعوية المرتبطة بسلوك الطيور وهجرتها وبيئات السواحل والأراضي الرطبة في دبا وسلطنة عُمان.
+        موضوعات معرفية وتوعوية موثّقة حول سلوك الطيور ومناقيرها وهجرتها عبر عُمان ودور أشجار القرم والأخوار والسدود في ولاية دبا.
       </p>
     </div>
   </section>
 
   <main class="section">
     <div class="container">
-      <div id="publishedArticlesWrap"></div>
+      <!-- Single Article Reader View (toggled when reading an article) -->
+      <div id="articleReaderMount" style="display:none;margin-bottom:2.5rem;"></div>
 
-      <span class="eyebrow">المحاور التحريرية المعتمدة للنشر</span>
-      <h2 class="section-title" style="margin-bottom:0.75rem;">مسارات الكتابة العلمية في رَفيف دِبّا</h2>
-      <p class="section-lead" style="margin-bottom:1.5rem;">
-        تم تجهيز بنية نظام المقالات لدعم صور الغلاف والعناوين الرئيسية والفرعية والجداول والمراجع وتاريخ النشر والتحديث، وتُنشر المقالات تباعاً بعد مراجعتها واعتمادها علمياً من صاحب المشروع.
-      </p>
-      <div class="cards-grid-3" id="tracksGrid"></div>
+      <!-- Published Articles Grid -->
+      <div id="articlesListSection">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem;">
+          <div>
+            <span class="eyebrow">المقالات العلمية المنشورة</span>
+            <h2 class="section-title" style="margin-bottom:0;">قراءات علمية في بيئة دبا</h2>
+          </div>
+          <div class="filter-pills" id="articleCatPills" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+        </div>
+        <div class="cards-grid-3" id="publishedArticlesGrid" style="margin-bottom:3rem;"></div>
+
+        <span class="eyebrow">المحاور التحريرية المستمرة</span>
+        <h2 class="section-title" style="margin-bottom:0.65rem;">مسارات الكتابة العلمية في رَفيف دِبّا</h2>
+        <p class="section-lead" style="margin-bottom:1.5rem;">
+          البنية التحريرية قابلة للتوسّع المستمر بإضافة مقالات ودراسات ميدانية جديدة دون تعديل تصميم المنصة.
+        </p>
+        <div class="cards-grid-3" id="tracksGrid"></div>
+      </div>
     </div>
   </main>
 
   <div id="rafefFooterMount"></div>
 
-  <script src="data.js?v=20261224s"></script>
-  <script src="data/platform-data.js?v=20261224s"></script>
-  <script src="shared.js?v=20261224g"></script>
+  <script src="data.js?v=20261224u"></script>
+  <script src="data/platform-data.js?v=20261224u"></script>
+  <script src="shared.js?v=20261224u"></script>
   <script>
     (function () {
       const esc = (s) => window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? '');
-      const pubWrap = document.getElementById('publishedArticlesWrap');
-      if (typeof RAFEF_ARTICLES !== 'undefined' && RAFEF_ARTICLES.length) {
-        pubWrap.innerHTML = `
-          <span class="eyebrow">أحدث المقالات المنشورة</span>
-          <div class="cards-grid-3" style="margin-bottom:2.5rem;">
-            ${RAFEF_ARTICLES.map((a) => `
-              <article class="editorial-card">
+      const articles = typeof RAFEF_ARTICLES !== 'undefined' ? RAFEF_ARTICLES : [];
+      const birdsById = new Map((typeof GUIDE_BIRDS !== 'undefined' ? GUIDE_BIRDS : []).map((b) => [b.id, b]));
+      const readerMount = document.getElementById('articleReaderMount');
+      const listSection = document.getElementById('articlesListSection');
+      const gridEl = document.getElementById('publishedArticlesGrid');
+      const pillsEl = document.getElementById('articleCatPills');
+
+      let activeCat = 'all';
+
+      function renderArticleCards() {
+        const filtered = activeCat === 'all' ? articles : articles.filter((a) => a.category === activeCat);
+        gridEl.innerHTML = filtered.map((a) => `
+          <article class="editorial-card article-card-rich" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+            ${a.cover ? `<img src="${esc(a.cover)}" alt="${esc(a.title)}" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--border-hairline);">` : ''}
+            <div style="padding:1.25rem;display:flex;flex-direction:column;flex:1;gap:0.55rem;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
                 <span class="editorial-card-tag">${esc(a.category)}</span>
-                <h3>${esc(a.title)}</h3>
-                <p>${esc(a.summary)}</p>
-                <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:auto;">تاريخ النشر: ${esc(a.publishDate)}</div>
-              </article>
-            `).join('')}
-          </div>
-        `;
-      } else {
-        pubWrap.innerHTML = `
-          <div class="science-notice">
-            <strong>ملاحظة تحريرية:</strong> نظام المقالات جاهز لإضافة المقالات العلمية الكاملة في ملف <code>data/platform-data.js</code> (مع دعم صور الغلاف والجداول والمراجع والمقالات ذات الصلة)، ولم تُضف أي مقالات افتراضية التزاماً بالدقة العلمية واعتماد المادة من صاحب المشروع.
-          </div>
-        `;
+                <span style="font-size:0.75rem;color:var(--ink-muted);">${esc(a.readTime || '')}</span>
+              </div>
+              <h3 style="margin:0;font-size:1.12rem;line-height:1.45;">${esc(a.title)}</h3>
+              <p style="margin:0;font-size:0.88rem;line-height:1.7;color:var(--ink-secondary);">${esc(a.summary)}</p>
+              <div style="margin-top:auto;padding-top:0.85rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border-hairline);">
+                <span style="font-size:0.76rem;color:var(--ink-muted);">${esc(a.publishDate || '')}</span>
+                <button type="button" class="btn btn-primary btn-sm" data-read-article="${esc(a.id)}">اقرأ المقال ←</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
       }
+
+      function openArticle(articleId, pushUrl = true) {
+        const a = articles.find((item) => item.id === articleId);
+        if (!a) return;
+        const linkedBirds = (a.speciesIds || []).map((id) => birdsById.get(id)).filter(Boolean);
+        const related = articles.filter((item) => item.id !== a.id).slice(0, 3);
+
+        readerMount.innerHTML = `
+          <div style="margin-bottom:1.25rem;">
+            <button type="button" class="btn btn-outline btn-sm" id="backToArticlesBtn">→ العودة إلى جميع المقالات</button>
+          </div>
+          <article class="article-reader-shell">
+            ${a.cover ? `<img src="${esc(a.cover)}" alt="${esc(a.title)}" class="article-reader-cover">` : ''}
+            <div class="article-reader-body">
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-bottom:0.85rem;">
+                <span class="editorial-card-tag">${esc(a.category)}</span>
+                <span style="font-size:0.82rem;color:var(--ink-muted);">${esc(a.publishDate)} · ${esc(a.readTime || '')}</span>
+              </div>
+              <h1 style="font-family:var(--font-display);font-size:clamp(1.5rem,3.2vw,2.2rem);color:var(--brand-forest);line-height:1.38;margin-bottom:0.9rem;">${esc(a.title)}</h1>
+              <p style="font-size:1.03rem;line-height:1.85;color:var(--ink-secondary);padding-bottom:1.15rem;border-bottom:1px solid var(--border-hairline);margin-bottom:1.35rem;">${esc(a.summary)}</p>
+
+              ${(a.sections || []).map((sec) => `
+                <section style="margin-bottom:1.45rem;">
+                  <h2 style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin-bottom:0.45rem;">${esc(sec.heading)}</h2>
+                  <p style="line-height:1.95;color:var(--ink-primary);font-size:0.97rem;">${esc(sec.body)}</p>
+                </section>
+              `).join('')}
+
+              ${linkedBirds.length ? `
+                <div style="margin-top:1.75rem;padding:1.1rem;border-radius:var(--radius-md);background:var(--brand-ivory);border:1px solid var(--border-hairline);">
+                  <div style="font-size:0.86rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.65rem;">أنواع دبا المذكورة في هذا المقال (${linkedBirds.length}):</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+                    ${linkedBirds.map((b) => `
+                      <a href="species.html?id=${encodeURIComponent(b.id)}" class="article-species-chip">
+                        <img src="${esc(b.photo)}" alt="${esc(b.nameAr)}">
+                        <span>#${b.number} · ${esc(b.nameAr)}</span>
+                      </a>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${(a.references || []).length ? `
+                <div style="margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--border-hairline);">
+                  <div style="font-size:0.82rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.45rem;">المراجع العلمية:</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                    ${a.references.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener" class="habitat-pill" style="text-decoration:none;">${esc(r.name)} ↗</a>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border-hairline);">
+                <a href="rafef-ai.html?q=${encodeURIComponent('اشرح لي المزيد عن موضوع: ' + a.title)}" class="btn btn-accent btn-sm">اسأل رَفيف AI عن هذا الموضوع</a>
+                <button type="button" class="btn btn-outline btn-sm" id="copyArticleLinkBtn">نسخ رابط المقال</button>
+              </div>
+            </div>
+          </article>
+
+          ${related.length ? `
+            <div style="margin-top:2.25rem;">
+              <h3 style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin-bottom:1rem;">مقالات علمية ذات صلة</h3>
+              <div class="cards-grid-3">
+                ${related.map((r) => `
+                  <article class="editorial-card">
+                    <span class="editorial-card-tag">${esc(r.category)}</span>
+                    <h4 style="margin:0.35rem 0;font-size:1rem;">${esc(r.title)}</h4>
+                    <p style="font-size:0.84rem;color:var(--ink-secondary);">${esc(r.summary)}</p>
+                    <button type="button" class="btn btn-outline btn-sm" style="margin-top:auto;align-self:flex-start;" data-read-article="${esc(r.id)}">اقرأ المقال ←</button>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        `;
+
+        readerMount.style.display = 'block';
+        listSection.style.display = 'none';
+        if (pushUrl) {
+          const u = new URL(window.location.href);
+          u.searchParams.set('article', a.id);
+          history.replaceState(null, '', u.toString());
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        document.getElementById('backToArticlesBtn').addEventListener('click', closeArticle);
+        const copyBtn = document.getElementById('copyArticleLinkBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(window.location.href);
+              copyBtn.textContent = 'تم نسخ الرابط ✓';
+              setTimeout(() => { copyBtn.textContent = 'نسخ رابط المقال'; }, 1800);
+            } catch {}
+          });
+        }
+      }
+
+      function closeArticle() {
+        readerMount.style.display = 'none';
+        listSection.style.display = 'block';
+        const u = new URL(window.location.href);
+        u.searchParams.delete('article');
+        history.replaceState(null, '', u.toString());
+      }
+
+      // Build category filter pills
+      const cats = ['all', ...Array.from(new Set(articles.map((a) => a.category)))];
+      pillsEl.innerHTML = cats.map((c) => `
+        <button type="button" class="filter-pill${c === 'all' ? ' active' : ''}" data-cat="${esc(c)}">${c === 'all' ? `الكل (${articles.length})` : esc(c)}</button>
+      `).join('');
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        pillsEl.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        renderArticleCards();
+      });
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-read-article]');
+        if (btn) openArticle(btn.dataset.readArticle, true);
+      });
+
+      renderArticleCards();
 
       document.getElementById('tracksGrid').innerHTML = RAFEF_ARTICLE_TRACKS.map((t) => `
         <article class="editorial-card">
@@ -84,6 +228,9 @@
           <p>${esc(t.desc)}</p>
         </article>
       `).join('');
+
+      const initialArticle = new URLSearchParams(window.location.search).get('article');
+      if (initialArticle) openArticle(initialArticle, false);
     })();
   </script>
 </body>

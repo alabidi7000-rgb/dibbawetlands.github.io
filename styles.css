@@ -4007,4 +4007,396 @@ html, body {
   }
 }
 
+/* ==========================================================================
+   Monthly Birding Spotlight, Editorial Reader, & Interactive Bird Quiz
+   ========================================================================== */
+
+.spotlight-section {
+  padding: 2.5rem 0;
+  background: var(--brand-ivory);
+  border-block: 1px solid var(--border-hairline);
+}
+
+.spotlight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.spotlight-sub {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.spotlight-months {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.spotlight-month-btn {
+  padding: 0.35rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--brand-forest);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.spotlight-month-btn:hover {
+  border-color: var(--brand-teal);
+  background: var(--brand-teal-soft);
+}
+
+.spotlight-month-btn.active {
+  background: var(--brand-forest);
+  border-color: var(--brand-forest);
+  color: var(--brand-ivory);
+}
+
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.spotlight-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: right;
+  font-family: var(--font-sans);
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.spotlight-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-teal);
+  box-shadow: var(--shadow-soft);
+}
+
+.spotlight-card img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  display: block;
+}
+
+.spotlight-card-body {
+  padding: 0.7rem 0.8rem;
+}
+
+.spotlight-card-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--brand-forest);
+  margin-bottom: 0.15rem;
+}
+
+.spotlight-card-sci {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+/* Editorial Article Reader */
+.article-reader-shell {
+  max-width: 820px;
+  margin-inline: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.article-reader-cover {
+  width: 100%;
+  max-height: 390px;
+  object-fit: cover;
+  display: block;
+}
+
+.article-reader-body {
+  padding: 1.75rem 2rem;
+}
+
+.article-species-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.65rem 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  text-decoration: none;
+  color: var(--brand-forest);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.article-species-chip:hover {
+  border-color: var(--brand-teal);
+  background: var(--brand-teal-soft);
+}
+
+.article-species-chip img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Interactive Bird Quiz */
+.quiz-shell {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.quiz-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.quiz-best-badge {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--brand-ivory);
+  border: 1px solid var(--border-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-forest);
+}
+
+.quiz-option-group {
+  margin-top: 1.15rem;
+}
+
+.quiz-group-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brand-forest);
+  margin-bottom: 0.55rem;
+}
+
+.quiz-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.quiz-mode-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: right;
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--brand-ivory);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.quiz-mode-btn strong {
+  color: var(--brand-forest);
+  font-size: 0.92rem;
+}
+
+.quiz-mode-btn span {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+.quiz-mode-btn.active {
+  border-color: var(--brand-forest);
+  background: var(--brand-teal-soft);
+  box-shadow: inset 0 0 0 1px var(--brand-forest);
+}
+
+.quiz-select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--brand-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.quiz-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.quiz-progress-track {
+  height: 7px;
+  background: var(--border-hairline);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-teal), var(--brand-forest));
+  transition: width 0.28s ease;
+}
+
+.quiz-photo-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: var(--brand-ivory);
+  max-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quiz-photo-frame img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.quiz-audio-stage {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: var(--brand-ivory);
+  border: 1px solid var(--border-hairline);
+}
+
+.quiz-prompt-q {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--brand-forest);
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.quiz-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.quiz-choice-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: right;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.quiz-choice-btn:hover:not(:disabled) {
+  border-color: var(--brand-teal);
+  background: var(--brand-ivory);
+}
+
+.quiz-choice-btn strong {
+  color: var(--brand-forest);
+  font-size: 0.94rem;
+}
+
+.quiz-choice-btn span {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+
+.quiz-choice-btn.correct {
+  border-color: #15803D;
+  background: #ECFDF5;
+}
+
+.quiz-choice-btn.wrong {
+  border-color: #B42318;
+  background: #FEF2F2;
+}
+
+.quiz-feedback {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--brand-ivory);
+}
+
+.quiz-feedback.is-correct {
+  border-inline-start: 4px solid #15803D;
+}
+
+.quiz-feedback.is-wrong {
+  border-inline-start: 4px solid #B42318;
+}
+
+.quiz-final-score {
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 700;
+  color: var(--brand-forest);
+  line-height: 1.1;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  .spotlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .spotlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .article-reader-body {
+    padding: 1.15rem 1.05rem;
+  }
+  .quiz-card {
+    padding: 1.15rem;
+  }
+  .quiz-mode-grid,
+  .quiz-choices-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
