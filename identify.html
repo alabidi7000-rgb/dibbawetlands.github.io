@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تعرّف على الطائر بالصورة | رَفيف دِبّا — RAFEF Bird ID</title>
-  <meta name="description" content="أداة التعرّف البصري الذكي على الطيور بالصورة بالذكاء الاصطناعي، مربوطة بدليل الـ 76 نوعاً وأصوات Xeno-canto في ولاية دبا بسلطنة عُمان.">
+  <title>كاشف رَفيف | RAFEF ID — أداة التعرّف على الطيور بالصورة</title>
+  <meta name="description" content="كاشف رَفيف (RAFEF ID) — أداة التعرّف البصري الذكي على الطيور بالصورة، مربوطة بدليل الـ 76 نوعاً وأصوات Xeno-canto في ولاية دبا بسلطنة عُمان.">
   <meta name="theme-color" content="#0B3A2E">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -24,11 +24,11 @@
   <section class="page-banner">
     <div class="container">
       <nav class="page-breadcrumb" aria-label="مسار التنقل">
-        <a href="index.html">الرئيسية</a> / <span>تعرّف على الطائر بالصورة</span>
+        <a href="index.html">الرئيسية</a> / <span>كاشف رَفيف</span>
       </nav>
-      <h1 class="page-banner-title">تعرّف على الطائر بالصورة · RAFEF Bird ID</h1>
+      <h1 class="page-banner-title">كاشف رَفيف · RAFEF ID</h1>
       <p class="page-banner-lead">
-        التقط صورة طائر بكاميرا هاتفك أو ارفعها من جهازك ليحلّلها الذكاء الاصطناعي فوراً، ويعرض النوع الأرجح والاحتمالات البديلة مع ربط مباشر بدليل الـ 76 نوعاً وأصوات Xeno-canto الموثّقة.
+        أداة التعرّف البصري الخاصة بمنصة رَفيف دِبّا — التقط صورة طائر بكاميرا هاتفك أو ارفعها ليحلّلها الذكاء الاصطناعي فوراً ويربطها بدليل الـ 76 نوعاً وأصوات Xeno-canto الموثّقة.
       </p>
     </div>
   </section>
@@ -110,7 +110,7 @@
   <script src="data.js?v=20261224v"></script>
   <script src="data/platform-data.js?v=20261224v"></script>
   <script src="data/bird-audio-clips.js?v=20261224v"></script>
-  <script src="shared.js?v=20261224v"></script>
+  <script src="shared.js?v=20261224w"></script>
   <script>
     (function () {
       'use strict';
@@ -333,18 +333,23 @@
 
             ${r.quickSummary ? `<p style="line-height:1.85;color:var(--ink-primary);margin:1rem 0 1.25rem;font-size:0.96rem;">${esc(r.quickSummary)}</p>` : ''}
 
-            <!-- Visual Comparison: User Photo vs Dibba Reference Photo -->
+            <!-- Visual Comparison: User Photo vs Dibba or Wikimedia Reference Photo -->
             <div class="id-compare-photos">
               <figure class="id-photo-box">
-                <img src="${currentImage.dataUrl}" alt="صورتك المرفوعة">
+                <img src="${currentImage.dataUrl}" alt="صورتك المرفوعة" data-id-zoom="${currentImage.dataUrl}" data-id-cap="صورتك المرفوعة" style="cursor:zoom-in;">
                 <figcaption>صورتك المرفوعة</figcaption>
               </figure>
               ${dibbaBird ? `
                 <figure class="id-photo-box">
-                  <img src="${esc(dibbaBird.photo)}" alt="${esc(dibbaBird.nameAr)} — مرجع رَفيف دِبّا">
+                  <img src="${esc(dibbaBird.photo)}" alt="${esc(dibbaBird.nameAr)} — مرجع رَفيف دِبّا" data-id-zoom="${esc(dibbaBird.photo)}" data-id-cap="${esc(dibbaBird.nameAr)} — دليل رَفيف دِبّا" style="cursor:zoom-in;">
                   <figcaption>صورة مرجعية من دليل رَفيف دِبّا (#${dibbaBird.number})</figcaption>
                 </figure>
-              ` : ''}
+              ` : (r.externalPhoto && r.externalPhoto.photoUrl ? `
+                <figure class="id-photo-box">
+                  <img src="${esc(r.externalPhoto.photoUrl)}" alt="${esc(r.nameAr || r.scientific)}" data-id-zoom="${esc(r.externalPhoto.fullPhotoUrl || r.externalPhoto.photoUrl)}" data-id-cap="${esc(r.nameAr || '')} (${esc(r.scientific || '')}) — Wikimedia Commons" style="cursor:zoom-in;">
+                  <figcaption>صورة مرجعية · <a href="${esc(r.externalPhoto.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand-teal);text-decoration:underline;">Wikimedia / Wikipedia ↗</a></figcaption>
+                </figure>
+              ` : '')}
             </div>
 
             <!-- Dibba Local Status + Live Audio Verification -->
@@ -401,24 +406,32 @@
               </div>
             ` : ''}
 
-            <!-- Alternative Candidates (Picture Bird style) -->
+            <!-- Alternative Candidates (with Dibba or Wikimedia Photos!) -->
             ${alts.length ? `
               <div style="margin-top:1.45rem;">
-                <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--brand-forest);margin-bottom:0.65rem;">احتمالات بديلة مشابهة</h3>
+                <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--brand-forest);margin-bottom:0.65rem;">احتمالات بديلة مشابهة (انقر على الصورة للتكبير)</h3>
                 <div class="id-alts-list">
-                  ${alts.map((alt) => `
+                  ${alts.map((alt) => {
+                    const altImg = alt.dibbaMatch ? alt.dibbaMatch.photo : (alt.externalPhoto && alt.externalPhoto.photoUrl ? alt.externalPhoto.photoUrl : '');
+                    const altFull = alt.dibbaMatch ? alt.dibbaMatch.photo : (alt.externalPhoto && (alt.externalPhoto.fullPhotoUrl || alt.externalPhoto.photoUrl) ? (alt.externalPhoto.fullPhotoUrl || alt.externalPhoto.photoUrl) : '');
+                    const altName = alt.dibbaMatch ? alt.dibbaMatch.nameAr : (alt.nameAr || alt.nameEn || '');
+                    return `
                     <div class="id-alt-item">
-                      ${alt.dibbaMatch ? `<img src="${esc(alt.dibbaMatch.photo)}" alt="${esc(alt.nameAr)}" class="id-alt-thumb">` : ''}
+                      ${altImg ? `<img src="${esc(altImg)}" alt="${esc(altName)}" class="id-alt-thumb" data-id-zoom="${esc(altFull)}" data-id-cap="${esc(altName)} (${esc(alt.scientific || '')})" style="cursor:zoom-in;">` : ''}
                       <div style="flex:1;min-width:180px;">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                          <strong style="color:var(--brand-forest);font-size:0.92rem;">${esc(alt.nameAr)} <em style="font-family:var(--font-latin);font-style:italic;font-weight:400;font-size:0.8rem;color:var(--ink-muted);" dir="ltr">(${esc(alt.scientific || '')})</em></strong>
+                          <strong style="color:var(--brand-forest);font-size:0.92rem;">${esc(altName)} <em style="font-family:var(--font-latin);font-style:italic;font-weight:400;font-size:0.8rem;color:var(--ink-muted);" dir="ltr">(${esc(alt.scientific || '')})</em></strong>
                           ${alt.confidencePercent ? `<span style="font-size:0.78rem;font-weight:700;color:var(--brand-teal);">${alt.confidencePercent}%</span>` : ''}
                         </div>
                         ${alt.whyDiffers ? `<p style="font-size:0.82rem;color:var(--ink-secondary);margin:0.25rem 0 0;line-height:1.6;">${esc(alt.whyDiffers)}</p>` : ''}
-                        ${alt.dibbaMatch ? `<a href="species.html?id=${encodeURIComponent(alt.dibbaMatch.id)}" style="font-size:0.78rem;font-weight:700;color:var(--brand-teal);display:inline-block;margin-top:0.3rem;">عرض في دليل دبا (#${alt.dibbaMatch.number}) ←</a>` : ''}
+                        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.3rem;font-size:0.77rem;">
+                          ${alt.dibbaMatch ? `<a href="species.html?id=${encodeURIComponent(alt.dibbaMatch.id)}" style="font-weight:700;color:var(--brand-teal);">عرض في دليل دبا (#${alt.dibbaMatch.number}) ←</a>` : ''}
+                          ${!alt.dibbaMatch && alt.externalPhoto && alt.externalPhoto.sourceUrl ? `<a href="${esc(alt.externalPhoto.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--ink-muted);text-decoration:underline;">مصدر الصورة: Wikipedia ↗</a>` : ''}
+                        </div>
                       </div>
                     </div>
-                  `).join('')}
+                  `;
+                  }).join('')}
                 </div>
               </div>
             ` : ''}
@@ -431,6 +444,13 @@
 
         resultMount.style.display = 'block';
         resultMount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Enable click-to-zoom lightbox on all comparison & alternative bird photos
+        resultMount.querySelectorAll('[data-id-zoom]').forEach((imgEl) => {
+          imgEl.addEventListener('click', () => {
+            if (window.RafefLightbox) window.RafefLightbox.open(imgEl.dataset.idZoom, imgEl.dataset.idCap || '');
+          });
+        });
 
         // Wire audio switcher pills if matched in Dibba
         const pillsWrap = document.getElementById('idAudioPills');
