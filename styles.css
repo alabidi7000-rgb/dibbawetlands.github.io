@@ -4846,6 +4846,27 @@ html, body {
   display: block;
 }
 
+.rafef-site-marker-cutout {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #166E65;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+.rafef-site-marker-cutout img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .rafef-site-marker--khor { border-color: #166E65; }
 .rafef-site-marker--khor .rafef-site-marker-icon { background: #166E65; }
 
