@@ -10,7 +10,7 @@
   const NAV_ITEMS = [
     { id: 'home', label: 'الرئيسية', href: 'index.html' },
     { id: 'encyclopedia', label: 'موسوعة الطيور', href: 'index.html#guide' },
-    { id: 'identify', label: 'تعرّف بالصورة', href: 'identify.html' },
+    { id: 'identify', label: 'كاشف رَفيف', href: 'identify.html' },
     { id: 'rafef-ai', label: 'رَفيف AI', href: 'rafef-ai.html' },
     { id: 'quiz', label: 'اختبر معرفتك', href: 'quiz.html' },
     { id: 'comparisons', label: 'المقارنات العلمية', href: 'comparisons.html' },
