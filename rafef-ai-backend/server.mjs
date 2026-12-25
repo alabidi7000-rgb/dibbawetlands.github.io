@@ -480,8 +480,46 @@ async function enhanceWithGemini(question, grounded, history = []) {
   return text ? text.trim() : null;
 }
 
+const SCI_SYNONYMS_TO_DB = {
+  'charadrius alexandrinus': 'anarhynchus alexandrinus',
+  'charadrius leschenaultii': 'anarhynchus leschenaultii',
+  'charadrius atrifrons': 'anarhynchus atrifrons',
+  'charadrius mongolus': 'anarhynchus atrifrons',
+  'larus ichthyaetus': 'ichthyaetus ichthyaetus',
+  'larus hemprichii': 'ichthyaetus hemprichii',
+  'larus genei': 'chroicocephalus genei',
+  'larus ridibundus': 'chroicocephalus ridibundus',
+  'sterna bengalensis': 'thalasseus bengalensis',
+  'sterna bergii': 'thalasseus bergii',
+  'sterna sandvicensis': 'thalasseus sandvicensis',
+  'sterna anaethetus': 'onychoprion anaethetus',
+  'sterna saundersi': 'sternula saundersi',
+  'philomachus pugnax': 'calidris pugnax',
+  'spatula clypeata': 'anas clypeata',
+  'anas querquedula': 'spatula querquedula',
+  'anthropoides virgo': 'grus virgo',
+  'leucocarbo nigrogularis': 'phalacrocorax nigrogularis',
+  'ardea ibis': 'bubulcus ibis',
+  'casmerodius albus': 'ardea alba'
+};
+
+function findDibbaSpecies(scientific, nameAr) {
+  if (scientific) {
+    const clean = String(scientific).trim().toLowerCase();
+    const mapped = SCI_SYNONYMS_TO_DB[clean] || clean;
+    const exact = KB.species.find((s) => s.scientific.toLowerCase() === mapped || s.scientific.toLowerCase() === clean);
+    if (exact) return exact;
+  }
+  if (nameAr) {
+    const n = normalizeAr(nameAr);
+    const hit = KB.species.find((s) => normalizeAr(s.nameAr) === n);
+    if (hit) return hit;
+  }
+  return null;
+}
+
 async function handleImageIdentify(body) {
-  const { imageBase64, mimeType, notes } = body || {};
+  const { imageBase64, mimeType, notes, habitat } = body || {};
   const allowedMimes = ['image/jpeg', 'image/png', 'image/webp'];
   if (!imageBase64 || !allowedMimes.includes(mimeType)) {
     return { status: 400, payload: { error: 'يرجى رفع صورة صالحة بصيغة JPG أو PNG أو WEBP.' } };
@@ -497,70 +535,150 @@ async function handleImageIdentify(body) {
       payload: {
         status: 'vision_api_key_required',
         title: 'خدمة التعرف البصري على الصور جاهزة وبانتظار ربط مفتاح نموذج الرؤية',
-        message: 'تم استلام الصورة والتحقق من صيغتها وحجمها بنجاح، لكن نموذج الرؤية الحاسوبية متعدد الوسائط (Gemini Vision) غير مفعّل بعد على الخادم لحين إضافة مفتاح GEMINI_API_KEY الآمن على Cloud Run. التزاماً بقواعد الدقة العلمية، لا يُخمّن النظام نوع الطائر دون نموذج رؤية مفعّل.',
+        message: 'تم استلام الصورة والتحقق من صيغتها وحجمها بنجاح، لكن نموذج الرؤية الحاسوبية متعدد الوسائط (Gemini Vision) غير مفعّل بعد على الخادم.',
         disclaimer: 'تنبيه علمي: حتى بعد تفعيل الرؤية الحاسوبية، يُعد التعرف البصري مساعدة مبدئية ولا يُعتبر سجل رصد ميداني مؤكداً في دبا إلا بعد مراجعة المختص.',
         references: pickRefs(['rafef-dibba-guide', 'cornell', 'avilist'])
       }
     };
   }
 
-  const visionPrompt = `حلّل صورة الطائر المرفقة بدقة علمية لمتخصصي طيور السواحل والأراضي الرطبة في سلطنة عُمان (دبا).
-ملاحظات المستخدم: ${notes || 'لا توجد'}.
-أجب بصيغة JSON صالحة فقط بدون markdown وفق المفاتيح:
+  const visionPrompt = `أنت خبير عالمي في علم الطيور والتعرّف البصري (على غرار تطبيق Picture Bird وMerlin Bird ID) ومتخصص في طيور سلطنة عُمان وشبه الجزيرة العربية والعالم.
+حلّل الصورة المرفقة بدقة علمية عالية.
+الموئل المذكور من الراصد: ${habitat || 'غير محدد'}.
+ملاحظات إضافية: ${notes || 'لا توجد'}.
+
+أجب بصيغة JSON صالحة فقط بدون أي markdown أو نص خارج JSON وفق البنية التالية بدقة:
 {
-  "canIdentify": true/false,
-  "nameAr": "...",
-  "nameEn": "...",
-  "scientific": "...",
-  "family": "...",
-  "confidence": "مرتفعة / متوسطة / منخفضة",
-  "diagnosticMarks": ["..."],
-  "similarSpecies": ["..."],
-  "distinctionNotes": "...",
-  "photoQualityNote": "..."
-}
-إذا كانت الصورة غير واضحة أو غير كافية، اجعل canIdentify=false واطلب صورة أوضح أو زاوية إضافية ولا تجزم بالنوع.`;
-
-  const resp = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+  "canIdentify": true,
+  "isBird": true,
+  "nameAr": "الاسم العربي المعتمد للنوع الأرجح",
+  "nameEn": "English Common Name",
+  "scientific": "Genus species",
+  "family": "اسم الفصيلة بالعربية والإنجليزية",
+  "order": "اسم الرتبة بالعربية",
+  "confidence": "مرتفعة أو متوسطة أو منخفضة",
+  "confidencePercent": 92,
+  "plumageStage": "بالغ متكاثر / بالغ غير متكاثر / يافع / غير محدد",
+  "quickSummary": "وصف موجز وشيّق للطائر وأبرز ما يميّزه في الصورة (جملتان)",
+  "diagnosticBreakdown": [
+    { "partAr": "المنقار", "observationAr": "وصف دقيق لشكل ولون المنقار الظاهر في الصورة" },
+    { "partAr": "الرأس والعين", "observationAr": "وصف نمط الرأس والعين والرقبة" },
+    { "partAr": "الريش والجناحان", "observationAr": "وصف ألوان الظهر والصدر والأجنحة" },
+    { "partAr": "الأرجل والذيل", "observationAr": "وصف الأرجل أو الذيل إذا ظهرا في الصورة" }
+  ],
+  "diagnosticMarks": ["علامة تشخيصية مختصرة 1", "علامة 2", "علامة 3"],
+  "alternatives": [
     {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{
-          role: 'user',
-          parts: [
-            { text: visionPrompt },
-            { inlineData: { mimeType, data: imageBase64 } }
-          ]
-        }],
-        generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
-      })
+      "nameAr": "اسم نوع بديل مشابه",
+      "nameEn": "Alternative Name",
+      "scientific": "Genus species",
+      "confidencePercent": 15,
+      "whyDiffers": "سبب استبعاده أو الفرق الدقيق بينه وبين النوع الأرجح"
     }
-  );
+  ],
+  "similarSpecies": ["نوع مشابه 1", "نوع مشابه 2"],
+  "distinctionNotes": "نصيحة ميدانية عملية للتمييز بينه وبين أقرب الأنواع المشابهة",
+  "photoQualityNote": "ملاحظة موجزة عن وضوح الصورة وزاويتها"
+}
+قواعد صارمة:
+- إذا لم تكن الصورة لطائر أو كانت شديدة الضبابية بحيث يستحيل التعرّف، اجعل canIdentify=false وconfidencePercent=0 واشرح السبب في photoQualityNote ولا تخمّن نوعاً عشوائياً.
+- أعطِ confidencePercent واقعياً (بين 0 و99).
+- اذكر حتى 2 إلى 3 احتمالات بديلة واقعية (alternatives) إذا كانت هناك أنواع قريبة الشكل.`;
 
-  if (!resp.ok) {
-    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة الرؤية الحاسوبية حالياً.' } };
+  const modelsToTry = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+  let raw = null;
+  let modelUsed = null;
+  const errs = [];
+
+  for (const m of modelsToTry) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                role: 'user',
+                parts: [
+                  { text: visionPrompt },
+                  { inlineData: { mimeType, data: imageBase64 } }
+                ]
+              }],
+              generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+            })
+          }
+        );
+        if (!resp.ok) {
+          errs.push(`${m}:HTTP_${resp.status}`);
+          if (resp.status === 503 && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 800));
+            continue;
+          }
+          break;
+        }
+        raw = await resp.json();
+        modelUsed = m;
+        break;
+      } catch (e) {
+        errs.push(`${m}:${e.message}`);
+        break;
+      }
+    }
+    if (raw) break;
   }
-  const raw = await resp.json();
+
+  if (!raw) {
+    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة الرؤية الحاسوبية حالياً. يرجى المحاولة بعد لحظات.' } };
+  }
+
   const txt = raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
   let parsed = {};
-  try { parsed = JSON.parse(txt); } catch { parsed = { canIdentify: false, photoQualityNote: txt }; }
+  try {
+    const cleaned = txt.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+    parsed = JSON.parse(cleaned);
+  } catch {
+    parsed = { canIdentify: false, photoQualityNote: 'تعذر قراءة استجابة النموذج بشكل منظم. يرجى تجربة صورة أوضح.' };
+  }
 
-  // Cross-check against RAFEF DIBBA verified 55-species DB
-  const localHit = parsed.scientific
-    ? KB.species.find((s) => normalizeAr(s.scientific) === normalizeAr(parsed.scientific))
-    : null;
+  const localHit = findDibbaSpecies(parsed.scientific, parsed.nameAr);
 
+  if (Array.isArray(parsed.alternatives)) {
+    parsed.alternatives = parsed.alternatives.slice(0, 3).map((alt) => {
+      const hit = findDibbaSpecies(alt.scientific, alt.nameAr);
+      return {
+        ...alt,
+        dibbaMatch: hit ? { id: hit.id, number: hit.number, nameAr: hit.nameAr, photo: hit.photo, residency: hit.residency } : null
+      };
+    });
+  }
+
+  const totalSp = KB.species.length;
   return {
     status: 200,
     payload: {
       status: 'identified',
+      modelUsed,
       result: parsed,
       localDatabaseStatus: localHit
-        ? { recordedInDibba: true, id: localHit.id, number: localHit.number, nameAr: localHit.nameAr, residency: localHit.residency }
-        : { recordedInDibba: false, note: 'النوع المقترح غير مدرج ضمن الأنواع الـ 55 الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا.' },
-      disclaimer: 'تنبيه علمي إلزامي: التعرف البصري بالذكاء الاصطناعي هو اقتراح تشخيصي مبدئي فقط، ولا يُعد سجل رصد ميداني مؤكداً في دبا.',
+        ? {
+            recordedInDibba: true,
+            id: localHit.id,
+            number: localHit.number,
+            nameAr: localHit.nameAr,
+            scientific: localHit.scientific,
+            photo: localHit.photo,
+            audio: localHit.audio,
+            residency: localHit.residency,
+            iucnLabel: localHit.iucnLabel,
+            iucnCode: localHit.iucnCode
+          }
+        : {
+            recordedInDibba: false,
+            note: `النوع المقترح غير مدرج ضمن الأنواع الـ ${totalSp} الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا.`
+          },
+      disclaimer: 'تنبيه علمي إلزامي: التعرف البصري بالذكاء الاصطناعي هو مساعدة تشخيصية مبدئية فقط، ولا يُعد سجل رصد ميداني مؤكداً في دبا إلا بعد التحقق العلمي.',
       references: pickRefs(['rafef-dibba-guide', 'avilist', 'cornell', 'oman-birds'])
     }
   };

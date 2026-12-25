@@ -4398,5 +4398,240 @@ html, body {
   }
 }
 
+/* ==========================================================================
+   RAFEF Bird ID — Photo Identification Studio (identify.html)
+   ========================================================================== */
+
+.id-studio-shell {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.id-upload-card,
+.id-result-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.id-result-card {
+  margin-top: 1.5rem;
+}
+
+.id-dropzone {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--brand-ivory);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.id-dropzone.dragover {
+  border-color: var(--brand-teal);
+  background: var(--brand-teal-soft);
+}
+
+.id-camera-badge {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 0.65rem;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.id-upload-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.id-preview-img {
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  box-shadow: var(--shadow-soft);
+}
+
+.id-context-bar {
+  margin-top: 1.2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.id-notes-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--brand-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.id-spinner {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 4px solid var(--border-hairline);
+  border-top-color: var(--brand-teal);
+  animation: idSpin 0.85s linear infinite;
+}
+
+@keyframes idSpin {
+  to { transform: rotate(360deg); }
+}
+
+.id-result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.id-confidence-box {
+  min-width: 220px;
+  flex: 0 1 260px;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--brand-ivory);
+  border: 1px solid var(--border-hairline);
+}
+
+.id-dibba-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  background: #ECFDF5;
+  border: 1px solid #15803D;
+  color: #166534;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.id-compare-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+}
+
+.id-photo-box {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: var(--brand-ivory);
+}
+
+.id-photo-box img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.id-photo-box figcaption {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: center;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.id-dibba-panel {
+  margin-top: 1rem;
+  padding: 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--brand-ivory);
+  border: 1px solid var(--border-strong);
+  border-inline-start: 4px solid var(--brand-forest);
+}
+
+.id-alts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.id-alt-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--brand-ivory);
+  border: 1px solid var(--border-hairline);
+}
+
+.id-alt-thumb {
+  width: 68px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.id-history-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.id-history-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.id-history-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.id-history-body {
+  padding: 0.65rem 0.75rem;
+}
+
+@media (max-width: 680px) {
+  .id-upload-card,
+  .id-result-card {
+    padding: 1.05rem;
+  }
+  .id-dropzone {
+    padding: 1.35rem 0.85rem;
+  }
+  .id-confidence-box {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .id-history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+
 
 

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تعرّف على الطائر بالصورة | رَفيف دِبّا — RAFEF Bird ID</title>
+  <meta name="description" content="أداة التعرّف البصري الذكي على الطيور بالصورة بالذكاء الاصطناعي، مربوطة بدليل الـ 76 نوعاً وأصوات Xeno-canto في ولاية دبا بسلطنة عُمان.">
+  <meta name="theme-color" content="#0B3A2E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="رَفيف دِبّا">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224v">
+</head>
+<body data-page="identify">
+  <div id="rafefHeaderMount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="page-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a> / <span>تعرّف على الطائر بالصورة</span>
+      </nav>
+      <h1 class="page-banner-title">تعرّف على الطائر بالصورة · RAFEF Bird ID</h1>
+      <p class="page-banner-lead">
+        التقط صورة طائر بكاميرا هاتفك أو ارفعها من جهازك ليحلّلها الذكاء الاصطناعي فوراً، ويعرض النوع الأرجح والاحتمالات البديلة مع ربط مباشر بدليل الـ 76 نوعاً وأصوات Xeno-canto الموثّقة.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="id-studio-shell">
+        <!-- Upload / Capture Zone -->
+        <section class="id-upload-card" id="idUploadCard" aria-label="رفع أو تصوير طائر">
+          <div class="id-dropzone" id="idDropzone">
+            <div id="idEmptyPrompt">
+              <div class="id-camera-badge" aria-hidden="true">📷</div>
+              <h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--brand-forest);margin:0.4rem 0 0.3rem;">صوّر الطائر أو ارفع صورته هنا</h2>
+              <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 1.15rem;">
+                يدعم صور JPG وPNG وWEBP · يتم ضغط الصورة تلقائياً لتسريع التحليل على الهاتف
+              </p>
+              <div class="id-upload-actions">
+                <label class="btn btn-primary" style="cursor:pointer;">
+                  <span>📷 التقط صورة بالكاميرا</span>
+                  <input type="file" id="idCameraInput" accept="image/*" capture="environment" hidden>
+                </label>
+                <label class="btn btn-outline" style="cursor:pointer;">
+                  <span>🖼️ اختر من المعرض</span>
+                  <input type="file" id="idFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+                </label>
+              </div>
+            </div>
+
+            <div id="idPreviewWrap" style="display:none;">
+              <img id="idPreviewImg" src="" alt="معاينة صورة الطائر" class="id-preview-img">
+              <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin-top:0.85rem;">
+                <button type="button" class="btn btn-primary" id="idAnalyzeBtn">✨ تعرّف على الطائر الآن</button>
+                <button type="button" class="btn btn-outline btn-sm" id="idResetBtn">تغيير الصورة</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Local Context -->
+          <div class="id-context-bar">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.45rem;">بيئة الرصد (اختياري — ترفع دقة التحديد):</div>
+            <div class="audio-clip-pills" id="idHabitatPills" style="margin-bottom:0.65rem;">
+              <button type="button" class="audio-clip-pill" data-hab="خور ساحلي">خور ساحلي</button>
+              <button type="button" class="audio-clip-pill" data-hab="أشجار القرم">أشجار القرم</button>
+              <button type="button" class="audio-clip-pill" data-hab="شاطئ رملي أو صخري">شاطئ رملي / صخري</button>
+              <button type="button" class="audio-clip-pill" data-hab="سد أو بركة مياه عذبة">سد / بركة عذبة</button>
+              <button type="button" class="audio-clip-pill" data-hab="مزرعة أو سهل مفتوح">مزرعة / سهل</button>
+            </div>
+            <input type="text" id="idNotesInput" class="id-notes-input" placeholder="ملاحظة اختيارية (مثلاً: كان يغوص في الماء، أو يطير في سرب فوق الشاطئ)...">
+          </div>
+        </section>
+
+        <!-- Loading State -->
+        <section id="idLoadingCard" class="id-result-card" style="display:none;text-align:center;padding:2.4rem 1.25rem;">
+          <div class="id-spinner" aria-hidden="true"></div>
+          <h3 style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin:0.85rem 0 0.3rem;">جارٍ تحليل المنقار والريش والعلامات التشخيصية...</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;">يتم مطابقة الصورة مع قاعدة بيانات رَفيف دِبّا (76 نوعاً) والمراجع العلمية</p>
+        </section>
+
+        <!-- Result Card -->
+        <section id="idResultMount" style="display:none;"></section>
+
+        <!-- Personal Visual History on Device -->
+        <section id="idHistorySection" style="display:none;margin-top:2rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+            <div>
+              <span class="eyebrow">سجلك البصري على هذا الجهاز</span>
+              <h2 style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin:0;">آخر الطيور التي تعرّفت عليها</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="idClearHistoryBtn">مسح السجل</button>
+          </div>
+          <div class="id-history-grid" id="idHistoryGrid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="rafefFooterMount"></div>
+
+  <script src="data.js?v=20261224v"></script>
+  <script src="data/platform-data.js?v=20261224v"></script>
+  <script src="data/bird-audio-clips.js?v=20261224v"></script>
+  <script src="shared.js?v=20261224v"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const API_URL = 'https://dibba-birds-website.vercel.app/api/identify-image';
+      const HIST_KEY = 'rafef_bird_id_history_v1';
+      const esc = (s) => (window.RafefUI ? window.RafefUI.escapeHtml(s) : String(s ?? ''));
+
+      const dropzone = document.getElementById('idDropzone');
+      const emptyPrompt = document.getElementById('idEmptyPrompt');
+      const previewWrap = document.getElementById('idPreviewWrap');
+      const previewImg = document.getElementById('idPreviewImg');
+      const cameraInput = document.getElementById('idCameraInput');
+      const fileInput = document.getElementById('idFileInput');
+      const analyzeBtn = document.getElementById('idAnalyzeBtn');
+      const resetBtn = document.getElementById('idResetBtn');
+      const habitatPills = document.getElementById('idHabitatPills');
+      const notesInput = document.getElementById('idNotesInput');
+      const loadingCard = document.getElementById('idLoadingCard');
+      const resultMount = document.getElementById('idResultMount');
+      const historySection = document.getElementById('idHistorySection');
+      const historyGrid = document.getElementById('idHistoryGrid');
+      const clearHistoryBtn = document.getElementById('idClearHistoryBtn');
+
+      let currentImage = null; // { base64, mimeType, dataUrl, thumbUrl }
+      let selectedHabitat = '';
+
+      /* Smart client-side compression so even 12MB phone camera photos upload in < 1s */
+      function prepareImage(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('تعذر قراءة الملف.'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('ملف الصورة غير صالح.'));
+            img.onload = () => {
+              const MAX_DIM = 1280;
+              let w = img.width;
+              let h = img.height;
+              if (w > MAX_DIM || h > MAX_DIM) {
+                const ratio = Math.min(MAX_DIM / w, MAX_DIM / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+              const base64 = dataUrl.split(',')[1] || '';
+
+              // Tiny thumbnail for localStorage history
+              const tCanvas = document.createElement('canvas');
+              const tw = 160;
+              const th = Math.round((h / w) * tw);
+              tCanvas.width = tw;
+              tCanvas.height = th;
+              tCanvas.getContext('2d').drawImage(img, 0, 0, tw, th);
+              const thumbUrl = tCanvas.toDataURL('image/jpeg', 0.65);
+
+              resolve({ base64, mimeType: 'image/jpeg', dataUrl, thumbUrl });
+            };
+            img.src = String(reader.result || '');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleFile(file) {
+        if (!file) return;
+        try {
+          currentImage = await prepareImage(file);
+          previewImg.src = currentImage.dataUrl;
+          emptyPrompt.style.display = 'none';
+          previewWrap.style.display = 'block';
+          resultMount.style.display = 'none';
+          resultMount.innerHTML = '';
+        } catch (err) {
+          alert(err.message || 'يرجى اختيار صورة صالحة (JPG / PNG / WEBP).');
+        }
+      }
+
+      cameraInput.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+      fileInput.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        handleFile(e.dataTransfer?.files?.[0]);
+      });
+
+      habitatPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-hab]');
+        if (!btn) return;
+        const already = btn.classList.contains('active');
+        habitatPills.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        if (already) {
+          selectedHabitat = '';
+        } else {
+          btn.classList.add('active');
+          selectedHabitat = btn.dataset.hab;
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        currentImage = null;
+        cameraInput.value = '';
+        fileInput.value = '';
+        previewImg.src = '';
+        previewWrap.style.display = 'none';
+        emptyPrompt.style.display = 'block';
+        resultMount.style.display = 'none';
+        resultMount.innerHTML = '';
+      });
+
+      function saveHistoryEntry(entry) {
+        try {
+          const prev = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+          const list = Array.isArray(prev) ? prev : [];
+          list.unshift(entry);
+          localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, 12)));
+        } catch {}
+        renderHistory();
+      }
+
+      function renderHistory() {
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch {}
+        if (!Array.isArray(list) || !list.length) {
+          historySection.style.display = 'none';
+          return;
+        }
+        historySection.style.display = 'block';
+        historyGrid.innerHTML = list.map((h) => `
+          <div class="id-history-card">
+            ${h.thumbUrl ? `<img src="${h.thumbUrl}" alt="${esc(h.nameAr)}">` : ''}
+            <div class="id-history-body">
+              <div style="font-weight:700;font-size:0.88rem;color:var(--brand-forest);">${esc(h.nameAr)}</div>
+              <div style="font-family:var(--font-latin);font-style:italic;font-size:0.74rem;color:var(--ink-muted);" dir="ltr">${esc(h.scientific || '')}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.35rem;font-size:0.74rem;">
+                <span style="color:var(--brand-teal);font-weight:600;">${h.confidencePercent ? h.confidencePercent + '%' : ''}</span>
+                ${h.dibbaId ? `<a href="species.html?id=${encodeURIComponent(h.dibbaId)}" style="color:var(--brand-kingfisher);font-weight:700;">بطاقة دبا ↗</a>` : `<span style="color:var(--ink-muted);">${esc(h.date || '')}</span>`}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      clearHistoryBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(HIST_KEY); } catch {}
+        renderHistory();
+      });
+
+      function renderResult(data) {
+        const r = data.result || {};
+        const local = data.localDatabaseStatus || {};
+
+        if (!r.canIdentify) {
+          resultMount.innerHTML = `
+            <article class="id-result-card">
+              <span class="editorial-card-tag">تعذّر الجزم بالنوع</span>
+              <h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--brand-forest);margin:0.5rem 0;">لم نتمكّن من تحديد الطائر بدقة من هذه الصورة</h2>
+              <p style="line-height:1.8;color:var(--ink-secondary);">${esc(r.photoQualityNote || 'يرجى التقاط صورة أوضح أو أقرب بحيث يظهر المنقار والرأس ونمط الريش بشكل واضح.')}</p>
+              <button type="button" class="btn btn-primary btn-sm" id="idTryAgainBtn">جرّب صورة أخرى</button>
+            </article>
+          `;
+          resultMount.style.display = 'block';
+          document.getElementById('idTryAgainBtn')?.addEventListener('click', () => resetBtn.click());
+          return;
+        }
+
+        const pct = Math.max(0, Math.min(99, Number(r.confidencePercent || 0)));
+        const dibbaBird = local.recordedInDibba && typeof GUIDE_BIRDS !== 'undefined'
+          ? GUIDE_BIRDS.find((b) => b.id === local.id)
+          : null;
+        const clips = dibbaBird && window.BIRD_AUDIO_CLIPS && window.BIRD_AUDIO_CLIPS[dibbaBird.id]
+          ? window.BIRD_AUDIO_CLIPS[dibbaBird.id]
+          : (dibbaBird && dibbaBird.audio ? [{ labelAr: 'نداء عادي', contextAr: '', src: dibbaBird.audio, credit: dibbaBird.audioCredit || '' }] : []);
+
+        const diagList = Array.isArray(r.diagnosticBreakdown) && r.diagnosticBreakdown.length
+          ? r.diagnosticBreakdown
+          : (Array.isArray(r.diagnosticMarks) ? r.diagnosticMarks.map((m, i) => ({ partAr: `علامة تشخيصية ${i + 1}`, observationAr: m })) : []);
+
+        const alts = Array.isArray(r.alternatives) ? r.alternatives.filter((a) => a && (a.nameAr || a.scientific)) : [];
+
+        resultMount.innerHTML = `
+          <article class="id-result-card">
+            <div class="id-result-top">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;margin-bottom:0.45rem;">
+                  <span class="editorial-card-tag">النوع الأرجح</span>
+                  ${r.plumageStage ? `<span class="habitat-pill">${esc(r.plumageStage)}</span>` : ''}
+                  ${local.recordedInDibba ? `<span class="id-dibba-badge">✓ موثّق في دبا (#${local.number})</span>` : `<span class="habitat-pill">غير مدرج ضمن الـ 76 نوعاً الحالية</span>`}
+                </div>
+                <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.05rem);color:var(--brand-forest);margin:0;">${esc(r.nameAr || 'طائر')}</h2>
+                <div style="font-size:0.92rem;color:var(--ink-secondary);margin-top:0.2rem;">
+                  <span>${esc(r.nameEn || '')}</span>
+                  ${r.scientific ? ` · <em style="font-family:var(--font-latin);font-style:italic;" dir="ltr">${esc(r.scientific)}</em>` : ''}
+                </div>
+                <div style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.25rem;">
+                  ${r.order ? `الرتبة: ${esc(r.order)} · ` : ''}${r.family ? `الفصيلة: ${esc(r.family)}` : ''}
+                </div>
+              </div>
+
+              <div class="id-confidence-box">
+                <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.35rem;">
+                  <span>درجة الثقة البصرية</span>
+                  <span>${pct ? `${pct}% · ` : ''}${esc(r.confidence || '')}</span>
+                </div>
+                <div class="quiz-progress-track" style="margin:0;">
+                  <div class="quiz-progress-fill" style="width:${pct || 75}%;"></div>
+                </div>
+              </div>
+            </div>
+
+            ${r.quickSummary ? `<p style="line-height:1.85;color:var(--ink-primary);margin:1rem 0 1.25rem;font-size:0.96rem;">${esc(r.quickSummary)}</p>` : ''}
+
+            <!-- Visual Comparison: User Photo vs Dibba Reference Photo -->
+            <div class="id-compare-photos">
+              <figure class="id-photo-box">
+                <img src="${currentImage.dataUrl}" alt="صورتك المرفوعة">
+                <figcaption>صورتك المرفوعة</figcaption>
+              </figure>
+              ${dibbaBird ? `
+                <figure class="id-photo-box">
+                  <img src="${esc(dibbaBird.photo)}" alt="${esc(dibbaBird.nameAr)} — مرجع رَفيف دِبّا">
+                  <figcaption>صورة مرجعية من دليل رَفيف دِبّا (#${dibbaBird.number})</figcaption>
+                </figure>
+              ` : ''}
+            </div>
+
+            <!-- Dibba Local Status + Live Audio Verification -->
+            ${dibbaBird ? `
+              <div class="id-dibba-panel">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;margin-bottom:0.75rem;">
+                  <div>
+                    <strong style="color:var(--brand-forest);font-size:0.95rem;">✓ هذا الطائر موثّق في ولاية دبا</strong>
+                    <div style="font-size:0.82rem;color:var(--ink-secondary);margin-top:0.15rem;">
+                      حالة التواجد: ${esc(dibbaBird.residency)} · الحفظ: ${esc(dibbaBird.iucnLabel)} (${esc(dibbaBird.iucnCode)})
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <a href="species.html?id=${encodeURIComponent(dibbaBird.id)}" class="btn btn-primary btn-sm">بطاقة الطائر الكاملة ←</a>
+                    <a href="comparisons.html?a=${encodeURIComponent(dibbaBird.id)}" class="btn btn-outline btn-sm">قارنه بنوع آخر</a>
+                  </div>
+                </div>
+
+                ${clips.length ? `
+                  <div style="padding-top:0.75rem;border-top:1px solid var(--border-hairline);">
+                    <div style="font-size:0.82rem;font-weight:700;color:var(--brand-forest);margin-bottom:0.45rem;">🔊 استمع لصوته للتأكد الميداني (${clips.length} تسجيلات):</div>
+                    <div class="audio-clip-pills" id="idAudioPills">
+                      ${clips.map((c, i) => `<button type="button" class="audio-clip-pill${i === 0 ? ' active' : ''}" data-clip-idx="${i}">${esc(c.labelAr)}</button>`).join('')}
+                    </div>
+                    <audio id="idAudioPlayer" controls preload="none" src="${esc(clips[0].src)}" style="width:100%;height:38px;"></audio>
+                    <div id="idAudioCredit" style="font-size:0.74rem;color:var(--ink-muted);margin-top:0.35rem;">${esc(clips[0].credit || '')}</div>
+                  </div>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="science-notice" style="margin-top:1rem;">
+                ${esc(local.note || '')} يمكنك طرح سؤال تفصيلي عنه في <a href="rafef-ai.html?q=${encodeURIComponent('أخبرني بالتفصيل عن ' + (r.nameAr || '') + ' (' + (r.scientific || '') + ') وهل يمكن مشاهدته في سلطنة عُمان؟')}" style="color:var(--brand-teal);font-weight:700;text-decoration:underline;">رَفيف AI ↗</a>.
+              </div>
+            `}
+
+            <!-- Diagnostic Anatomy Breakdown -->
+            ${diagList.length ? `
+              <div style="margin-top:1.35rem;">
+                <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--brand-forest);margin-bottom:0.65rem;">العلامات التشخيصية التي رُصدت في الصورة</h3>
+                <div class="science-mini-grid">
+                  ${diagList.map((d) => `
+                    <div class="science-mini-cell">
+                      <span>${esc(d.partAr)}</span>
+                      <strong style="font-weight:500;color:var(--ink-primary);line-height:1.6;">${esc(d.observationAr)}</strong>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${r.distinctionNotes ? `
+              <div class="field-tip-callout" style="margin-top:1.15rem;">
+                <strong>نصيحة التمييز عن الأنواع المشابهة:</strong> ${esc(r.distinctionNotes)}
+              </div>
+            ` : ''}
+
+            <!-- Alternative Candidates (Picture Bird style) -->
+            ${alts.length ? `
+              <div style="margin-top:1.45rem;">
+                <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--brand-forest);margin-bottom:0.65rem;">احتمالات بديلة مشابهة</h3>
+                <div class="id-alts-list">
+                  ${alts.map((alt) => `
+                    <div class="id-alt-item">
+                      ${alt.dibbaMatch ? `<img src="${esc(alt.dibbaMatch.photo)}" alt="${esc(alt.nameAr)}" class="id-alt-thumb">` : ''}
+                      <div style="flex:1;min-width:180px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                          <strong style="color:var(--brand-forest);font-size:0.92rem;">${esc(alt.nameAr)} <em style="font-family:var(--font-latin);font-style:italic;font-weight:400;font-size:0.8rem;color:var(--ink-muted);" dir="ltr">(${esc(alt.scientific || '')})</em></strong>
+                          ${alt.confidencePercent ? `<span style="font-size:0.78rem;font-weight:700;color:var(--brand-teal);">${alt.confidencePercent}%</span>` : ''}
+                        </div>
+                        ${alt.whyDiffers ? `<p style="font-size:0.82rem;color:var(--ink-secondary);margin:0.25rem 0 0;line-height:1.6;">${esc(alt.whyDiffers)}</p>` : ''}
+                        ${alt.dibbaMatch ? `<a href="species.html?id=${encodeURIComponent(alt.dibbaMatch.id)}" style="font-size:0.78rem;font-weight:700;color:var(--brand-teal);display:inline-block;margin-top:0.3rem;">عرض في دليل دبا (#${alt.dibbaMatch.number}) ←</a>` : ''}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="science-notice" style="margin-top:1.35rem;margin-bottom:0;font-size:0.82rem;">
+              ${esc(data.disclaimer || '')}
+            </div>
+          </article>
+        `;
+
+        resultMount.style.display = 'block';
+        resultMount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Wire audio switcher pills if matched in Dibba
+        const pillsWrap = document.getElementById('idAudioPills');
+        const playerEl = document.getElementById('idAudioPlayer');
+        const credEl = document.getElementById('idAudioCredit');
+        if (pillsWrap && playerEl) {
+          pillsWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-clip-idx]');
+            if (!btn) return;
+            const c = clips[Number(btn.dataset.clipIdx)];
+            if (!c) return;
+            pillsWrap.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+            playerEl.pause();
+            playerEl.src = c.src;
+            playerEl.load();
+            playerEl.play().catch(() => {});
+            if (credEl) credEl.textContent = c.credit || '';
+          });
+        }
+
+        // Save to local device visual history
+        saveHistoryEntry({
+          nameAr: r.nameAr || 'طائر',
+          scientific: r.scientific || '',
+          confidencePercent: pct,
+          dibbaId: dibbaBird ? dibbaBird.id : '',
+          thumbUrl: currentImage.thumbUrl,
+          date: new Intl.DateTimeFormat('ar-OM', { month: 'short', day: 'numeric' }).format(new Date())
+        });
+      }
+
+      analyzeBtn.addEventListener('click', async () => {
+        if (!currentImage) return;
+        analyzeBtn.disabled = true;
+        loadingCard.style.display = 'block';
+        resultMount.style.display = 'none';
+        try {
+          const resp = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              imageBase64: currentImage.base64,
+              mimeType: currentImage.mimeType,
+              habitat: selectedHabitat,
+              notes: notesInput.value.trim()
+            })
+          });
+          const data = await resp.json();
+          loadingCard.style.display = 'none';
+          if (!resp.ok || data.error) {
+            resultMount.innerHTML = `<div class="id-result-card"><strong style="color:#B42318;">تعذر التحليل:</strong> ${esc(data.error || 'حدث خطأ مؤقت، يرجى المحاولة مجدداً.')}</div>`;
+            resultMount.style.display = 'block';
+          } else if (data.status === 'identified') {
+            renderResult(data);
+          } else {
+            resultMount.innerHTML = `<div class="id-result-card"><strong>${esc(data.title || 'تنبيه')}</strong><p>${esc(data.message || '')}</p></div>`;
+            resultMount.style.display = 'block';
+          }
+        } catch {
+          loadingCard.style.display = 'none';
+          resultMount.innerHTML = `<div class="id-result-card"><strong style="color:#B42318;">تعذر الاتصال بالخادم حالياً.</strong> يرجى التحقق من الإنترنت والمحاولة مرة أخرى.</div>`;
+          resultMount.style.display = 'block';
+        } finally {
+          analyzeBtn.disabled = false;
+        }
+      });
+
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
