@@ -5823,3 +5823,11 @@ select option {
   color: #F2C96B !important;
   border: 1px solid rgba(242, 201, 107, 0.34) !important;
 }
+
+/* Pure-White Transparent RAFEF Logo in Shared Inner Header */
+.rafef-header-white-logo {
+  height: 46px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.22));
+}
