@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>بطاقة النوع العلمية | رَفيف دِبّا — RAFEF DIBBA</title>
-  <meta name="description" content="الصفحة العلمية المستقلة للنوع ضمن موسوعة الطيور في منصة رَفيف دِبّا | RAFEF DIBBA.">
+  <title>بطاقة النوع العلمية | منصة رفيف — RAFEF</title>
+  <meta name="description" content="الصفحة العلمية المستقلة للنوع ضمن موسوعة الطيور في منصة رفيف | RAFEF.">
   <meta name="theme-color" content="#0B3A2E">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="رَفيف دِبّا">
+  <meta name="apple-mobile-web-app-title" content="منصة رفيف">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@
         licenseUrl: bird.audioLicenseUrl || ''
       }] : []);
 
-      document.title = `${bird.nameAr} (${bird.scientific}) | رَفيف دِبّا — RAFEF DIBBA`;
+      document.title = `${bird.nameAr} (${bird.scientific}) | منصة رفيف — RAFEF`;
       document.getElementById('spCrumb').textContent = `#${bird.number} · ${bird.nameAr}`;
       document.getElementById('spTitle').textContent = `${bird.nameAr}`;
       document.getElementById('spSubtitle').innerHTML = `<span>${esc(bird.nameEn)}</span> · <em style="font-family:var(--font-latin);font-style:italic;">${esc(bird.scientific)}</em>${bird.altNames ? ` · أسماء بديلة: ${esc(bird.altNames)}` : ''}`;

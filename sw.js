@@ -1,8 +1,8 @@
 /**
- * رَفيف دِبّا | RAFEF DIBBA — Lightweight Network-First Service Worker
+ * منصة رفيف | RAFEF — Lightweight Network-First Service Worker
  * Enables native "Add to Home Screen / Install App" on Android & keeps updates fresh.
  */
-const CACHE_NAME = 'rafef-dibba-shell-v2';
+const CACHE_NAME = 'rafef-v20261228-logo';
 const SHELL_ASSETS = [
   './manifest.webmanifest',
   './assets/brand/rafef-dibba-emblem.png',
