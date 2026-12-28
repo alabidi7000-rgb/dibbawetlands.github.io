@@ -649,3 +649,73 @@
 }
 
 
+
+
+/* ========================================================================
+   RAFEF AI — OCEANIC GLASSMORPHISM OVERRIDE (matches index.html)
+   ======================================================================== */
+.ai-chat-panel,
+.ai-chat-messages,
+.ai-messages,
+.ai-welcome,
+.ai-empty-state,
+.ai-composer,
+.ai-composer-form,
+.ai-attach-preview,
+.ai-citations {
+  background: rgba(255, 255, 255, 0.075) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(14px);
+}
+.ai-messages,
+.ai-chat-messages {
+  background: rgba(5, 34, 37, 0.35) !important;
+}
+.ai-composer {
+  background: rgba(5, 34, 37, 0.55) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+.ai-composer textarea,
+.ai-composer input[type="text"],
+#aiInput {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+.ai-composer textarea::placeholder,
+#aiInput::placeholder {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+.ai-tool-btn,
+.ai-attach-btn,
+.ai-mic-btn,
+.ai-composer-tools button,
+.ai-composer-tools label {
+  background: rgba(255, 255, 255, 0.11) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+.ai-tool-btn:hover,
+.ai-attach-btn:hover,
+.ai-mic-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+.ai-msg-bubble,
+.ai-msg--assistant .ai-msg-bubble,
+.ai-bubble-assistant {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+.ai-msg--user .ai-msg-bubble,
+.ai-bubble-user {
+  background: #E88B2B !important;
+  color: #FFFFFF !important;
+  border-color: #E88B2B !important;
+}
+.ai-send-btn,
+#aiSendBtn {
+  background: #E88B2B !important;
+  color: #FFFFFF !important;
+}

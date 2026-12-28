@@ -5927,3 +5927,85 @@ main a:not(.btn):not(.nav-link):not(.filter-pill):not(.group-tab):not(.bird-card
   border-color: rgba(255, 255, 255, 0.18) !important;
   color: #FFFFFF !important;
 }
+
+/* ========================================================================
+   COMPLETE OCEANIC GLASS FIX FOR IDENTIFY, QUIZ, AND RAFEF-AI PAGES
+   Eliminates all remaining light-surface boxes so 100% of pages match
+   ======================================================================== */
+/* 1. Identify (كاشف رَفيف) */
+.id-mode-tabs,
+.id-dropzone,
+.id-upload-card,
+.id-audio-preview-box,
+.id-result-card,
+.id-result-top,
+.id-confidence-box,
+.id-dibba-panel,
+.id-alt-item,
+.id-history-card,
+.id-photo-box,
+.id-context-bar {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+}
+.id-mode-tab {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.80) !important;
+  border: 1px solid transparent !important;
+}
+.id-mode-tab.active {
+  background: var(--portal-accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--portal-accent) !important;
+}
+.id-camera-badge {
+  background: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22) !important;
+}
+.id-camera-badge svg,
+.id-camera-badge * {
+  color: #093530 !important;
+}
+.id-upload-actions .btn-light,
+.id-upload-actions .btn-outline,
+.id-upload-actions label.btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+.id-upload-actions .btn-light *,
+.id-upload-actions .btn-outline * {
+  color: #FFFFFF !important;
+}
+.id-upload-actions .btn-accent,
+.id-upload-actions .btn-primary {
+  background: var(--portal-accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--portal-accent) !important;
+}
+
+/* 2. Quiz (اختبر معرفتك) */
+.quiz-best-badge,
+.quiz-mode-btn,
+.quiz-choice-btn,
+.quiz-audio-stage,
+.quiz-feedback,
+.quiz-final-score {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+}
+.quiz-mode-btn:hover,
+.quiz-choice-btn:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+.quiz-mode-btn.active {
+  background: var(--portal-accent) !important;
+  border-color: var(--portal-accent) !important;
+  color: #FFFFFF !important;
+}
+.quiz-progress-track {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
