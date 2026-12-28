@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موسوعة الطيور (76 نوعاً) — منصة رفيف | RAFEF</title>
+  <meta name="description" content="منصة رفيف (RAFEF) — منصة علمية رقمية متخصصة في توثيق واستكشاف الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان.">
+  <meta name="theme-color" content="#0B3A2E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="منصة رفيف">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=20261225d">
+</head>
+<body data-page="home">
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHomeLink" aria-label="منصة رفيف — RAFEF">
+        <span class="brand-mark brand-mark-emblem" aria-hidden="true">
+          <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار منصة رفيف">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">منصة رفيف</span>
+          <span class="brand-sub-latin" dir="ltr"><span class="brand-sub-dot"></span>RAFEF<span class="brand-sub-dot"></span></span>
+        </span>
+      </a>
+
+      <nav class="main-nav main-nav-platform" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link active" id="navHome">الرئيسية</a>
+        <a href="#guide" class="nav-link" id="navGuide">موسوعة الطيور</a>
+        <a href="identify.html" class="nav-link" style="color:var(--brand-teal);font-weight:700;">كاشف رَفيف</a>
+        <a href="rafef-ai.html" class="nav-link" style="color:var(--brand-kingfisher);font-weight:700;">رَفيف AI</a>
+        <a href="quiz.html" class="nav-link">اختبر معرفتك</a>
+        <a href="comparisons.html" class="nav-link">المقارنات العلمية</a>
+        <a href="articles.html" class="nav-link">المقالات</a>
+        <a href="publications.html" class="nav-link">الإصدارات</a>
+        <a href="sounds.html" class="nav-link">الأصوات</a>
+        <a href="habitats.html" class="nav-link">الموائل</a>
+        <a href="map.html" class="nav-link">الخرائط</a>
+        <a href="observations.html" class="nav-cta" id="navContribute">الرصد والبيانات</a>
+      </nav>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الجوال">
+    <a href="index.html" class="active">الرئيسية</a>
+    <a href="#guide">موسوعة الطيور</a>
+    <a href="identify.html" style="color:var(--brand-teal);font-weight:700;">كاشف رَفيف — التعرّف بالصورة والصوت</a>
+    <a href="rafef-ai.html" style="color:var(--brand-kingfisher);font-weight:700;">رَفيف AI — المساعد الذكي</a>
+    <a href="quiz.html">اختبر معرفتك الميدانية</a>
+    <a href="comparisons.html">المقارنات العلمية</a>
+    <a href="articles.html">المقالات</a>
+    <a href="publications.html">الإصدارات والأدلة</a>
+    <a href="gallery.html">مكتبة الصور والرسومات</a>
+    <a href="sounds.html">مكتبة الأصوات</a>
+    <a href="habitats.html">الحياة الفطرية والموائل</a>
+    <a href="map.html">الخرائط ومواقع الرصد</a>
+    <a href="observations.html" class="btn btn-primary">الرصد والبيانات</a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="واجهة المنصة">
+      <div class="hero-media">
+        <img src="assets/dibba-coast-real.jpg" alt="صورة واقعية لساحل وخليج وجبال ولاية دبا بمحافظة مسندم — سلطنة عُمان">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="container hero-grid">
+          <div>
+            <p class="hero-kicker">RAFEF · منصة علمية رقمية لتوثيق الطيور والحياة الفطرية الساحلية في ولاية دبا</p>
+            <h1 class="hero-title">منصة رفيف — موسوعة الطيور والأراضي الرطبة الساحلية</h1>
+            <p class="hero-subtitle">
+              مساحة علمية متجددة تجمع الرصد الميداني والموسوعة العلمية واللوحات التوضيحية والأصوات الموثّقة، وتضم حالياً <strong>76 نوعاً موثقاً عبر 5 مجموعات كاملة: البلشونات، الطيور المائية الكبيرة والداخلية، الخواضات، والطيور البحرية (الأنواع 1–76)</strong>.
+            </p>
+            <div class="hero-actions">
+              <a href="#guide" class="btn btn-light" id="heroExploreBtn">
+                <span>استكشف موسوعة الطيور (76)</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>
+                </svg>
+              </a>
+              <a href="identify.html" class="btn btn-accent">
+                <span class="id-btn-label">
+                  <svg class="rafef-lens-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12.5" cy="12.5" r="8.8" stroke="currentColor" stroke-width="2.1"/>
+                    <path d="M19.1 19.1L24.5 24.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+                    <path d="M8.8 11L5.4 11.9L8.9 12.6C8.8 14.3 10 15.9 12.1 16.4C14.2 16.9 16.1 16.1 17.4 15L19.4 16.4L18.4 13.9C18 13.1 17.2 12.4 16.1 12C14.6 11.4 13.6 10.8 12.7 9.8C11.8 8.8 10 8.9 9.1 10C8.9 10.3 8.8 10.6 8.8 11Z" fill="currentColor"/>
+                    <circle cx="10.4" cy="10.7" r="0.7" fill="#0B3A2E"/>
+                  </svg>
+                  <span>كاشف رَفيف (صورة وصوت)</span>
+                </span>
+              </a>
+              <a href="rafef-ai.html" class="btn btn-ghost-light">اسأل رَفيف AI</a>
+            </div>
+          </div>
+
+          <aside class="hero-authority" aria-label="الهوية الرسمية والإشراف">
+            <div class="hero-brand-seal">
+              <img src="assets/brand/rafef-dibba-emblem.png" alt="الشعار الرسمي لمنصة رفيف">
+            </div>
+            <span class="hero-authority-label">الهوية الرسمية · ولاية دبا</span>
+            <strong>منصة رفيف | RAFEF</strong>
+            <div class="ea-logo-plate ea-logo-plate--hero">
+              <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان">
+            </div>
+            <span>إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Stats Strip -->
+    <div class="scope-strip">
+      <div class="container scope-grid">
+        <div class="scope-item">
+          <span class="scope-label">الأنواع المدرجة حالياً</span>
+          <span class="scope-value" id="statSpeciesCount">76 نوعاً موثقاً</span>
+        </div>
+        <div class="scope-item">
+          <span class="scope-label">لوحات التعرف العلمية</span>
+          <span class="scope-value" id="statPlatesCount">قيد التحديث العلمي</span>
+        </div>
+        <div class="scope-item">
+          <span class="scope-label">التسجيلات الصوتية المفعّلة</span>
+          <span class="scope-value" id="statAudioCount">299 تسجيلاً (MP3)</span>
+        </div>
+        <div class="scope-item">
+          <span class="scope-label">الأنواع قريبة/معرضة للخطر</span>
+          <span class="scope-value" id="statThreatCount">8 أنواع (NT / VU)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Platform Gateway Strip -->
+    <section class="gateway-section" aria-label="بوابات منصة رفيف">
+      <div class="container">
+        <span class="eyebrow">استكشف أقسام المنصة</span>
+        <h2 class="section-title">مساحة علمية متكاملة للطيور والحياة الفطرية في دبا</h2>
+        <div class="gateway-grid">
+          <a href="#guide" class="gateway-card">
+            <span class="gateway-kicker">01 · الموسوعة</span>
+            <h3 class="gateway-title">موسوعة الطيور</h3>
+            <p class="gateway-desc">76 نوعاً موثقاً بصفحات مستقلة، وصور واقعية، وبطاقات علمية وتفاصيل غذاء تفاعلية.</p>
+            <span class="gateway-link">تصفّح الموسوعة ←</span>
+          </a>
+          <a href="rafef-ai.html" class="gateway-card">
+            <span class="gateway-kicker">02 · الذكاء الاصطناعي</span>
+            <h3 class="gateway-title">رَفيف AI</h3>
+            <p class="gateway-desc">مساعد علمي ذكي متصل بالـ 76 نوعاً ويدعم تحليل صور الطيور والذاكرة التلقائية.</p>
+            <span class="gateway-link">اسأل رَفيف AI ←</span>
+          </a>
+          <a href="quiz.html" class="gateway-card">
+            <span class="gateway-kicker">03 · تفاعلي</span>
+            <h3 class="gateway-title">اختبر معرفتك الميدانية</h3>
+            <p class="gateway-desc">تحدّي تعرّف ممتع بالصور الحقيقية والأصوات الموثّقة لجميع طيور دبا مع نصائح التمييز.</p>
+            <span class="gateway-link">ابدأ التحدّي ←</span>
+          </a>
+          <a href="comparisons.html" class="gateway-card">
+            <span class="gateway-kicker">04 · التمييز الميداني</span>
+            <h3 class="gateway-title">المقارنات العلمية</h3>
+            <p class="gateway-desc">12 مقارنة علمية معتمدة بين الأنواع المتشابهة عبر المجموعات الخمس مع أداة مقارنة حرة.</p>
+            <span class="gateway-link">افتح المقارنات ←</span>
+          </a>
+          <a href="articles.html" class="gateway-card">
+            <span class="gateway-kicker">05 · المعرفة</span>
+            <h3 class="gateway-title">المقالات العلمية</h3>
+            <p class="gateway-desc">6 مقالات علمية موثّقة حول مناقير الطيور والمدّ والجزر والقرم وهجرة الطيور عبر عُمان.</p>
+            <span class="gateway-link">اقرأ المقالات ←</span>
+          </a>
+          <a href="sounds.html" class="gateway-card">
+            <span class="gateway-kicker">06 · الأرشيف الصوتي</span>
+            <h3 class="gateway-title">مكتبة الأصوات</h3>
+            <p class="gateway-desc">299 تسجيلاً صوتياً موثّقاً من Xeno-canto مصنّفة حسب السلوك (نداء، طيران، إنذار، تزاوج).</p>
+            <span class="gateway-link">استمع للأصوات ←</span>
+          </a>
+          <a href="habitats.html" class="gateway-card">
+            <span class="gateway-kicker">07 · البيئة</span>
+            <h3 class="gateway-title">الحياة الفطرية والموائل</h3>
+            <p class="gateway-desc">الأخوار وأشجار القرم والمسطحات المدّية والسدود والسواحل الصخرية في ولاية دبا.</p>
+            <span class="gateway-link">استكشف الموائل ←</span>
+          </a>
+          <a href="observations.html" class="gateway-card">
+            <span class="gateway-kicker">08 · الرصد والمكتبة</span>
+            <h3 class="gateway-title">الرصد والإصدارات والخرائط</h3>
+            <p class="gateway-desc">تدوين المشاهدات المحلية وتصدير CSV واستعراض مكتبة الإصدارات وخرائط دبا.</p>
+            <span class="gateway-link">صفحة الرصد ←</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Monthly Birding Spotlight -->
+    <section class="spotlight-section" id="monthlySpotlight" aria-label="ماذا أشاهد في دبا هذا الشهر؟">
+      <div class="container">
+        <div class="spotlight-header">
+          <div>
+            <span class="eyebrow">تقويم الرصد الميداني الحي</span>
+            <h2 class="section-title" style="margin-bottom:0.25rem;">ماذا أشاهد في دبا هذا الشهر؟</h2>
+            <p class="spotlight-sub" id="spotlightSummary">اختر أي شهر لاستعراض الطيور ذات السجلات الميدانية الموثّقة في ولاية دبا.</p>
+          </div>
+          <a href="#seasonality" class="btn btn-outline btn-sm">مصفوفة السنة الكاملة ←</a>
+        </div>
+        <div class="spotlight-months" id="spotlightMonths" role="tablist" aria-label="اختر الشهر"></div>
+        <div class="spotlight-grid" id="spotlightGrid"></div>
+      </div>
+    </section>
+
+    <!-- Latest Scientific Articles Strip -->
+    <section class="section" style="padding-top:2.25rem;padding-bottom:1.5rem;" aria-label="أحدث المقالات العلمية">
+      <div class="container">
+        <div class="spotlight-header" style="margin-bottom:1.2rem;">
+          <div>
+            <span class="eyebrow">القسم التحريري</span>
+            <h2 class="section-title" style="margin-bottom:0;">أحدث المقالات العلمية في منصة رفيف</h2>
+          </div>
+          <a href="articles.html" class="btn btn-outline btn-sm">جميع المقالات (6) ←</a>
+        </div>
+        <div class="cards-grid-3" id="homeArticlesGrid"></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div class="about-prose">
+            <span class="eyebrow">نبذة عن المشروع</span>
+            <h2 class="section-title">فهم التنوع الحيوي المحلي من خلال رصد علمي دقيق</h2>
+            <p>
+              يُعد مشروع توثيق التنوع الحيوي للطيور في الأراضي الرطبة الساحلية بولاية دبا أحد المشاريع البيئية والعلمية التي تهدف إلى رصد وتوثيق التنوع الحيوي للطيور في البيئات الساحلية والأراضي الرطبة بالولاية، من خلال تنفيذ أعمال الرصد الميداني، وتسجيل الأنواع المشاهدة وأعدادها، ومتابعة أنماط تواجدها وتغيراتها الموسمية.
+            </p>
+            <p>
+              ينطلق المشروع من أهمية ولاية دبا وما تضمه من بيئات ساحلية وخيران وموائل طبيعية تمثل مناطق مهمة للطيور المقيمة والمهاجرة والعابرة، حيث تسهم هذه البيئات في توفير الغذاء ومناطق الراحة والتوقف خلال رحلات الهجرة الموسمية.
+            </p>
+            <p>
+              تضم هذه النسخة الرقمية الكاملة من <strong>دليل طيور السواحل والأراضي الرطبة بولاية دبا</strong> جميع الـ <strong>76 نوعاً موثقاً (الأنواع 1 إلى 76)</strong> عبر <strong>5 مجموعات متكاملة</strong>: البلشونات، الطيور المائية الكبيرة، الطيور المائية الداخلية، الطيور الخواضة الساحلية، والطيور البحرية والنوارس والخراشن، مدعومةً بـ <strong>299 تسجيلاً صوتياً موثّقاً</strong> ومساعد علمي ذكي (رَفيف AI).
+            </p>
+          </div>
+
+          <aside class="methodology-box" aria-label="الأساس المنهجي للتوثيق">
+            <h3>التمييز العلمي في عرض البيانات</h3>
+            <p>
+              يعتمد الدليل على وضوح الأساس العلمي لكل سجل، بالفصل الصريح بين نوعين من معلومات التواجد خلال أشهر السنة:
+            </p>
+            <div class="basis-compare">
+              <div class="basis-row">
+                <span class="basis-tag basis-verified">سجل ميداني</span>
+                <p>شهور ثبُت فيها تسجيل النوع خلال أعمال الرصد الميداني في نطاق الدراسة، وتمثَّل باللون الأخضر البحري الداكن.</p>
+              </div>
+              <div class="basis-row">
+                <span class="basis-tag basis-expected">وجود متوقع</span>
+                <p>فترات تواجد محتملة مستندة إلى أنماط الهجرة الموسمية والإقليمية للنوع، وتمثَّل باللون الأخضر للمتابعة والاستدلال.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coastal Habitats Section -->
+    <section class="section section-linen" id="habitats">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">الموائل الطبيعية</span>
+          <h2 class="section-title">بيئات ساحلية تدعم الطيور الخواضة والمهاجرة</h2>
+          <p class="section-lead">
+            تمثل ولاية دبا نسيجاً متنوعاً من الموائل المتجاورة التي توفر الغذاء ومناطق الراحة والتوقف خلال رحلات الهجرة الموسمية.
+          </p>
+        </div>
+
+        <div class="habitats-layout reveal">
+          <div class="habitat-tabs" role="tablist" aria-label="أنواع الموائل الساحلية" id="habitatTabs">
+            <button type="button" class="habitat-tab active" role="tab" aria-selected="true" data-habitat="khor" id="tabKhor">
+              <span class="habitat-tab-title">الأخوار الساحلية الهادئة</span>
+              <span class="habitat-tab-sub">مياه ضحلة محمية لتغذية الطيور المائية والخواضة</span>
+            </button>
+            <button type="button" class="habitat-tab" role="tab" aria-selected="false" data-habitat="flats" id="tabFlats">
+              <span class="habitat-tab-title">المسطحات المدّية والرملية</span>
+              <span class="habitat-tab-sub">مناطق غذاء غنية تنكشف أثناء الجزر</span>
+            </button>
+            <button type="button" class="habitat-tab" role="tab" aria-selected="false" data-habitat="pools" id="tabPools">
+              <span class="habitat-tab-title">تجمعات المياه المعالجة والسدود</span>
+              <span class="habitat-tab-sub">مواقع توقف وتجمّع وتكاثر لبعض الأنواع</span>
+            </button>
+            <button type="button" class="habitat-tab" role="tab" aria-selected="false" data-habitat="rocky" id="tabRocky">
+              <span class="habitat-tab-title">الحواف الصخرية والجروف الساحلية</span>
+              <span class="habitat-tab-sub">بيئة غذائية غنية بالقشريات والرخويات</span>
+            </button>
+          </div>
+
+          <article class="habitat-panel" id="habitatPanel" role="tabpanel" aria-live="polite">
+            <div class="habitat-image-wrap">
+              <img id="habitatImg" src="assets/dibba-coast-real.jpg" alt="صورة واقعية لساحل وخليج ولاية دبا بمحافظة مسندم — سلطنة عُمان">
+            </div>
+            <div class="habitat-body">
+              <h3 id="habitatTitle">الأخوار الساحلية الهادئة</h3>
+              <p id="habitatDesc">
+                تشكّل الخيران بيئة مائية هادئة تتجدد مع حركة المد والجزر، وتوفر ملاذاً مناسباً لتغذية الطيور الخواضة والبلشونات والطيور المائية بعيداً عن التيارات القوية.
+              </p>
+              <div class="habitat-roles" id="habitatRoles">
+                <span class="role-chip">مناطق تغذية رئيسية</span>
+                <span class="role-chip">ملجأ أثناء المد</span>
+                <span class="role-chip">رصد الطيور الخواضة</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Field Guide Section -->
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">الجزء المدمج من الدليل الرسمي</span>
+            <h2 class="section-title">الطيور الموثقة في الدليل (76 نوعاً)</h2>
+            <p class="section-lead">
+              ابحث وتصفّح الصور الواقعية ولوحات التعرف العلمية متعددة الوضعيات، واستمع إلى التسجيلات الصوتية المتاحة مباشرة من كل بطاقة.
+            </p>
+          </div>
+          <div style="font-size: 0.9rem; color: var(--ink-muted); font-weight: 500;" id="guideCount"></div>
+        </div>
+
+        <div class="group-tabs reveal" id="groupTabs" role="tablist" aria-label="تصفية حسب المجموعة" hidden></div>
+
+        <div class="guide-controls reveal">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="birdSearch" class="search-input" placeholder="ابحث بالاسم العربي، المحلي، الإنجليزي، أو العلمي..." aria-label="البحث عن نوع طائر">
+          </div>
+
+          <div class="filter-groups">
+            <div class="filter-pills" role="group" aria-label="تصفية حسب حالة التواجد" id="statusFilters">
+              <button type="button" class="filter-pill active" data-status="all" id="filterAll">الكل</button>
+              <button type="button" class="filter-pill" data-status="resident" id="filterResident">مقيم</button>
+              <button type="button" class="filter-pill" data-status="winter" id="filterWinter">زائر شتوي</button>
+              <button type="button" class="filter-pill" data-status="passage" id="filterPassage">مهاجر عابر</button>
+            </div>
+
+            <select id="familyFilter" class="basis-select" aria-label="تصفية حسب الفصيلة العلمية">
+              <option value="all">جميع الفصائل</option>
+            </select>
+
+            <select id="iucnFilter" class="basis-select" aria-label="تصفية حسب حالة الحفظ">
+              <option value="all">جميع حالات الحفظ</option>
+              <option value="lc">أقل قلق (LC)</option>
+              <option value="nt">قريب من التهديد (NT)</option>
+              <option value="vu">معرض للخطر (VU)</option>
+            </select>
+
+            <button type="button" class="filter-pill audio-toggle-pill" id="audioOnlyBtn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              </svg>
+              <span>يضم صوتاً</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="birds-grid birds-grid-3" id="birdsGrid" aria-live="polite"></div>
+
+        <div class="load-more-wrap" id="loadMoreWrap">
+          <button type="button" class="btn btn-outline" id="loadMoreBtn">عرض باقي الأنواع</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal Presence Matrix Section -->
+    <section class="section section-linen" id="seasonality">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">التوزيع الزمني والهجرة</span>
+            <h2 class="section-title">مصفوفة التواجد الشهري لجميع الـ 76 نوعاً</h2>
+            <p class="section-lead">
+              انقر على أي نوع في الجدول لفتح بطاقته العلمية الكاملة وصورته ولوحة التعرف.
+            </p>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="تصفية المصفوفة" id="matrixFilters">
+            <button type="button" class="filter-pill active" data-matrix="all" id="matrixAll">الكل (76)</button>
+            <button type="button" class="filter-pill" data-matrix="resident" id="matrixResident">المقيم</button>
+            <button type="button" class="filter-pill" data-matrix="threatened" id="matrixThreatened">قريب/معرض للخطر</button>
+            <button type="button" class="filter-pill" data-matrix="audio" id="matrixAudio">يضم صوتاً</button>
+          </div>
+        </div>
+
+        <div class="matrix-legend reveal" aria-label="مفتاح المصفوفة">
+          <span class="legend-item"><span class="legend-swatch swatch-verified"></span> سجل ميداني</span>
+          <span class="legend-item"><span class="legend-swatch swatch-expected"></span> وجود متوقع</span>
+          <span class="legend-item"><span class="legend-swatch swatch-none"></span> غير محدد</span>
+        </div>
+
+        <div class="matrix-wrap reveal">
+          <table class="matrix-table" id="seasonMatrix">
+            <thead>
+              <tr>
+                <th scope="col" style="text-align: right; padding-inline: 1.1rem;">النوع</th>
+                <th scope="col">يناير</th>
+                <th scope="col">فبراير</th>
+                <th scope="col">مارس</th>
+                <th scope="col">أبريل</th>
+                <th scope="col">مايو</th>
+                <th scope="col">يونيو</th>
+                <th scope="col">يوليو</th>
+                <th scope="col">أغسطس</th>
+                <th scope="col">سبتمبر</th>
+                <th scope="col">أكتوبر</th>
+                <th scope="col">نوفمبر</th>
+                <th scope="col">ديسمبر</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monograph Publication Showcase -->
+    <section class="section" id="publication">
+      <div class="container">
+        <div class="publication-grid reveal">
+          <div class="book-real-cover" aria-label="غلاف دليل طيور السواحل والأراضي الرطبة بولاية دبا">
+            <img src="assets/guide-cover-real.jpg" alt="غلاف دليل طيور السواحل والأراضي الرطبة بولاية دبا">
+          </div>
+
+          <div>
+            <span class="eyebrow">المخرج التوثيقي الرئيسي</span>
+            <h2 class="section-title">دليل طيور السواحل والأراضي الرطبة بولاية دبا</h2>
+            <p class="section-lead">
+              يجمع الدليل المعلومات العلمية والتعريفية بأسلوب عربي منظم مدعوم بالصور الواقعية ولوحات التعرف متعددة الوضعيات وحالة الحفظ العالمية والبيانات الميدانية.
+            </p>
+
+            <ul class="toc-list">
+              <li>
+                <strong>نطاق الإصدار المدمج حالياً</strong>
+                <span>الأنواع 1–76 (76 نوعاً) · 5 مجموعات كاملة</span>
+              </li>
+              <li>
+                <strong>الجهة المشرفة</strong>
+                <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان" class="ea-logo-inline">
+                <span>إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</span>
+              </li>
+              <li>
+                <strong>التكامل الصوتي واللوحات</strong>
+                <span>299 تسجيلاً صوتياً (MP3) · اللوحات العلمية قيد التحديث</span>
+              </li>
+            </ul>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="downloadSchemaBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>تصدير بيانات الـ 76 نوعاً (CSV)</span>
+              </button>
+              <a href="#contribute" class="btn btn-outline" id="pubContributeBtn">إضافة مشاهدة ميدانية</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Field Observation Logging Section -->
+    <section class="section section-linen" id="contribute">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">أداة الرصد الميداني</span>
+          <h2 class="section-title">توثيق مشاهدة ميدانية جديدة</h2>
+          <p class="section-lead">
+            نموذج عملي لتسجيل المشاهدات الجديدة ومراجعتها قبل دمجها في قاعدة البيانات الموحدة. تُحفظ المدخلات محلياً داخل متصفحك ويمكن تصديرها بصيغة CSV.
+          </p>
+        </div>
+
+        <div class="contribute-grid reveal">
+          <form class="obs-form" id="observationForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="obsSpecies">النوع / الاسم العربي *</label>
+                <input type="text" id="obsSpecies" class="form-control" list="speciesOptionsList" required placeholder="اختر أو اكتب اسم الطائر">
+                <datalist id="speciesOptionsList"></datalist>
+              </div>
+
+              <div class="form-group">
+                <label for="obsCount">العدد التقديري *</label>
+                <input type="number" id="obsCount" class="form-control" min="1" value="1" required>
+              </div>
+
+              <div class="form-group">
+                <label for="obsDate">تاريخ المشاهدة *</label>
+                <input type="date" id="obsDate" class="form-control" required>
+              </div>
+
+              <div class="form-group">
+                <label for="obsHabitat">الموقع / الموئل *</label>
+                <select id="obsHabitat" class="form-control" required>
+                  <option value="الأخوار الساحلية الهادئة">الأخوار الساحلية الهادئة</option>
+                  <option value="المسطحات المدّية والرملية">المسطحات المدّية والرملية</option>
+                  <option value="تجمعات المياه المعالجة والسدود">تجمعات المياه المعالجة والسدود</option>
+                  <option value="الحواف الصخرية والجروف">الحواف الصخرية والجروف</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="obsObserver">اسم الراصد</label>
+                <input type="text" id="obsObserver" class="form-control" placeholder="اسم الباحث أو المتطوع">
+              </div>
+
+              <div class="form-group">
+                <label for="obsBasis">حالة التوثيق</label>
+                <select id="obsBasis" class="form-control">
+                  <option value="مشاهدة أولية (قيد المراجعة)">مشاهدة أولية (قيد المراجعة)</option>
+                  <option value="مشاهدة موثقة بصورة">مشاهدة موثقة بصورة</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="obsNotes">الملاحظات السلوكية والبيئية</label>
+                <textarea id="obsNotes" class="form-control" placeholder="مثال: يتغذى عند حافة الجزر، الرياح خفيفة..."></textarea>
+              </div>
+
+              <div class="form-group full">
+                <label for="obsPhoto">إرفاق صورة توثيقية (معاينة محلية فقط)</label>
+                <div class="file-picker">
+                  <input type="file" id="obsPhoto" class="file-input-hidden" accept="image/*">
+                  <label for="obsPhoto" class="btn btn-outline btn-sm file-picker-btn">اختيار صورة توثيقية</label>
+                  <span class="file-picker-name" id="filePickerName">لم يتم اختيار ملف</span>
+                </div>
+                <div class="photo-preview" id="photoPreviewWrap">
+                  <img id="photoPreviewImg" alt="معاينة الصورة المرفقة">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitObsBtn">حفظ السجل في القائمة المحلية</button>
+              <button type="reset" class="btn btn-outline btn-sm" id="resetObsBtn">مسح الحقول</button>
+            </div>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <aside class="log-panel" aria-label="سجلات الرصد المحلية">
+            <div class="log-header">
+              <h3>سجل الرصد المحلي</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="exportLogsBtn">تصدير CSV</button>
+            </div>
+            <div class="log-list" id="logList"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Species Sheet Modal -->
+  <div class="species-modal" id="speciesModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="إغلاق البطاقة العلمية">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="modal-grid">
+        <div class="modal-plate-col">
+          <div class="modal-media-stage">
+            <img id="modalImg" src="" alt="" title="اضغط للعرض بملء الشاشة">
+            <button type="button" class="modal-fullscreen-btn" id="modalFullscreenBtn" aria-label="عرض بملء الشاشة" title="عرض بملء الشاشة">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              <span>ملء الشاشة</span>
+            </button>
+          </div>
+
+          <div class="modal-media-toolbar">
+            <div class="media-toggle" role="tablist" aria-label="تبديل نوع الصورة" id="modalMediaToggle">
+              <button type="button" class="media-toggle-btn active" data-view="photo" id="viewPhotoBtn">الصورة الواقعية</button>
+              <button type="button" class="media-toggle-btn" data-view="plate" id="viewPlateBtn">لوحة التعرف العلمية</button>
+            </div>
+          </div>
+
+          <div class="modal-audio-box" id="modalAudioBox"></div>
+        </div>
+
+        <div class="modal-info-col">
+          <div class="modal-header-row">
+            <div class="bird-badges" id="modalBadges"></div>
+            <span class="species-num-chip" id="modalNumChip"></span>
+          </div>
+
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <div class="modal-alt-names" id="modalAltNames"></div>
+          <div class="modal-subtitle">
+            <span id="modalEnglish"></span>
+            <span aria-hidden="true">·</span>
+            <span class="latin-name" id="modalLatin"></span>
+          </div>
+
+          <div class="modal-facts modal-facts-3">
+            <div class="fact-item-icon">
+              <span class="fact-svg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+              </span>
+              <div>
+                <span class="fact-label">الفصيلة</span>
+                <span class="fact-value" id="modalFamily"></span>
+              </div>
+            </div>
+            <div class="fact-item-icon">
+              <span class="fact-svg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+              </span>
+              <div>
+                <span class="fact-label">الطول</span>
+                <span class="fact-value" id="modalLength"></span>
+              </div>
+            </div>
+            <div class="fact-item-icon">
+              <span class="fact-svg" id="modalTrendIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="13" width="3" height="7"/><rect x="10.5" y="10" width="3" height="10"/><rect x="16" y="7" width="3" height="13"/><path d="m4 9 5-4 4 3 7-5"/></svg>
+              </span>
+              <div>
+                <span class="fact-label">الاتجاه العالمي</span>
+                <span class="fact-value" id="modalTrend"></span>
+              </div>
+            </div>
+            <div class="fact-item-icon">
+              <span class="fact-svg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/><ellipse cx="12" cy="20.5" rx="6" ry="1.8" stroke-dasharray="2 2"/></svg>
+              </span>
+              <div>
+                <span class="fact-label">حالة التواجد</span>
+                <span class="fact-value" id="modalStatusText"></span>
+              </div>
+            </div>
+            <div class="fact-item-icon fact-item-iucn">
+              <span class="fact-svg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 16c-2.5-1.5-4-4-3.5-6.5C11 9.5 13 10.5 14 13c0.5 1 0 2.2-2 3Z"/><path d="M12 16v-4.5"/></svg>
+              </span>
+              <div>
+                <span class="fact-label">حالة الحفظ (IUCN)</span>
+                <span class="fact-value" id="modalIucn"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-section">
+            <h4 class="modal-sec-heading">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              <span>تعريف بالطائر</span>
+            </h4>
+            <p id="modalDescription"></p>
+          </div>
+
+          <div class="modal-section" id="modalDietSection">
+            <h4 class="modal-sec-heading">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+              <span>الغذاء</span>
+              <span class="diet-hint">اضغط على أي رمز للتفصيل</span>
+            </h4>
+            <div class="diet-icons-grid" id="modalDiet"></div>
+            <div class="diet-detail-box" id="modalDietDetail" style="display:none;"></div>
+          </div>
+
+          <div id="modalScienceMount"></div>
+
+          <div class="modal-section fact-callout" id="modalFactSection">
+            <h4 class="modal-sec-heading">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+              <span>لقطة لافتة</span>
+            </h4>
+            <p id="modalFact"></p>
+          </div>
+
+          <div class="modal-section">
+            <h4 class="modal-sec-heading">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>التواجد خلال الأشهر (يناير – ديسمبر)</span>
+            </h4>
+            <div class="mini-season-grid" id="modalSeasonGrid"></div>
+            <div class="mini-season-legend">
+              <span><i class="dot-v"></i> سجل ميداني</span>
+              <span><i class="dot-e"></i> وجود متوقع</span>
+              <span><i class="dot-n"></i> غير محدد</span>
+            </div>
+          </div>
+
+          <div class="modal-actions modal-actions-split">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <a href="species.html?id=bird-1" class="btn btn-primary btn-sm" id="openSpeciesPageLink">صفحة النوع المستقلة</a>
+              <button type="button" class="btn btn-outline btn-sm" id="copyLinkBtn">نسخ رابط الطائر</button>
+              <button type="button" class="btn btn-outline btn-sm" id="copyCitationBtn">نسخ المرجع</button>
+              <button type="button" class="btn btn-outline btn-sm" id="printSheetBtn">طباعة</button>
+            </div>
+            <div style="display:flex; gap:0.4rem;">
+              <button type="button" class="btn btn-outline btn-sm" id="modalPrevBtn" title="النوع السابق">السابق</button>
+              <button type="button" class="btn btn-outline btn-sm" id="modalNextBtn" title="النوع التالي">التالي</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Media Lightbox -->
+  <div class="media-lightbox" id="mediaLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta">
+        <strong id="lightboxTitle"></strong>
+        <span class="latin-name" id="lightboxSub"></span>
+      </div>
+      <div class="lightbox-controls">
+        <div class="lightbox-view-toggle" role="tablist" aria-label="تبديل العرض بملء الشاشة">
+          <button type="button" class="lightbox-tab active" id="lightboxPhotoBtn" data-lb-view="photo">الصورة الواقعية</button>
+          <button type="button" class="lightbox-tab" id="lightboxPlateBtn" data-lb-view="plate">لوحة التعرف</button>
+        </div>
+        <button type="button" class="lightbox-btn" id="lightboxZoomBtn" aria-pressed="false" title="تكبير أو تصغير">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+          <span>تكبير</span>
+        </button>
+        <button type="button" class="lightbox-btn lightbox-close" id="lightboxCloseBtn" aria-label="إغلاق ملء الشاشة" title="إغلاق (Esc)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-lockup">
+            <img src="assets/brand/rafef-dibba-white.png" alt="الشعار الرسمي لمنصة رفيف" class="footer-brand-logo">
+            <div class="footer-brand-titles">
+              <div class="footer-brand">منصة رفيف</div>
+              <div class="footer-brand-latin" dir="ltr">• RAFEF •</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            منصة علمية رقمية متخصصة في توثيق واستكشاف الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان — وتضم إصدار <strong>دليل طيور السواحل والأراضي الرطبة بولاية دبا</strong>.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">أقسام المنصة</div>
+          <ul class="footer-links">
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#guide">موسوعة الطيور (76 نوعاً)</a></li>
+            <li><a href="comparisons.html">المقارنات العلمية</a></li>
+            <li><a href="articles.html">المقالات والموضوعات</a></li>
+            <li><a href="publications.html">الكتب والإصدارات</a></li>
+            <li><a href="gallery.html">مكتبة الصور والرسومات</a></li>
+            <li><a href="sounds.html">مكتبة الأصوات الموثّقة</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">الموائل والرصد والإشراف</div>
+          <ul class="footer-links">
+            <li><a href="habitats.html">الحياة الفطرية والموائل في دبا</a></li>
+            <li><a href="observations.html">الرصد والبيانات الميدانية</a></li>
+            <li><a href="map.html">الخرائط ومواقع الرصد</a></li>
+            <li style="margin-top:0.5rem;">
+              <div class="ea-logo-plate ea-logo-plate--footer">
+                <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان">
+              </div>
+              <div><strong>إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</strong></div>
+            </li>
+            <li>سلطنة عُمان</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 منصة رفيف | RAFEF — منصة توثيق الطيور والأراضي الرطبة بولاية دبا.</span>
+        <span>حقوق التسجيلات الصوتية محفوظة لمساهمي <a href="https://xeno-canto.org" target="_blank" rel="noopener" style="color:#E8C587;text-decoration:underline;">Xeno-canto</a> وفق تراخيص المشاع الإبداعي المبيّنة أسفل كل تسجيل.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js?v=20261225g"></script>
+  <script src="data/platform-data.js?v=20261225g"></script>
+  <script src="data/bird-audio-clips.js?v=20261224u"></script>
+  <script src="data/species-enrichment.js?v=20261224u"></script>
+  <script src="app.js?v=20261224u"></script>
+</body>
+</html>

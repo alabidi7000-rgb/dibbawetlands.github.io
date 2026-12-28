@@ -24,7 +24,7 @@
   <section class="page-banner">
     <div class="container">
       <nav class="page-breadcrumb" aria-label="مسار التنقل">
-        <a href="index.html">الرئيسية</a> / <a href="index.html#guide">موسوعة الطيور</a> / <span id="spCrumb">بطاقة النوع</span>
+        <a href="index.html">الرئيسية</a> / <a href="encyclopedia.html">موسوعة الطيور</a> / <span id="spCrumb">بطاقة النوع</span>
       </nav>
       <h1 class="page-banner-title" id="spTitle">جاري تحميل بطاقة النوع...</h1>
       <p class="page-banner-lead" id="spSubtitle"></p>
@@ -245,7 +245,7 @@
 
         <div class="species-nav-bar">
           <div>${prevBird ? `<a href="species.html?id=${encodeURIComponent(prevBird.id)}" class="btn btn-outline btn-sm">→ السابق: ${esc(prevBird.nameAr)} (#${prevBird.number})</a>` : ''}</div>
-          <div><a href="index.html#guide" class="btn btn-outline btn-sm">العودة إلى موسوعة الطيور</a></div>
+          <div><a href="encyclopedia.html" class="btn btn-outline btn-sm">العودة إلى موسوعة الطيور</a></div>
           <div>${nextBird ? `<a href="species.html?id=${encodeURIComponent(nextBird.id)}" class="btn btn-outline btn-sm">التالي: ${esc(nextBird.nameAr)} (#${nextBird.number}) ←</a>` : ''}</div>
         </div>
       `;
