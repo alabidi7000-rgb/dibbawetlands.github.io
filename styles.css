@@ -5831,3 +5831,99 @@ select option {
   display: block;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.22));
 }
+
+/* ========================================================================
+   UNIVERSAL PURE-WHITE TEXT READABILITY ACROSS ALL INNER SECTIONS
+   Overrides legacy var(--brand-forest) / var(--brand-teal) dark text rules
+   ======================================================================== */
+main,
+main h1, main h2, main h3, main h4, main h5, main h6,
+main p, main li, main dt, main dd, main label, main legend,
+main th, main td, main strong, main b, main em, main small,
+main span:not(.status-dot):not(.live-dot),
+main div,
+.modal-dialog,
+.modal-dialog h1, .modal-dialog h2, .modal-dialog h3, .modal-dialog h4,
+.modal-dialog p, .modal-dialog li, .modal-dialog span, .modal-dialog strong,
+.modal-dialog th, .modal-dialog td, .modal-dialog label,
+.sound-card *,
+.bird-card *,
+.article-card *,
+.comparison-card *,
+.publication-card *,
+.habitat-card *,
+.gallery-card *,
+.editorial-card *,
+.species-panel *,
+.quiz-card *,
+.obs-card *,
+.identify-card *,
+.id-card *,
+.rafef-ai-page * {
+  color: #FFFFFF !important;
+}
+
+/* Soft bright gold for links & accent kickers */
+main a:not(.btn):not(.nav-link):not(.filter-pill):not(.group-tab):not(.bird-card):not(.editorial-card),
+.modal-dialog a:not(.btn) {
+  color: #F2C96B !important;
+}
+
+/* Keep white-background components (like Leaflet map popups & light buttons) dark & readable */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-content-wrapper *,
+.btn-light,
+.btn-light *,
+.map-cutout-pin,
+.map-cutout-pin * {
+  color: #0E2320 !important;
+}
+
+/* Fix species.html & subpage legacy light-surface boxes to dark oceanic glass + wider navbar container */
+.site-header--clean .container {
+  max-width: 1340px !important;
+}
+.species-meta-cell,
+.species-media-box,
+.species-media-cap,
+.species-info-panel,
+.species-card-block,
+.diet-icon-card,
+.diet-detail-box,
+.science-accordion,
+.science-accordion-body,
+.field-tip-callout,
+.science-notice,
+.species-audio-box,
+.modal-audio-box,
+.habitat-pill,
+.month-cell,
+.comparison-table,
+.comparison-table th,
+.comparison-table td,
+.spec-box,
+.meta-box,
+.callout-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+}
+.species-meta-cell span {
+  color: #F2C96B !important;
+}
+.audio-clip-pill {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+.audio-clip-pill.active {
+  background: var(--portal-accent) !important;
+  border-color: var(--portal-accent) !important;
+  color: #FFFFFF !important;
+}
+
+.species-audio-panel, .multi-audio-panel, .audio-panel, .audio-box, .modal-audio-panel, .species-info-panel .audio-box, [class*="audio"][class*="box"], [class*="audio"][class*="panel"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+}
