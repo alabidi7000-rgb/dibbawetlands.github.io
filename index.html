@@ -306,6 +306,34 @@
       transition: background 0.16s ease;
     }
     .hero-ghost-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .hero-slide-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 20px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(5, 34, 37, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.3rem 0.55rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-slide-dots button {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      cursor: pointer;
+      transition: width 0.22s ease, background 0.22s ease;
+    }
+    .hero-slide-dots button.active {
+      width: 22px;
+      background: var(--gold);
+    }
 
     /* Single Large Prominent RAFEF Logo inside Hero */
     .hero-rafef-logo {
@@ -681,6 +709,11 @@
             </div>
           </div>
         </div>
+        <div class="hero-slide-dots" aria-label="تبديل مشاهد ولاية دبا">
+          <button type="button" class="active" onclick="setHeroSlide(0)" aria-label="ساحل ولاية دبا"></button>
+          <button type="button" onclick="setHeroSlide(1)" aria-label="شاطئ دبا البيعة"></button>
+          <button type="button" onclick="setHeroSlide(2)" aria-label="خور مسندم الساحلي"></button>
+        </div>
       </div>
 
       <!-- Left Side Glass Panel (Updates Carousel + Latest Platform News) -->
@@ -843,6 +876,29 @@
   </a>
 
   <script>
+    // Smooth 3-Slide Real Dibba & Musandam Coastal Showcase
+    var HERO_SLIDES = [
+      'assets/dibba-coast-real.jpg',
+      'assets/dibba-baya-beach-real.jpg',
+      'assets/musandam-khor-aerial-real.jpg'
+    ];
+    var heroSlideIdx = 0;
+    function setHeroSlide(i) {
+      heroSlideIdx = i % HERO_SLIDES.length;
+      var img = document.getElementById('heroSlideImg');
+      if (img) {
+        img.style.opacity = '0.25';
+        setTimeout(function () {
+          img.src = HERO_SLIDES[heroSlideIdx];
+          img.style.opacity = '1';
+        }, 180);
+      }
+      document.querySelectorAll('.hero-slide-dots button').forEach(function (b, idx) {
+        b.classList.toggle('active', idx === heroSlideIdx);
+      });
+    }
+    setInterval(function () { setHeroSlide(heroSlideIdx + 1); }, 7000);
+
     // Interactive Notices Carousel
     var NOTICES = [
       { badge: 'تحديث جديد', text: 'تم إدراج 25 لوحة تعرف علمية 2K جديدة للطيور الخواضة الساحلية (#32–#56) داخل صفحات الموسوعة.' },
