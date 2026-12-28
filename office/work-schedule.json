@@ -1,0 +1,182 @@
+{
+  "office": "مكتب منصة رفيف للذكاء الاصطناعي | RAFEF DIBBA AI OFFICE",
+  "affiliation": "هيئة البيئة — إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا",
+  "version": "1.0.0",
+  "lastUpdated": "2026-12-26T16:10:00Z",
+  "metrics": {
+    "speciesTotal": 76,
+    "photosTotal": 76,
+    "photosHighRes": 58,
+    "photosCriticalUpgrade": 10,
+    "audioClipsVerified": 299,
+    "audioSpeciesWith3Plus": 76,
+    "audioMissingFor4Of4": 5,
+    "mapCutoutsDone": 11,
+    "mapCutoutsRemaining": 65,
+    "blackHeronExcluded": true,
+    "ocrTyposFlagged": 25,
+    "familyTyposFlagged": 8
+  },
+  "staff": [
+    {
+      "id": "director",
+      "name": "مدير المشروع والمنسّق",
+      "role": "Project Director & Orchestrator",
+      "status": "active",
+      "currentActivity": "تنسيق مخرجات الجولة الأولى وتجهيز دفعة العمل الثانية مع فريق الدليل (ChatGPT/Canva)",
+      "completedCount": 3
+    },
+    {
+      "id": "rafef_researcher",
+      "name": "الباحث العلمي ومطوّر الفريق",
+      "role": "Ornithology Researcher",
+      "status": "completed_wave_1",
+      "currentActivity": "أتمّ فحص الـ 76 نوعاً وكشف خلط وصف #22 و#23 و8 أخطاء فصائل و25 شائبة OCR",
+      "completedCount": 4
+    },
+    {
+      "id": "rafef_designer",
+      "name": "المصمم البصري ومجهّز الأصول",
+      "role": "Visual Designer & Asset Producer",
+      "status": "completed_wave_1",
+      "currentActivity": "أتمّ جرد الـ 76 صورة و11 طائراً مفرّغاً وحدّد 10 صور منخفضة الدقة تحتاج ترقية",
+      "completedCount": 3
+    },
+    {
+      "id": "rafef_web_engineer",
+      "name": "مهندس المنصة الرقمية والمزامنة",
+      "role": "Web & Sync Engineer",
+      "status": "ready_wave_2",
+      "currentActivity": "جاهز لتطبيق التصحيحات المعتمدة وتوليد حزمة QR ومزامنة الموقع الرسمي",
+      "completedCount": 5
+    },
+    {
+      "id": "rafef_qa_sync",
+      "name": "مراجع الجودة والمطابقة",
+      "role": "QA & Sync Auditor",
+      "status": "completed_wave_1",
+      "currentActivity": "أتمّ فحص التطابق بين المستودعين وتغطية الأصوات الـ 299 واكتشف فجوات GUIDE_META",
+      "completedCount": 4
+    }
+  ],
+  "waves": [
+    {
+      "id": "wave-1",
+      "title": "الجولة 1: التدقيق الشامل والجرد الميداني للقاعدة والأصول",
+      "status": "completed",
+      "completedAt": "2026-12-26",
+      "tasks": [
+        {
+          "id": "W1-01",
+          "owner": "rafef_researcher",
+          "title": "فحص الـ 76 نوعاً وتأكيد استبعاد البلشون الأسود وفحص #22 و#23",
+          "status": "done",
+          "priority": "high",
+          "result": "76/76 سليمة التسلسل، 0 بلشون أسود؛ تأكيد خلط وصف #22 (البط الخضاري) و#23 (الحذف الشتوي) + 8 أخطاء فصائل + 25 شائبة OCR."
+        },
+        {
+          "id": "W1-02",
+          "owner": "rafef_designer",
+          "title": "جرد جميع الصور الفوتوغرافية (76) والمفرّغات (11) والشعارات الرسمية",
+          "status": "done",
+          "priority": "high",
+          "result": "58 صورة عالية الدقة، 10 صور حرجة تحتاج ترقية (330px/420px)، 65 طائراً متبقياً للتفريغ بـ rembg، الشعاران الرسميان و4 صور دبا الحقيقية سليمة."
+        },
+        {
+          "id": "W1-03",
+          "owner": "rafef_qa_sync",
+          "title": "فحص التطابق بين المستودع والموقع الرسمي وتغطية الأصوات (299 مقطعاً)",
+          "status": "done",
+          "priority": "high",
+          "result": "76/76 تملك 3+ أصوات (71 بأربعة أصوات و5 بثلاثة)؛ اكتشاف GUIDE_META.plannedTotal=72 وفارق المزامنة مع dibbawetlands.github.io."
+        }
+      ]
+    },
+    {
+      "id": "wave-2",
+      "title": "الجولة 2: المعالجة التلقائية الجاهزة (صيانة تقنية وبصرية آمنة)",
+      "status": "queued",
+      "requiresApproval": false,
+      "tasks": [
+        {
+          "id": "W2-01",
+          "owner": "rafef_designer",
+          "title": "ترقية الـ 10 صور منخفضة الدقة (#66–#69, #72–#74, #31, #16, #48) إلى 820px موثّقة",
+          "status": "todo",
+          "priority": "critical"
+        },
+        {
+          "id": "W2-02",
+          "owner": "rafef_designer",
+          "title": "تفريغ دفعة الطيور القادمة بـ rembg (#75–#76 + البلشونات #01–#10 + المائية الكبيرة #11–#16)",
+          "status": "todo",
+          "priority": "high"
+        },
+        {
+          "id": "W2-03",
+          "owner": "rafef_web_engineer",
+          "title": "تحديث GUIDE_META (76 نوعاً + منصة رفيف) وتنظيف الـ 25 شائبة OCR اللغوية",
+          "status": "todo",
+          "priority": "high"
+        },
+        {
+          "id": "W2-04",
+          "owner": "rafef_web_engineer",
+          "title": "إضافة الـ 5 تسجيلات Xeno-canto الناقصة للوصول إلى 4/4 (304 مقاطع موثّقة)",
+          "status": "todo",
+          "priority": "medium"
+        },
+        {
+          "id": "W2-05",
+          "owner": "rafef_qa_sync",
+          "title": "مزامنة جميع التحديثات في طلب دمج موحّد إلى dibbawetlands.github.io واختبار الهاتف والكمبيوتر",
+          "status": "todo",
+          "priority": "critical"
+        }
+      ]
+    },
+    {
+      "id": "wave-3",
+      "title": "الجولة 3: تعديلات علمية وإخراج الكتاب (بانتظار اعتمادك ومطابقة ChatGPT V2.3)",
+      "status": "waiting_approval",
+      "requiresApproval": true,
+      "tasks": [
+        {
+          "id": "W3-01",
+          "owner": "rafef_researcher",
+          "title": "اعتماد الوصف العلمي الصحيح للنوعين #22 (البط الخضاري) و#23 (الحذف الشتوي)",
+          "status": "waiting_approval",
+          "priority": "critical"
+        },
+        {
+          "id": "W3-02",
+          "owner": "rafef_researcher",
+          "title": "تصحيح الفصائل (#74 النورسية، #76 الكركريات، #27–#31 الذعريات، #11/#15 الغاقيات) وحسم #25 و#31",
+          "status": "waiting_approval",
+          "priority": "high"
+        },
+        {
+          "id": "W3-03",
+          "owner": "rafef_researcher",
+          "title": "استكمال شريط الأشهر الـ 12 للنوع #67 (الخرشنة الملجمة) من سجلات دبا الميدانية",
+          "status": "waiting_approval",
+          "priority": "high"
+        },
+        {
+          "id": "W3-04",
+          "owner": "rafef_web_engineer",
+          "title": "توليد حزمة رموز QR النهائية للطباعة في Canva (#1–#76 PNG+SVG) بعد إغلاق مطابقة ChatGPT",
+          "status": "waiting_approval",
+          "priority": "high"
+        },
+        {
+          "id": "W3-05",
+          "owner": "rafef_designer",
+          "title": "تصميم 4 أيقونات للمجموعات المتبقية وربط مجلد اللوحات العلمية الجديدة عند رفعه",
+          "status": "waiting_approval",
+          "priority": "medium"
+        }
+      ]
+    }
+  ]
+}
