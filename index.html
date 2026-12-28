@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منصة رَفيف | RAFEF — طيور السواحل والأراضي الرطبة في ولاية دبا</title>
+  <title>منصة رَفيف | RAFEF — البوابة العلمية لطيور السواحل والأراضي الرطبة في دبا</title>
   <meta name="description" content="منصة رَفيف (RAFEF) — البوابة العلمية الرقمية لطيور السواحل والأراضي الرطبة في ولاية دبا بمحافظة مسندم، سلطنة عُمان.">
-  <meta name="theme-color" content="#0B3A2E">
+  <meta name="theme-color" content="#0A3B36">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="منصة رَفيف">
 
-  <!-- Instant QR deep-link router: preserves all printed book QR codes (#bird-1..#bird-76) -->
+  <!-- Instant QR deep-link router (#bird-1..#bird-76 -> species.html?id=bird-NN) -->
   <script>
     (function () {
       var h = window.location.hash || '';
@@ -26,20 +26,26 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --forest: #0B3A2E;
-      --teal: #166E65;
-      --orange: #DA7A28;
-      --gold: #C99038;
-      --ivory: #FAF8F3;
-      --ink: #13251F;
-      --muted: #526A63;
-      --line: rgba(11, 58, 46, 0.11);
-      --shadow: 0 12px 32px rgba(11, 58, 46, 0.08);
-      --shadow-hover: 0 18px 40px rgba(11, 58, 46, 0.15);
+      /* Airy Modern Coastal Luxury Palette — harmonized with the new RAFEF logo */
+      --bg-canvas: #F3F7F6;
+      --bg-surface: #FFFFFF;
+      --emerald-deep: #093530;
+      --emerald-mid: #0F5E56;
+      --emerald-soft: #E7F3F1;
+      --amber: #E07A22;
+      --amber-soft: #FDF1E6;
+      --ink: #0E2320;
+      --muted: #566E6A;
+      --border: rgba(9, 53, 48, 0.09);
+      --border-strong: rgba(15, 94, 86, 0.24);
+      --shadow-sm: 0 4px 16px rgba(9, 53, 48, 0.045);
+      --shadow-md: 0 14px 36px rgba(9, 53, 48, 0.09);
+      --radius-lg: 22px;
+      --radius-md: 16px;
     }
 
     * { box-sizing: border-box; }
@@ -47,611 +53,653 @@
     body {
       margin: 0;
       font-family: 'IBM Plex Sans Arabic', sans-serif;
-      background: var(--ivory);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(15, 94, 86, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 12% 35%, rgba(224, 122, 34, 0.05) 0%, transparent 40%),
+        var(--bg-canvas);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
 
-    /* ===== HERO COVER (Dibba Coast + Official Identity + RAFEF Logo) ===== */
-    .portal-hero {
-      position: relative;
-      min-height: 410px;
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ===== TOP SLIM INSTITUTIONAL BAR ===== */
+    .top-bar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .top-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .top-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .top-brand img {
+      height: 38px;
+      width: auto;
+      display: block;
+    }
+    .top-brand-name {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      background: var(--forest);
-      color: var(--ivory);
-      border-bottom-left-radius: 42px;
-      border-bottom-right-radius: 42px;
-      box-shadow: 0 16px 44px rgba(11, 58, 46, 0.22);
+      line-height: 1.2;
     }
-    .portal-hero-bg {
+    .top-brand-name strong {
+      font-size: 1rem;
+      color: var(--emerald-deep);
+      font-weight: 700;
+    }
+    .top-brand-name span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .top-ea {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .top-ea img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+    .top-ea-text {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    /* ===== FRAMED EDITORIAL DIBBA HERO COVER ===== */
+    .hero-section {
+      padding: 1.4rem 0 1.6rem;
+    }
+    .hero-frame {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 340px;
+      display: flex;
+      align-items: flex-end;
+      background: var(--emerald-deep);
+      box-shadow: 0 20px 50px rgba(9, 53, 48, 0.16);
+    }
+    .hero-frame img.cover-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 45%;
-      filter: saturate(1.06);
+      object-position: center 46%;
     }
-    .portal-hero-scrim {
+    .hero-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        180deg,
-        rgba(11, 58, 46, 0.84) 0%,
-        rgba(11, 58, 46, 0.56) 48%,
-        rgba(11, 58, 46, 0.90) 100%
+        105deg,
+        rgba(9, 53, 48, 0.28) 0%,
+        rgba(9, 53, 48, 0.68) 52%,
+        rgba(9, 53, 48, 0.92) 100%
       );
     }
-    .portal-hero-inner {
+    .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 1140px;
       width: 100%;
-      margin: 0 auto;
-      padding: 1.25rem 1.25rem 2.2rem;
+      padding: 2.2rem 2.4rem;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 1.05rem;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      color: #FFFFFF;
     }
-
-    /* Institutional Top Lockup */
-    .inst-lockup {
+    .hero-copy {
+      max-width: 600px;
+    }
+    .hero-kicker {
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       gap: 0.45rem;
-    }
-    .ea-badge {
-      background: rgba(250, 248, 243, 0.94);
-      padding: 0.35rem 0.95rem;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .ea-badge img {
-      height: 44px;
-      width: auto;
-      display: block;
-    }
-    .inst-text {
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: rgba(250, 248, 243, 0.95);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      color: #F8D5B4;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
     }
-
-    /* Center RAFEF Brand Emblem & Title */
-    .rafef-hero-brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.55rem;
-      margin-top: 0.25rem;
+    .hero-title {
+      margin: 0 0 0.55rem;
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
     }
-    .rafef-emblem-ring {
+    .hero-desc {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .hero-seal {
+      flex-shrink: 0;
       width: 112px;
       height: 112px;
-      border-radius: 34px 12px 34px 12px;
-      background: rgba(250, 248, 243, 0.96);
-      padding: 10px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(201, 144, 56, 0.55);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .rafef-emblem-ring img {
+    .hero-seal img {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
-    .portal-title {
-      margin: 0;
-      font-family: 'Amiri', 'IBM Plex Sans Arabic', serif;
-      font-size: clamp(2rem, 4.5vw, 2.85rem);
-      line-height: 1.15;
-      color: #FFFFFF;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-    }
-    .portal-tagline {
-      margin: 0;
-      font-size: clamp(0.95rem, 2vw, 1.08rem);
-      color: #E3F1ED;
-      max-width: 640px;
-      line-height: 1.65;
-    }
-    .portal-pill-row {
+
+    /* ===== SECTION HEADINGS ===== */
+    .sec-head {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-top: 0.2rem;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 1.8rem 0 0.95rem;
     }
-    .portal-pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.32rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(250, 248, 243, 0.14);
-      border: 1px solid rgba(250, 248, 243, 0.28);
-      backdrop-filter: blur(6px);
-      color: #FAF8F3;
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+    }
+    .sec-head span {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    /* ===== MAIN PORTAL SECTIONS (WING-SHAPED CARDS) ===== */
-    .portal-main {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
+    /* ===== PROFESSIONAL BENTO GRID (4 FEATURE PORTALS) ===== */
+    .bento-primary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
     }
-    .section-label {
+    .portal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      padding: 1.35rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      min-height: 186px;
+    }
+    .portal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .portal-card--featured {
+      background: linear-gradient(155deg, var(--emerald-deep) 0%, var(--emerald-mid) 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .portal-card--featured .p-sub { color: rgba(255, 255, 255, 0.8); }
+    .portal-card--featured .p-icon {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+    .portal-card--featured .p-arrow { color: #F8D5B4; }
+
+    .p-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .p-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--emerald-soft);
+      color: var(--emerald-mid);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .p-icon--amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .p-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.9;
+    }
+    .p-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 94, 86, 0.08);
+      color: var(--emerald-mid);
+    }
+    .portal-card--featured .p-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+    .p-body h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .p-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .p-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald-mid);
+      margin-top: 0.25rem;
+    }
+
+    /* ===== SECONDARY CLEAN TILE GRID (8 SECTIONS) ===== */
+    .bento-secondary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .sec-tile {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.95rem 1.05rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sec-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .t-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      color: var(--emerald-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .t-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.9;
+    }
+    .t-text { min-width: 0; }
+    .t-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .t-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    /* ===== LATEST PLATFORM UPDATES (CLEAN COMPACT STRIP) ===== */
+    .updates-panel {
+      margin-top: 2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .updates-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin: 0 0 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.9rem;
     }
-    .section-label h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--forest);
+    .updates-head-title {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
     }
-    .section-label h2::before {
-      content: '';
-      width: 14px;
-      height: 14px;
-      border-radius: 10px 2px 10px 2px;
-      background: var(--orange);
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
       display: inline-block;
     }
-    .section-label span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    /* Flagship 4 Wing Portals (2x2 wide organic wing cards) */
-    .flagship-grid {
+    .updates-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem;
-      margin-bottom: 2.1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
     }
-    .wing-card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.25rem 1.35rem;
-      background: #FFFFFF;
-      border: 1.5px solid var(--line);
-      /* Organic Bird-Wing Sculpted Shape */
-      border-radius: 36px 10px 36px 10px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-    .wing-card::after {
-      content: '';
-      position: absolute;
-      inset-inline-start: 0;
-      top: 0;
-      bottom: 0;
-      width: 6px;
-      background: var(--teal);
-      transition: width 0.22s ease;
-    }
-    .wing-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-      border-color: var(--teal);
-    }
-    .wing-card--forest {
-      background: linear-gradient(135deg, #0B3A2E 0%, #145448 100%);
-      color: var(--ivory);
-      border-color: transparent;
-    }
-    .wing-card--forest::after { background: var(--gold); }
-    .wing-card--forest .wing-desc { color: #D5E8E3; }
-    .wing-card--forest .wing-meta { background: rgba(250, 248, 243, 0.16); color: #F4D7A2; }
-
-    .wing-card--orange::after { background: var(--orange); }
-    .wing-card--orange:hover { border-color: var(--orange); }
-    .wing-card--gold::after { background: var(--gold); }
-    .wing-card--gold:hover { border-color: var(--gold); }
-
-    .wing-info {
-      flex: 1;
-      min-width: 0;
+    .update-item {
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: var(--bg-canvas);
+      border: 1px solid rgba(9, 53, 48, 0.06);
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.3rem;
+      transition: border-color 0.18s ease;
     }
-    .wing-meta {
-      align-self: flex-start;
+    .update-item:hover { border-color: var(--border-strong); }
+    .update-date {
       font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.18rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(22, 110, 101, 0.1);
-      color: var(--teal);
+      font-weight: 600;
+      color: var(--amber);
     }
-    .wing-card--orange .wing-meta {
-      background: rgba(218, 122, 40, 0.12);
-      color: #B95D12;
+    .update-item strong {
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.4;
     }
-    .wing-title {
+    .update-item p {
       margin: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .wing-desc {
-      margin: 0;
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       color: var(--muted);
       line-height: 1.5;
     }
-    .wing-visual {
-      width: 86px;
-      height: 86px;
-      flex-shrink: 0;
-      border-radius: 28px 8px 28px 8px;
-      background: #FAF8F3;
-      border: 1px solid rgba(11, 58, 46, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      box-shadow: 0 6px 16px rgba(11, 58, 46, 0.08);
-    }
-    .wing-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .wing-visual svg {
-      width: 46px;
-      height: 46px;
-    }
 
-    /* Secondary Sections Grid (Compact Wing Pills — 4 columns desktop, 2 columns tablet/mobile) */
-    .sections-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-    .mini-wing {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.95rem 1rem;
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 26px 8px 26px 8px;
-      box-shadow: 0 6px 18px rgba(11, 58, 46, 0.05);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .mini-wing:hover {
-      transform: translateY(-3px);
-      border-color: var(--teal);
-      box-shadow: 0 12px 26px rgba(11, 58, 46, 0.11);
-    }
-    .mini-wing-icon {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      border-radius: 18px 6px 18px 6px;
-      background: #F1F7F5;
-      color: var(--forest);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .mini-wing-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 3px;
-      background: #FFFFFF;
-    }
-    .mini-wing-icon svg {
-      width: 24px;
-      height: 24px;
-    }
-    .mini-wing-text {
-      min-width: 0;
-    }
-    .mini-wing-text strong {
-      display: block;
-      font-size: 0.93rem;
-      color: var(--forest);
-      line-height: 1.3;
-    }
-    .mini-wing-text span {
-      display: block;
-      font-size: 0.76rem;
+    /* ===== MINIMAL FOOTER ===== */
+    .site-footer-min {
+      margin-top: 2.2rem;
+      padding: 1.35rem 0 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 0.15rem;
     }
-
-    /* Compact Footer */
-    .portal-footer {
-      border-top: 1px solid var(--line);
-      background: #FFFFFF;
-      padding: 1.35rem 1.25rem;
-    }
-    .portal-footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
+    .footer-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .footer-brand-row {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-    .footer-brand-row img {
-      height: 34px;
-      width: auto;
     }
     .install-btn {
       display: none;
       align-items: center;
       gap: 0.45rem;
-      background: var(--forest);
-      color: var(--ivory);
+      background: var(--emerald-deep);
+      color: #FFFFFF;
       border: none;
       border-radius: 999px;
-      padding: 0.5rem 1rem;
+      padding: 0.48rem 1.05rem;
       font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
     .install-btn.visible { display: inline-flex; }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
-      .sections-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 980px) {
+      .bento-primary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .updates-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 720px) {
-      .portal-hero {
-        min-height: 360px;
-        border-bottom-left-radius: 28px;
-        border-bottom-right-radius: 28px;
+    @media (max-width: 680px) {
+      .top-ea-text { display: none; }
+      .hero-frame { min-height: 290px; border-radius: 22px; }
+      .hero-content {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 1.5rem 1.3rem;
+        gap: 1rem;
       }
-      .flagship-grid { grid-template-columns: 1fr; }
-      .wing-card { padding: 1.05rem 1.1rem; }
-      .wing-visual { width: 72px; height: 72px; }
-      .rafef-emblem-ring { width: 92px; height: 92px; }
-    }
-    @media (max-width: 480px) {
-      .sections-grid { grid-template-columns: 1fr; }
+      .hero-seal { width: 78px; height: 78px; border-radius: 18px; padding: 8px; }
+      .bento-primary { grid-template-columns: 1fr; }
+      .portal-card { min-height: auto; }
+      .bento-secondary { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Clean Scenic Dibba Cover -->
-  <header class="portal-hero">
-    <img src="assets/dibba-coast-real.jpg" alt="ساحل وجبال ولاية دبا بمحافظة مسندم — سلطنة عُمان" class="portal-hero-bg">
-    <div class="portal-hero-scrim" aria-hidden="true"></div>
+  <!-- Slim Institutional Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="top-brand" aria-label="منصة رَفيف">
+        <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار منصة رَفيف">
+        <div class="top-brand-name">
+          <strong>منصة رَفيف</strong>
+          <span dir="ltr">RAFEF</span>
+        </div>
+      </a>
 
-    <div class="portal-hero-inner">
-      <div class="inst-lockup">
-        <div class="ea-badge">
-          <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان">
+      <div class="top-ea">
+        <div class="top-ea-text">
+          هيئة البيئة — إدارة البيئة بمحافظة مسندم<br>
+          مركز البيئة بولاية دبا
         </div>
-        <div class="inst-text">هيئة البيئة — إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</div>
-      </div>
-
-      <div class="rafef-hero-brand">
-        <div class="rafef-emblem-ring">
-          <img src="assets/brand/rafef-dibba-emblem.png" alt="الشعار الرسمي لمنصة رَفيف">
-        </div>
-        <h1 class="portal-title">منصة رَفيف</h1>
-        <p class="portal-tagline">البوابة العلمية الرقمية لطيور السواحل والأراضي الرطبة في ولاية دبا — اختر القسم الذي تريده مباشرةً</p>
-        <div class="portal-pill-row">
-          <span class="portal-pill">76 نوعاً موثّقاً</span>
-          <span class="portal-pill">299 تسجيلاً صوتياً</span>
-          <span class="portal-pill">سلطنة عُمان · ولاية دبا</span>
-        </div>
+        <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان">
       </div>
     </div>
   </header>
 
-  <!-- Direct Section Portals (Wing-Shaped Organic Cards) -->
-  <main class="portal-main">
+  <main class="wrap">
 
-    <div class="section-label">
+    <!-- Scenic Dibba Cover -->
+    <section class="hero-section" aria-label="واجهة المنصة">
+      <div class="hero-frame">
+        <img src="assets/dibba-coast-real.jpg" alt="ساحل وجبال ولاية دبا بمحافظة مسندم — سلطنة عُمان" class="cover-img">
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-copy">
+            <div class="hero-kicker">سلطنة عُمان · ولاية دبا · 76 نوعاً موثّقاً</div>
+            <h1 class="hero-title">منصة رَفيف للطيور والأراضي الرطبة</h1>
+            <p class="hero-desc">بوابة علمية رقمية مبسّطة لتوثيق الطيور الساحلية والمائية وأصواتها وموائلها في ولاية دبا. اختر القسم الذي تريده مباشرةً.</p>
+          </div>
+          <div class="hero-seal">
+            <img src="assets/brand/rafef-dibba-emblem.png" alt="الشعار الرسمي لمنصة رَفيف">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary 4 Portals (Clean Minimal Architectural Icons — No Bird Clutter) -->
+    <div class="sec-head">
       <h2>البوابات الرئيسية</h2>
-      <span>وصول فوري لأهم أدوات المنصة</span>
+      <span>وصول مباشر لأهم أدوات المنصة</span>
     </div>
 
-    <section class="flagship-grid" aria-label="البوابات الرئيسية">
-      <!-- 1. Encyclopedia -->
-      <a href="encyclopedia.html" class="wing-card wing-card--forest">
-        <div class="wing-info">
-          <span class="wing-meta">76 نوعاً · 5 مجموعات</span>
-          <h3 class="wing-title">موسوعة الطيور</h3>
-          <p class="wing-desc">تصفح بطاقات الطيور الكاملة واللوحات العلمية 2K وجدول التواجد الشهري.</p>
+    <section class="bento-primary" aria-label="البوابات الرئيسية">
+      <a href="encyclopedia.html" class="portal-card portal-card--featured">
+        <div class="p-top">
+          <span class="p-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
+          <span class="p-badge">76 نوعاً</span>
         </div>
-        <div class="wing-visual">
-          <img src="assets/map-cutouts/bird-71.png" alt="موسوعة الطيور">
-        </div>
-      </a>
-
-      <!-- 2. RAFEF ID (Photo + Sound) -->
-      <a href="identify.html" class="wing-card wing-card--orange">
-        <div class="wing-info">
-          <span class="wing-meta">صورة + صوت حي</span>
-          <h3 class="wing-title">كاشف رَفيف</h3>
-          <p class="wing-desc">صوّر أي طائر أو سجّل صوته ليتعرّف عليه الذكاء الاصطناعي فوراً.</p>
-        </div>
-        <div class="wing-visual">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="21" cy="21" r="14" stroke="#0B3A2E" stroke-width="3"/>
-            <path d="M31.5 31.5L41 41" stroke="#DA7A28" stroke-width="4" stroke-linecap="round"/>
-            <path d="M14.5 18.5L9.5 20L14.8 21.2C14.7 24 16.8 26.6 20.4 27.4C24 28.2 27.2 26.8 29.2 25L32.4 27.2L30.8 23.1C30.1 21.8 28.8 20.6 27 20C24.5 19 22.8 18 21.3 16.3C19.8 14.6 16.8 14.8 15.2 16.7C14.8 17.2 14.6 17.8 14.5 18.5Z" fill="#166E65"/>
-            <circle cx="17.3" cy="18.2" r="1.2" fill="#FAF8F3"/>
-          </svg>
+        <div class="p-body">
+          <h3>موسوعة الطيور</h3>
+          <p class="p-sub">البطاقات العلمية الكاملة، اللوحات 2K، وشريط التواجد الشهري.</p>
+          <span class="p-arrow">تصفح الموسوعة ←</span>
         </div>
       </a>
 
-      <!-- 3. RAFEF AI -->
-      <a href="rafef-ai.html" class="wing-card">
-        <div class="wing-info">
-          <span class="wing-meta">محادثة نصية وصوتية</span>
-          <h3 class="wing-title">رَفيف AI</h3>
-          <p class="wing-desc">اسأل المساعد العلمي الذكي بالعربية عن طيور دبا وموائلها وهجرتها.</p>
+      <a href="identify.html" class="portal-card">
+        <div class="p-top">
+          <span class="p-icon p-icon--amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </span>
+          <span class="p-badge">صورة + صوت</span>
         </div>
-        <div class="wing-visual">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M24 7L27.8 17.6L38.5 21.5L27.8 25.4L24 36L20.2 25.4L9.5 21.5L20.2 17.6L24 7Z" fill="#166E65"/>
-            <circle cx="37" cy="12" r="3" fill="#DA7A28"/>
-            <circle cx="12" cy="34" r="2.2" fill="#C99038"/>
-          </svg>
+        <div class="p-body">
+          <h3>كاشف رَفيف</h3>
+          <p class="p-sub">ارفع صورة طائر أو سجّل صوته للتعرّف الفوري عليه.</p>
+          <span class="p-arrow">افتح الكاشف ←</span>
         </div>
       </a>
 
-      <!-- 4. Interactive Map -->
-      <a href="map.html" class="wing-card wing-card--gold">
-        <div class="wing-info">
-          <span class="wing-meta">أخوار وشواطئ دبا</span>
-          <h3 class="wing-title">الخريطة التفاعلية</h3>
-          <p class="wing-desc">استكشف مواقع تواجد الطيور ومسار الهجرة على شواطئ وأخوار ولاية دبا.</p>
+      <a href="rafef-ai.html" class="portal-card">
+        <div class="p-top">
+          <span class="p-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+          </span>
+          <span class="p-badge">مساعد ذكي</span>
         </div>
-        <div class="wing-visual">
-          <img src="assets/map-cutouts/bird-70.png" alt="الخريطة التفاعلية">
+        <div class="p-body">
+          <h3>رَفيف AI</h3>
+          <p class="p-sub">محادثة علمية بالعربية نصاً وصوتاً حول طيور وموائل دبا.</p>
+          <span class="p-arrow">ابدأ المحادثة ←</span>
+        </div>
+      </a>
+
+      <a href="map.html" class="portal-card">
+        <div class="p-top">
+          <span class="p-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          </span>
+          <span class="p-badge">أخوار دبا</span>
+        </div>
+        <div class="p-body">
+          <h3>الخريطة التفاعلية</h3>
+          <p class="p-sub">استعرض مواقع الرصد ومسار الهجرة على سواحل وأخوار دبا.</p>
+          <span class="p-arrow">استكشف الخريطة ←</span>
         </div>
       </a>
     </section>
 
-    <div class="section-label">
+    <!-- Secondary 8 Sections -->
+    <div class="sec-head">
       <h2>أقسام المنصة العلمية</h2>
-      <span>كل قسم في صفحته المستقلة بلا تشتت</span>
+      <span>كل قسم في صفحته المستقلة</span>
     </div>
 
-    <section class="sections-grid" aria-label="أقسام المنصة">
-      <a href="sounds.html" class="mini-wing">
-        <div class="mini-wing-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        </div>
-        <div class="mini-wing-text">
-          <strong>مكتبة الأصوات</strong>
-          <span>299 تسجيلاً موثّقاً</span>
-        </div>
+    <section class="bento-secondary" aria-label="أقسام المنصة">
+      <a href="sounds.html" class="sec-tile">
+        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+        <div class="t-text"><strong>مكتبة الأصوات</strong><span>299 تسجيلاً موثّقاً</span></div>
       </a>
 
-      <a href="comparisons.html" class="mini-wing">
-        <div class="mini-wing-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
-        </div>
-        <div class="mini-wing-text">
-          <strong>المقارنات العلمية</strong>
-          <span>التمييز بين الأنواع المتشابهة</span>
-        </div>
+      <a href="comparisons.html" class="sec-tile">
+        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        <div class="t-text"><strong>المقارنات العلمية</strong><span>فروق الأنواع المتشابهة</span></div>
       </a>
 
-      <a href="articles.html" class="mini-wing">
-        <div class="mini-wing-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        </div>
-        <div class="mini-wing-text">
-          <strong>المقالات العلمية</strong>
-          <span>دراسات وموضوعات بيئية</span>
-        </div>
+      <a href="articles.html" class="sec-tile">
+        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <div class="t-text"><strong>المقالات العلمية</strong><span>دراسات وموضوعات بيئية</span></div>
       </a>
 
-      <a href="publications.html" class="mini-wing">
-        <div class="mini-wing-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </div>
-        <div class="mini-wing-text">
-          <strong>الكتب والإصدارات</strong>
-          <span>الدليل المطبوع والمنشورات</span>
-        </div>
+      <a href="publications.html" class="sec-tile">
+        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+        <div class="t-text"><strong>الكتب والإصدارات</strong><span>الدليل المطبوع وملفات PDF</span></div>
       </a>
 
-      <a href="gallery.html" class="mini-wing">
-        <div class="mini-wing-icon">
-          <img src="assets/map-cutouts/bird-71.png" alt="مكتبة الصور">
-        </div>
-        <div class="mini-wing-text">
-          <strong>مكتبة الصور والرسومات</strong>
-          <span>الصور الميدانية واللوحات</span>
-        </div>
+      <a href="gallery.html" class="sec-tile">
+        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+        <div class="t-text"><strong>مكتبة الصور والرسومات</strong><span>الصور الميدانية واللوحات</span></div>
       </a>
 
-      <a href="habitats.html" class="mini-wing">
-        <div class="mini-wing-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 20c2-1 4-1 6 0s4 1 6 0 4-1 6 0"/><path d="M12 16V7"/><path d="M12 11c-2.5 0-4.5-2-4.5-4.5C10 6.5 12 8.5 12 11z"/><path d="M12 9c2.5 0 4.5-2 4.5-4.5C14 4.5 12 6.5 12 9z"/></svg>
-        </div>
-        <div class="mini-wing-text">
-          <strong>الموائل والحياة الفطرية</strong>
-          <span>القرم والأخوار والسواحل</span>
-        </div>
+      <a href="habitats.html" class="sec-tile">
+        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <div class="t-text"><strong>الموائل والحياة الفطرية</strong><span>القرم والأخوار والسواحل</span></div>
       </a>
 
-      <a href="observations.html" class="mini-wing">
-        <div class="mini-wing-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>
-        </div>
-        <div class="mini-wing-text">
-          <strong>الرصد والبيانات</strong>
-          <span>توثيق المشاهدات الميدانية</span>
-        </div>
+      <a href="observations.html" class="sec-tile">
+        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div class="t-text"><strong>الرصد والبيانات</strong><span>توثيق المشاهدات الميدانية</span></div>
       </a>
 
-      <a href="quiz.html" class="mini-wing">
-        <div class="mini-wing-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </div>
-        <div class="mini-wing-text">
-          <strong>اختبر معرفتك</strong>
-          <span>تحدٍ تفاعلي للتعرف على الطيور</span>
-        </div>
+      <a href="quiz.html" class="sec-tile">
+        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <div class="t-text"><strong>اختبر معرفتك</strong><span>تحدٍ تفاعلي للطيور</span></div>
       </a>
+    </section>
+
+    <!-- Latest Platform Updates (Simple & Clean) -->
+    <section class="updates-panel" aria-label="آخر تحديثات المنصة">
+      <div class="updates-head">
+        <div class="updates-head-title">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>آخر جديد وتحديثات منصة رَفيف</span>
+        </div>
+        <span style="font-size:0.78rem;color:var(--muted);">ديسمبر 2026</span>
+      </div>
+      <div class="updates-grid">
+        <a href="encyclopedia.html" class="update-item">
+          <span class="update-date">تحديث علمي · جديد</span>
+          <strong>إدراج 25 لوحة تعرف علمية 2K للخواضات الساحلية</strong>
+          <p>أُضيفت اللوحات التوضيحية الموحّدة للأنواع من #32 إلى #56 داخل صفحات الموسوعة.</p>
+        </a>
+        <a href="index.html" class="update-item">
+          <span class="update-date">هوية جديدة</span>
+          <strong>اعتماد الشعار الجديد ومسمى «منصة رَفيف»</strong>
+          <p>تحديث الهوية البصرية وأيقونة تطبيق الهاتف وتبسيط بوابة الدخول للأقسام.</p>
+        </a>
+        <a href="identify.html" class="update-item">
+          <span class="update-date">أداة تفاعلية</span>
+          <strong>تطوير كاشف رَفيف للصوت والصورة و299 صوتاً موثّقاً</strong>
+          <p>تعرّف فوري بالصورة وتسجيل الصوت الحي مع مقارنة بتسجيلات Xeno-canto الموثّقة.</p>
+        </a>
+      </div>
     </section>
 
   </main>
 
-  <!-- Compact Official Footer -->
-  <footer class="portal-footer">
-    <div class="portal-footer-inner">
-      <div class="footer-brand-row">
-        <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار منصة رَفيف">
-        <span><strong>منصة رَفيف | RAFEF</strong> — هيئة البيئة · إدارة البيئة بمحافظة مسندم · مركز البيئة بولاية دبا</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-        <button id="pwaInstallBtn" class="install-btn" type="button">تثبيت التطبيق على الهاتف</button>
-        <span>© 2026 منصة رَفيف</span>
-      </div>
+  <!-- Minimal Institutional Footer -->
+  <footer class="site-footer-min">
+    <div class="wrap footer-row">
+      <span>© 2026 <strong>منصة رَفيف | RAFEF</strong> — هيئة البيئة · إدارة البيئة بمحافظة مسندم · مركز البيئة بولاية دبا</span>
+      <button id="pwaInstallBtn" class="install-btn" type="button">تثبيت التطبيق على الهاتف</button>
     </div>
   </footer>
 
   <script>
-    // Register PWA Service Worker & Install Button
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () {});
