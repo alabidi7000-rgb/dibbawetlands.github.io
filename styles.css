@@ -6208,3 +6208,20 @@ img[src*="assets/plates/"] {
   color: #F2C96B !important;
   border: 1px solid rgba(242, 201, 107, 0.45) !important;
 }
+
+/* Larger, comfortably inset pure-white RAFEF logo in shared inner header */
+.site-header.site-header--clean {
+  height: 78px !important;
+}
+.ea-header-lockup {
+  padding-inline-start: 0.75rem;
+}
+.rafef-header-white-logo {
+  height: 62px !important;
+  width: auto !important;
+}
+@media (max-width: 640px) {
+  .rafef-header-white-logo {
+    height: 48px !important;
+  }
+}

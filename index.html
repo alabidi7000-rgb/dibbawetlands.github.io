@@ -106,27 +106,17 @@
     .ea-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      padding-inline-start: 1.75rem;
     }
     .rafef-white-logo {
-      height: 54px;
+      height: 74px;
       width: auto;
       display: block;
-      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.22));
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.25));
+      transition: transform 0.2s ease;
     }
-    .ea-titles {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.35;
-    }
-    .ea-titles strong {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-    .ea-titles span {
-      font-size: 0.75rem;
-      color: var(--ink-soft);
+    .ea-lockup:hover .rafef-white-logo {
+      transform: scale(1.03);
     }
 
     .nav-links {
@@ -661,12 +651,8 @@
   <!-- Top Official Glass Navbar -->
   <header class="portal-nav">
     <div class="shell portal-nav-inner">
-      <a href="index.html" class="ea-lockup" aria-label="منصة رَفيف — هيئة البيئة">
+      <a href="index.html" class="ea-lockup" aria-label="منصة رَفيف">
         <img src="assets/brand/rafef-dibba-white.png" alt="شعار منصة رَفيف" class="rafef-white-logo">
-        <div class="ea-titles">
-          <strong>إدارة البيئة بمحافظة مسندم</strong>
-          <span>مركز البيئة بولاية دبا</span>
-        </div>
       </a>
 
       <nav class="nav-links" aria-label="التنقل الرئيسي">
