@@ -30,51 +30,61 @@
       .replace(/'/g, '&#39;');
   }
 
+  const CORE_NAV_IDS = ['encyclopedia', 'identify', 'rafef-ai', 'map', 'sounds'];
+
   function renderSharedHeader() {
     const mount = document.getElementById('rafefHeaderMount');
     if (!mount) return;
     const activePage = document.body.dataset.page || '';
 
-    const navLinksHtml = NAV_ITEMS.map((item) => {
+    const coreLinksHtml = NAV_ITEMS.filter((item) => CORE_NAV_IDS.includes(item.id)).map((item) => {
       const cls = item.id === activePage ? 'nav-link active' : 'nav-link';
       return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
     }).join('');
 
-    const mobileLinksHtml = NAV_ITEMS.map((item) => {
+    const allDrawerLinksHtml = NAV_ITEMS.map((item) => {
       const cls = item.id === activePage ? 'active' : '';
       return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
-    }).join('');
+    }).join('') + `<a href="gallery.html" class="${activePage === 'gallery' ? 'active' : ''}">مكتبة الصور والرسومات</a>`
+      + `<a href="observations.html" class="${activePage === 'observations' ? 'active' : ''}">الرصد والبيانات</a>`;
 
     mount.innerHTML = `
-      <header class="site-header" id="siteHeader">
+      <header class="site-header site-header--clean" id="siteHeader">
         <div class="container header-inner">
-          <a href="index.html" class="brand" aria-label="منصة رفيف — RAFEF">
-            <span class="brand-mark brand-mark-emblem" aria-hidden="true">
-              <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار منصة رفيف">
-            </span>
-            <span class="brand-text">
-              <span class="brand-title">منصة رفيف</span>
-              <span class="brand-sub-latin" dir="ltr"><span class="brand-sub-dot"></span>RAFEF<span class="brand-sub-dot"></span></span>
-            </span>
-          </a>
+          <div class="header-right-group">
+            <a href="index.html" class="back-home-pill" aria-label="العودة إلى الصفحة الرئيسية">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span>الرئيسية</span>
+            </a>
+            <a href="index.html" class="brand brand--compact" aria-label="منصة رَفيف — RAFEF">
+              <span class="brand-mark brand-mark-emblem" aria-hidden="true">
+                <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار منصة رَفيف">
+              </span>
+              <span class="brand-text">
+                <span class="brand-title">منصة رَفيف</span>
+                <span class="brand-sub-latin" dir="ltr">RAFEF</span>
+              </span>
+            </a>
+          </div>
 
-          <nav class="main-nav main-nav-platform" aria-label="التنقل الرئيسي">
-            ${navLinksHtml}
-            <a href="observations.html" class="nav-cta${activePage === 'observations' ? ' active' : ''}">الرصد والبيانات</a>
+          <nav class="main-nav main-nav--clean" aria-label="التنقل السريع">
+            ${coreLinksHtml}
           </nav>
 
-          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <button type="button" class="sections-drawer-btn" id="mobileMenuBtn" aria-label="كل الأقسام" aria-expanded="false" aria-controls="mobileNav">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="4" y1="7" x2="20" y2="7"/>
               <line x1="4" y1="12" x2="20" y2="12"/>
               <line x1="4" y1="17" x2="20" y2="17"/>
             </svg>
+            <span>الأقسام</span>
           </button>
         </div>
       </header>
-      <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الجوال">
-        ${mobileLinksHtml}
-        <a href="observations.html" class="btn btn-primary">الرصد والبيانات</a>
+      <nav class="mobile-nav mobile-nav--clean" id="mobileNav" aria-label="جميع أقسام المنصة">
+        <div class="mobile-nav-grid">
+          ${allDrawerLinksHtml}
+        </div>
       </nav>
     `;
 
@@ -83,7 +93,7 @@
     const mobileNav = document.getElementById('mobileNav');
 
     window.addEventListener('scroll', () => {
-      if (siteHeader) siteHeader.classList.toggle('scrolled', window.scrollY > 18);
+      if (siteHeader) siteHeader.classList.toggle('scrolled', window.scrollY > 14);
     }, { passive: true });
 
     if (mobileMenuBtn && mobileNav) {
@@ -103,58 +113,32 @@
   function renderSharedFooter() {
     const mount = document.getElementById('rafefFooterMount');
     if (!mount) return;
-    const totalBirds = typeof GUIDE_BIRDS !== 'undefined' ? GUIDE_BIRDS.length : 76;
 
     mount.innerHTML = `
-      <footer class="site-footer">
+      <footer class="site-footer site-footer--clean">
         <div class="container">
-          <div class="footer-grid">
-            <div>
-              <div class="footer-brand-lockup">
-                <img src="assets/brand/rafef-dibba-white.png" alt="الشعار الرسمي لمنصة رفيف" class="footer-brand-logo">
-                <div class="footer-brand-titles">
-                  <div class="footer-brand">منصة رفيف</div>
-                  <div class="footer-brand-latin" dir="ltr">• RAFEF •</div>
-                </div>
+          <div class="footer-clean-top">
+            <div class="footer-clean-inst">
+              <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان" class="footer-ea-img">
+              <div>
+                <strong>إدارة البيئة بمحافظة مسندم</strong>
+                <span>مركز البيئة بولاية دبا · سلطنة عُمان</span>
               </div>
-              <p class="footer-desc">
-                منصة علمية رقمية متخصصة في توثيق واستكشاف الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان — وتضم إصدار <strong>دليل طيور السواحل والأراضي الرطبة بولاية دبا</strong>.
-              </p>
             </div>
 
-            <div>
-              <div class="footer-heading">أقسام المنصة</div>
-              <ul class="footer-links">
-                <li><a href="index.html">الصفحة الرئيسية</a></li>
-                <li><a href="encyclopedia.html">موسوعة الطيور (${totalBirds} نوعاً)</a></li>
-                <li><a href="comparisons.html">المقارنات العلمية</a></li>
-                <li><a href="articles.html">المقالات والموضوعات</a></li>
-                <li><a href="publications.html">الكتب والإصدارات</a></li>
-                <li><a href="gallery.html">مكتبة الصور والرسومات</a></li>
-                <li><a href="sounds.html">مكتبة الأصوات الموثّقة</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <div class="footer-heading">الموائل والرصد والإشراف</div>
-              <ul class="footer-links">
-                <li><a href="habitats.html">الحياة الفطرية والموائل في دبا</a></li>
-                <li><a href="observations.html">الرصد والبيانات الميدانية</a></li>
-                <li><a href="map.html">الخرائط ومواقع الرصد</a></li>
-                <li style="margin-top:0.5rem;">
-                  <div class="ea-logo-plate ea-logo-plate--footer">
-                    <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان">
-                  </div>
-                  <div><strong>إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</strong></div>
-                </li>
-                <li>سلطنة عُمان</li>
-              </ul>
+            <div class="footer-clean-links">
+              <a href="index.html">الرئيسية</a>
+              <a href="encyclopedia.html">الموسوعة</a>
+              <a href="identify.html">كاشف رَفيف</a>
+              <a href="rafef-ai.html">رَفيف AI</a>
+              <a href="map.html">الخريطة</a>
+              <a href="sounds.html">الأصوات</a>
             </div>
           </div>
 
-          <div class="footer-bottom">
-            <span>© 2026 منصة رفيف | RAFEF — منصة توثيق الطيور والأراضي الرطبة بولاية دبا.</span>
-            <span>حقوق التسجيلات الصوتية محفوظة لمساهمي <a href="https://xeno-canto.org" target="_blank" rel="noopener" style="color:#E8C587;text-decoration:underline;">Xeno-canto</a> وفق تراخيص المشاع الإبداعي المبيّنة أسفل كل تسجيل.</span>
+          <div class="footer-clean-bottom">
+            <span>© 2026 <strong>منصة رَفيف | RAFEF</strong> — توثيق الطيور والأراضي الرطبة بولاية دبا.</span>
+            <span>حقوق التسجيلات الصوتية محفوظة لمساهمي <a href="https://xeno-canto.org" target="_blank" rel="noopener">Xeno-canto</a> وفق تراخيص المشاع الإبداعي.</span>
           </div>
         </div>
       </footer>
