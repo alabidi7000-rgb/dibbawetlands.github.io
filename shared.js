@@ -56,12 +56,8 @@
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               <span>الرئيسية</span>
             </a>
-            <a href="index.html" class="ea-header-lockup" aria-label="منصة رَفيف — هيئة البيئة">
+            <a href="index.html" class="ea-header-lockup" aria-label="منصة رَفيف">
               <img src="assets/brand/rafef-dibba-white.png" alt="شعار منصة رَفيف" class="rafef-header-white-logo">
-              <span class="ea-header-titles">
-                <strong>إدارة البيئة بمحافظة مسندم</strong>
-                <span>مركز البيئة بولاية دبا</span>
-              </span>
             </a>
           </div>
 
