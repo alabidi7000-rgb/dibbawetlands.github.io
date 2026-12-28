@@ -9,7 +9,7 @@
 
   const NAV_ITEMS = [
     { id: 'home', label: 'الرئيسية', href: 'index.html' },
-    { id: 'encyclopedia', label: 'موسوعة الطيور', href: 'index.html#guide' },
+    { id: 'encyclopedia', label: 'موسوعة الطيور', href: 'encyclopedia.html' },
     { id: 'identify', label: 'كاشف رَفيف', href: 'identify.html' },
     { id: 'rafef-ai', label: 'رَفيف AI', href: 'rafef-ai.html' },
     { id: 'quiz', label: 'اختبر معرفتك', href: 'quiz.html' },
@@ -126,7 +126,7 @@
               <div class="footer-heading">أقسام المنصة</div>
               <ul class="footer-links">
                 <li><a href="index.html">الصفحة الرئيسية</a></li>
-                <li><a href="index.html#guide">موسوعة الطيور (${totalBirds} نوعاً)</a></li>
+                <li><a href="encyclopedia.html">موسوعة الطيور (${totalBirds} نوعاً)</a></li>
                 <li><a href="comparisons.html">المقارنات العلمية</a></li>
                 <li><a href="articles.html">المقالات والموضوعات</a></li>
                 <li><a href="publications.html">الكتب والإصدارات</a></li>
