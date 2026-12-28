@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>منصة رَفيف | RAFEF — البوابة العلمية لطيور السواحل والأراضي الرطبة في دبا</title>
   <meta name="description" content="منصة رَفيف (RAFEF) — البوابة العلمية الرقمية لطيور السواحل والأراضي الرطبة في ولاية دبا بمحافظة مسندم، سلطنة عُمان.">
-  <meta name="theme-color" content="#0A3B36">
+  <meta name="theme-color" content="#07343B">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
@@ -30,642 +30,852 @@
 
   <style>
     :root {
-      /* Airy Modern Coastal Luxury Palette — harmonized with the new RAFEF logo */
-      --bg-canvas: #F3F7F6;
-      --bg-surface: #FFFFFF;
-      --emerald-deep: #093530;
-      --emerald-mid: #0F5E56;
-      --emerald-soft: #E7F3F1;
-      --amber: #E07A22;
-      --amber-soft: #FDF1E6;
-      --ink: #0E2320;
-      --muted: #566E6A;
-      --border: rgba(9, 53, 48, 0.09);
-      --border-strong: rgba(15, 94, 86, 0.24);
-      --shadow-sm: 0 4px 16px rgba(9, 53, 48, 0.045);
-      --shadow-md: 0 14px 36px rgba(9, 53, 48, 0.09);
-      --radius-lg: 22px;
-      --radius-md: 16px;
+      --bg-top: #0B4F5C;
+      --bg-mid: #083B3D;
+      --bg-bot: #052225;
+      --glass-bg: rgba(255, 255, 255, 0.065);
+      --glass-bg-hover: rgba(255, 255, 255, 0.13);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-strong: rgba(255, 255, 255, 0.32);
+      --accent: #E88B2B;
+      --accent-hover: #F39B3E;
+      --gold: #F2C96B;
+      --ink: #FFFFFF;
+      --ink-soft: rgba(255, 255, 255, 0.80);
+      --ink-muted: rgba(255, 255, 255, 0.62);
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html, body { height: 100%; }
     body {
       margin: 0;
       font-family: 'IBM Plex Sans Arabic', sans-serif;
-      background:
-        radial-gradient(circle at 85% 0%, rgba(15, 94, 86, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 12% 35%, rgba(224, 122, 34, 0.05) 0%, transparent 40%),
-        var(--bg-canvas);
       color: var(--ink);
+      background:
+        radial-gradient(circle at 82% 14%, rgba(22, 138, 125, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 14% 78%, rgba(14, 96, 122, 0.32) 0%, transparent 48%),
+        linear-gradient(168deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
 
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
+    /* Subtle geometric constellation mesh backdrop (like Omani portals) */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.14;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.5) 1px, transparent 1.5px),
+        radial-gradient(circle at 75% 65%, rgba(255,255,255,0.45) 1px, transparent 1.5px),
+        linear-gradient(30deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(150deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 160px 160px, 210px 210px, 90px 90px, 90px 90px;
     }
 
-    /* ===== TOP INSTITUTIONAL HEADER (Environment Authority Logo Large + Stacked Titles) ===== */
-    .top-bar {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .top-bar-inner {
-      max-width: 1120px;
+    .shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1340px;
+      width: 100%;
       margin: 0 auto;
-      padding: 0.95rem 1.25rem 0.85rem;
+      padding: 0 1.4rem;
+    }
+
+    /* ===== TOP GLASS NAVBAR (Official EA Lockup + Clean Nav + Primary CTA) ===== */
+    .portal-nav {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(5, 34, 37, 0.28);
+      backdrop-filter: blur(12px);
+    }
+    .portal-nav-inner {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 0;
+    }
+    .ea-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .ea-plate {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      padding: 0.3rem 0.6rem;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      gap: 0.35rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     }
-    .top-ea-logo {
-      height: 64px;
+    .ea-plate img {
+      height: 44px;
       width: auto;
       display: block;
-      margin-bottom: 0.15rem;
     }
-    .top-ea-line1 {
-      font-size: 0.96rem;
+    .ea-titles {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+    }
+    .ea-titles strong {
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--emerald-deep);
-      line-height: 1.35;
+      color: #FFFFFF;
     }
-    .top-ea-line2 {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--emerald-mid);
-      line-height: 1.35;
+    .ea-titles span {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
     }
 
-    /* ===== FRAMED EDITORIAL DIBBA HERO COVER ===== */
-    .hero-section {
-      padding: 1.25rem 0 1.6rem;
-    }
-    .hero-frame {
-      position: relative;
-      border-radius: 28px;
-      overflow: hidden;
-      min-height: 360px;
+    .nav-links {
       display: flex;
       align-items: center;
-      background: var(--emerald-deep);
-      box-shadow: 0 20px 50px rgba(9, 53, 48, 0.16);
+      gap: 0.25rem;
     }
-    .hero-frame img.cover-img {
+    .nav-links a {
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: #FFFFFF;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .nav-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease;
+    }
+    .nav-icon-btn:hover { background: var(--glass-bg-hover); }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.5rem 1.05rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(232, 139, 43, 0.34);
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .cta-pill:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ===== MAIN EXECUTIVE STAGE (2-Column Hero + Side Updates Panel) ===== */
+    .stage-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.25rem 0 1.35rem;
+      gap: 1.05rem;
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.95fr) minmax(300px, 1fr);
+      gap: 1.05rem;
+      align-items: stretch;
+    }
+
+    /* Right Hero Showcase Card (Large RAFEF Logo + Dibba Coast Cover + Slider) */
+    .hero-showcase {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 390px;
+      background: #06282C;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.26);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .hero-slide-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 46%;
+      object-position: center 45%;
+      transition: opacity 0.45s ease;
     }
-    .hero-overlay {
+    .hero-showcase-scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         105deg,
-        rgba(9, 53, 48, 0.34) 0%,
-        rgba(9, 53, 48, 0.72) 52%,
-        rgba(9, 53, 48, 0.93) 100%
+        rgba(5, 34, 37, 0.25) 0%,
+        rgba(5, 34, 37, 0.64) 48%,
+        rgba(5, 34, 37, 0.92) 100%
       );
     }
-    .hero-content {
+    .hero-showcase-body {
       position: relative;
       z-index: 2;
-      width: 100%;
-      padding: 2.2rem 2.5rem;
+      padding: 2rem 2.2rem 1.7rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 2rem;
-      color: #FFFFFF;
+      gap: 1.6rem;
     }
-    .hero-copy {
-      max-width: 580px;
+    .hero-text-col {
+      max-width: 520px;
     }
-    .hero-kicker {
+    .hero-tag {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: #F8D5B4;
+      color: var(--gold);
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(8px);
-      padding: 0.32rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.28rem 0.8rem;
       border-radius: 999px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
-    .hero-title {
-      margin: 0 0 0.55rem;
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
+    .hero-showcase h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.8rem, 3.2vw, 2.55rem);
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+      line-height: 1.22;
     }
-    .hero-desc {
-      margin: 0;
-      font-size: 0.98rem;
-      line-height: 1.7;
-      color: rgba(255, 255, 255, 0.9);
+    .hero-showcase p {
+      margin: 0 0 1.15rem;
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--ink-soft);
     }
-    .hero-seal {
+    .hero-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .hero-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #FFFFFF;
+      color: #07343B;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hero-primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .hero-ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.58rem 1.1rem;
+      border-radius: 10px;
+      backdrop-filter: blur(8px);
+      transition: background 0.16s ease;
+    }
+    .hero-ghost-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Single Large Prominent RAFEF Logo inside Hero */
+    .hero-rafef-logo {
       flex-shrink: 0;
       width: 196px;
       height: 196px;
-      border-radius: 32px;
-      background: rgba(255, 255, 255, 0.97);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.96);
       padding: 16px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 0 3px rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .hero-seal img {
+    .hero-rafef-logo img {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
 
-    /* ===== SECTION HEADINGS ===== */
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin: 1.8rem 0 0.95rem;
-    }
-    .sec-head h2 {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--emerald-deep);
-    }
-    .sec-head span {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* ===== PROFESSIONAL BENTO GRID (4 FEATURE PORTALS) ===== */
-    .bento-primary {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .portal-card {
-      position: relative;
+    /* Left Side Glass Panel (Announcements + Latest Updates — exact home.moe.gov.om style!) */
+    .side-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      padding: 1.05rem 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.1rem;
-      padding: 1.35rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      min-height: 186px;
+      gap: 0.9rem;
     }
-    .portal-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-    .portal-card--featured {
-      background: linear-gradient(155deg, var(--emerald-deep) 0%, var(--emerald-mid) 100%);
-      color: #FFFFFF;
-      border-color: transparent;
-    }
-    .portal-card--featured .p-sub { color: rgba(255, 255, 255, 0.8); }
-    .portal-card--featured .p-icon {
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-    }
-    .portal-card--featured .p-arrow { color: #F8D5B4; }
-
-    .p-top {
+    .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      margin-bottom: 0.55rem;
     }
-    .p-icon {
-      width: 48px;
+    .panel-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .panel-head-link {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      transition: color 0.16s ease;
+    }
+    .panel-head-link:hover { color: var(--gold); }
+
+    .notice-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .notice-box p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .notice-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.15rem;
+    }
+    .notice-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(232, 139, 43, 0.22);
+      color: var(--gold);
+    }
+    .notice-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .notice-arrows button {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.07);
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+    }
+    .notice-arrows button:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .news-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.45rem;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .news-item:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .news-thumb {
+      width: 68px;
       height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #06282C;
+    }
+    .news-meta { min-width: 0; }
+    .news-meta strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #FFFFFF;
+    }
+    .news-meta span {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* ===== BOTTOM 6-PORTAL GLASS ROW (exact home.moe.gov.om row of 6 cards!) ===== */
+    .portals-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .portal-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.95rem 1rem;
       border-radius: 14px;
-      background: var(--emerald-soft);
-      color: var(--emerald-mid);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .portal-tile:hover {
+      transform: translateY(-3px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+    }
+    .tile-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .p-icon--amber {
-      background: var(--amber-soft);
-      color: var(--amber);
+    .tile-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.75;
     }
-    .p-icon svg {
+    .tile-text { min-width: 0; }
+    .tile-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tile-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tile-chevron {
       width: 24px;
       height: 24px;
-      stroke-width: 1.9;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+      flex-shrink: 0;
     }
-    .p-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.22rem 0.6rem;
+
+    /* ===== SLEEK BOTTOM CAPSULE FOOTER ===== */
+    .portal-footer {
+      position: relative;
+      z-index: 5;
+      padding: 0.85rem 0 1.2rem;
+      text-align: center;
+    }
+    .footer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.36rem 0.85rem;
       border-radius: 999px;
-      background: rgba(15, 94, 86, 0.08);
-      color: var(--emerald-mid);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.77rem;
+      color: var(--ink-soft);
+      transition: background 0.16s ease, color 0.16s ease;
     }
-    .portal-card--featured .p-badge {
+    .footer-pill:hover {
       background: rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
     }
-    .p-body h3 {
-      margin: 0 0 0.3rem;
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-    .p-sub {
-      margin: 0;
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-    .p-arrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.78rem;
+    .install-pill {
+      display: none;
+      cursor: pointer;
+      font-family: inherit;
+      background: rgba(232, 139, 43, 0.2);
+      border-color: rgba(232, 139, 43, 0.45);
+      color: var(--gold);
       font-weight: 600;
-      color: var(--emerald-mid);
-      margin-top: 0.25rem;
+    }
+    .install-pill.visible { display: inline-flex; }
+    .footer-copy {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
     }
 
-    /* ===== SECONDARY CLEAN TILE GRID (8 SECTIONS) ===== */
-    .bento-secondary {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-    .sec-tile {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      padding: 0.95rem 1.05rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .sec-tile:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-    .t-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--bg-canvas);
-      color: var(--emerald-deep);
+    /* Floating RAFEF AI Quick Bubble (bottom-left like home.moe.gov.om) */
+    .ai-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 40;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      box-shadow: 0 10px 26px rgba(232, 139, 43, 0.42);
+      transition: transform 0.18s ease, background 0.18s ease;
     }
-    .t-icon svg {
-      width: 20px;
-      height: 20px;
-      stroke-width: 1.9;
+    .ai-fab:hover {
+      transform: scale(1.07);
+      background: var(--accent-hover);
     }
-    .t-text { min-width: 0; }
-    .t-text strong {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .t-text span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 0.1rem;
-    }
-
-    /* ===== LATEST PLATFORM UPDATES (CLEAN COMPACT STRIP) ===== */
-    .updates-panel {
-      margin-top: 2rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.25rem 1.4rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .updates-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0.9rem;
-    }
-    .updates-head-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--emerald-deep);
-    }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--amber);
-      display: inline-block;
-    }
-    .updates-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-    .update-item {
-      padding: 0.85rem 1rem;
-      border-radius: 14px;
-      background: var(--bg-canvas);
-      border: 1px solid rgba(9, 53, 48, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      transition: border-color 0.18s ease;
-    }
-    .update-item:hover { border-color: var(--border-strong); }
-    .update-date {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--amber);
-    }
-    .update-item strong {
-      font-size: 0.88rem;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-    .update-item p {
-      margin: 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* ===== MINIMAL FOOTER ===== */
-    .site-footer-min {
-      margin-top: 2.2rem;
-      padding: 1.35rem 0 2rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .install-btn {
-      display: none;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--emerald-deep);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 999px;
-      padding: 0.48rem 1.05rem;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .install-btn.visible { display: inline-flex; }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 980px) {
-      .bento-primary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bento-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .updates-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1180px) {
+      .nav-links { display: none; }
+      .portals-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    @media (max-width: 680px) {
-      .top-ea-logo { height: 54px; }
-      .top-ea-line1 { font-size: 0.88rem; }
-      .top-ea-line2 { font-size: 0.8rem; }
-      .hero-frame { min-height: 310px; border-radius: 22px; }
-      .hero-content {
+    @media (max-width: 920px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .hero-showcase { min-height: 330px; }
+      .portals-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 0 0.9rem; }
+      .ea-plate img { height: 38px; }
+      .ea-titles strong { font-size: 0.78rem; }
+      .ea-titles span { font-size: 0.68rem; }
+      .hero-showcase-body {
         flex-direction: column-reverse;
-        align-items: center;
         text-align: center;
-        padding: 1.6rem 1.25rem;
-        gap: 1.1rem;
+        padding: 1.45rem 1.15rem;
+        gap: 1rem;
       }
-      .hero-seal { width: 148px; height: 148px; border-radius: 26px; padding: 12px; }
-      .bento-primary { grid-template-columns: 1fr; }
-      .portal-card { min-height: auto; }
-      .bento-secondary { grid-template-columns: 1fr; }
+      .hero-btn-row { justify-content: center; }
+      .hero-rafef-logo { width: 144px; height: 144px; border-radius: 22px; padding: 12px; }
+      .portals-row { grid-template-columns: 1fr; }
+      .cta-pill span { display: none; }
+      .ai-fab { width: 46px; height: 46px; bottom: 14px; left: 14px; }
     }
   </style>
 </head>
 <body>
+  <div class="mesh-bg" aria-hidden="true"></div>
 
-  <!-- Official Institutional Header (Large EA Logo + Stacked Musandam & Dibba Titles) -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان" class="top-ea-logo">
-      <div class="top-ea-line1">إدارة البيئة بمحافظة مسندم</div>
-      <div class="top-ea-line2">مركز البيئة بولاية دبا</div>
+  <!-- Top Official Glass Navbar -->
+  <header class="portal-nav">
+    <div class="shell portal-nav-inner">
+      <div class="ea-lockup">
+        <div class="ea-plate">
+          <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان">
+        </div>
+        <div class="ea-titles">
+          <strong>إدارة البيئة بمحافظة مسندم</strong>
+          <span>مركز البيئة بولاية دبا</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="encyclopedia.html">موسوعة الطيور</a>
+        <a href="identify.html">كاشف رَفيف</a>
+        <a href="map.html">الخرائط</a>
+        <a href="sounds.html">الأصوات</a>
+        <a href="articles.html">المقالات</a>
+        <a href="publications.html">الإصدارات</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="encyclopedia.html" class="nav-icon-btn" title="البحث في الموسوعة" aria-label="البحث في الموسوعة">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </a>
+        <a href="rafef-ai.html" class="cta-pill">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>اسأل رَفيف AI</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
+  <!-- Main Executive Portal Stage -->
+  <main class="shell stage-main">
 
-    <!-- Scenic Dibba Cover -->
-    <section class="hero-section" aria-label="واجهة المنصة">
-      <div class="hero-frame">
-        <img src="assets/dibba-coast-real.jpg" alt="ساحل وجبال ولاية دبا بمحافظة مسندم — سلطنة عُمان" class="cover-img">
-        <div class="hero-overlay" aria-hidden="true"></div>
-        <div class="hero-content">
-          <div class="hero-copy">
-            <div class="hero-kicker">سلطنة عُمان · ولاية دبا · 76 نوعاً موثّقاً</div>
-            <h1 class="hero-title">منصة رَفيف للطيور والأراضي الرطبة</h1>
-            <p class="hero-desc">بوابة علمية رقمية مبسّطة لتوثيق الطيور الساحلية والمائية وأصواتها وموائلها في ولاية دبا. اختر القسم الذي تريده مباشرةً.</p>
+    <section class="top-grid">
+      <!-- Right Main Visual Showcase (Dibba Coast + Large Single RAFEF Logo) -->
+      <div class="hero-showcase">
+        <img id="heroSlideImg" src="assets/dibba-coast-real.jpg" alt="ساحل وجبال ولاية دبا بمحافظة مسندم — سلطنة عُمان" class="hero-slide-img">
+        <div class="hero-showcase-scrim" aria-hidden="true"></div>
+        <div class="hero-showcase-body">
+          <div class="hero-text-col">
+            <div class="hero-tag">سلطنة عُمان · ولاية دبا · 76 نوعاً موثّقاً</div>
+            <h1>منصة رَفيف للطيور والأراضي الرطبة</h1>
+            <p>البوابة العلمية الرقمية المتخصصة في توثيق طيور السواحل والأراضي الرطبة في ولاية دبا، مع اللوحات العلمية 2K والأصوات الموثّقة والخريطة التفاعلية.</p>
+            <div class="hero-btn-row">
+              <a href="encyclopedia.html" class="hero-primary-btn">تصفح موسوعة الطيور (76) ←</a>
+              <a href="identify.html" class="hero-ghost-btn">كاشف رَفيف (صورة وصوت)</a>
+            </div>
           </div>
-          <div class="hero-seal">
+          <div class="hero-rafef-logo">
             <img src="assets/brand/rafef-dibba-emblem.png" alt="الشعار الرسمي لمنصة رَفيف">
           </div>
         </div>
       </div>
+
+      <!-- Left Side Glass Panel (Updates Carousel + Latest Platform News) -->
+      <aside class="side-panel" aria-label="إعلانات وآخر تحديثات منصة رَفيف">
+        <div>
+          <div class="panel-head">
+            <div class="panel-head-title">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              <span>تحديثات المنصة</span>
+            </div>
+            <a href="encyclopedia.html" class="panel-head-link">استعراض الكل ←</a>
+          </div>
+          <div class="notice-box">
+            <p id="noticeText">تم إدراج 25 لوحة تعرف علمية 2K جديدة للطيور الخواضة الساحلية (#32–#56) داخل صفحات الموسوعة.</p>
+            <div class="notice-controls">
+              <span id="noticeBadge" class="notice-badge">تحديث جديد</span>
+              <div class="notice-arrows">
+                <button type="button" onclick="stepNotice(-1)" aria-label="السابق">‹</button>
+                <span id="noticeCounter">1 / 3</span>
+                <button type="button" onclick="stepNotice(1)" aria-label="التالي">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel-head">
+            <div class="panel-head-title">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+              <span>آخر الجديد</span>
+            </div>
+            <a href="articles.html" class="panel-head-link">المقالات ←</a>
+          </div>
+          <div class="news-list">
+            <a href="encyclopedia.html" class="news-item">
+              <img src="assets/plates/plate-32.jpg" alt="لوحات الخواضات 2K" class="news-thumb">
+              <div class="news-meta">
+                <strong>إدراج 25 لوحة علمية 2K للخواضات الساحلية</strong>
+                <span>28 ديسمبر 2026</span>
+              </div>
+            </a>
+            <a href="identify.html" class="news-item">
+              <img src="assets/dibba-baya-beach-real.jpg" alt="كاشف رَفيف" class="news-thumb">
+              <div class="news-meta">
+                <strong>تفعيل التعرّف الصوتي والبصري في كاشف رَفيف</strong>
+                <span>26 ديسمبر 2026</span>
+              </div>
+            </a>
+            <a href="map.html" class="news-item">
+              <img src="assets/musandam-khor-aerial-real.jpg" alt="خريطة دبا" class="news-thumb">
+              <div class="news-meta">
+                <strong>إطلاق الخريطة التفاعلية لسواحل وأخوار دبا</strong>
+                <span>25 ديسمبر 2026</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </aside>
     </section>
 
-    <!-- Primary 4 Portals (Clean Minimal Architectural Icons — No Bird Clutter) -->
-    <div class="sec-head">
-      <h2>البوابات الرئيسية</h2>
-      <span>وصول مباشر لأهم أدوات المنصة</span>
-    </div>
-
-    <section class="bento-primary" aria-label="البوابات الرئيسية">
-      <a href="encyclopedia.html" class="portal-card portal-card--featured">
-        <div class="p-top">
-          <span class="p-icon">
+    <!-- Bottom 6 Glass Service Portals Row (exact home.moe.gov.om style) -->
+    <section class="portals-row" aria-label="الأقسام الرئيسية">
+      <a href="encyclopedia.html" class="portal-tile">
+        <div class="tile-right">
+          <span class="tile-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
           </span>
-          <span class="p-badge">76 نوعاً</span>
+          <div class="tile-text">
+            <strong>موسوعة الطيور</strong>
+            <span>76 نوعاً موثّقاً</span>
+          </div>
         </div>
-        <div class="p-body">
-          <h3>موسوعة الطيور</h3>
-          <p class="p-sub">البطاقات العلمية الكاملة، اللوحات 2K، وشريط التواجد الشهري.</p>
-          <span class="p-arrow">تصفح الموسوعة ←</span>
-        </div>
+        <span class="tile-chevron">‹</span>
       </a>
 
-      <a href="identify.html" class="portal-card">
-        <div class="p-top">
-          <span class="p-icon p-icon--amber">
+      <a href="identify.html" class="portal-tile">
+        <div class="tile-right">
+          <span class="tile-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
           </span>
-          <span class="p-badge">صورة + صوت</span>
+          <div class="tile-text">
+            <strong>كاشف رَفيف</strong>
+            <span>صورة وصوت حي</span>
+          </div>
         </div>
-        <div class="p-body">
-          <h3>كاشف رَفيف</h3>
-          <p class="p-sub">ارفع صورة طائر أو سجّل صوته للتعرّف الفوري عليه.</p>
-          <span class="p-arrow">افتح الكاشف ←</span>
-        </div>
+        <span class="tile-chevron">‹</span>
       </a>
 
-      <a href="rafef-ai.html" class="portal-card">
-        <div class="p-top">
-          <span class="p-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
-          </span>
-          <span class="p-badge">مساعد ذكي</span>
-        </div>
-        <div class="p-body">
-          <h3>رَفيف AI</h3>
-          <p class="p-sub">محادثة علمية بالعربية نصاً وصوتاً حول طيور وموائل دبا.</p>
-          <span class="p-arrow">ابدأ المحادثة ←</span>
-        </div>
-      </a>
-
-      <a href="map.html" class="portal-card">
-        <div class="p-top">
-          <span class="p-icon">
+      <a href="map.html" class="portal-tile">
+        <div class="tile-right">
+          <span class="tile-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
           </span>
-          <span class="p-badge">أخوار دبا</span>
+          <div class="tile-text">
+            <strong>الخرائط</strong>
+            <span>سواحل وأخوار دبا</span>
+          </div>
         </div>
-        <div class="p-body">
-          <h3>الخريطة التفاعلية</h3>
-          <p class="p-sub">استعرض مواقع الرصد ومسار الهجرة على سواحل وأخوار دبا.</p>
-          <span class="p-arrow">استكشف الخريطة ←</span>
+        <span class="tile-chevron">‹</span>
+      </a>
+
+      <a href="sounds.html" class="portal-tile">
+        <div class="tile-right">
+          <span class="tile-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </span>
+          <div class="tile-text">
+            <strong>الأصوات</strong>
+            <span>299 تسجيلاً موثّقاً</span>
+          </div>
         </div>
-      </a>
-    </section>
-
-    <!-- Secondary 8 Sections -->
-    <div class="sec-head">
-      <h2>أقسام المنصة العلمية</h2>
-      <span>كل قسم في صفحته المستقلة</span>
-    </div>
-
-    <section class="bento-secondary" aria-label="أقسام المنصة">
-      <a href="sounds.html" class="sec-tile">
-        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
-        <div class="t-text"><strong>مكتبة الأصوات</strong><span>299 تسجيلاً موثّقاً</span></div>
+        <span class="tile-chevron">‹</span>
       </a>
 
-      <a href="comparisons.html" class="sec-tile">
-        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
-        <div class="t-text"><strong>المقارنات العلمية</strong><span>فروق الأنواع المتشابهة</span></div>
-      </a>
-
-      <a href="articles.html" class="sec-tile">
-        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-        <div class="t-text"><strong>المقالات العلمية</strong><span>دراسات وموضوعات بيئية</span></div>
-      </a>
-
-      <a href="publications.html" class="sec-tile">
-        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-        <div class="t-text"><strong>الكتب والإصدارات</strong><span>الدليل المطبوع وملفات PDF</span></div>
-      </a>
-
-      <a href="gallery.html" class="sec-tile">
-        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
-        <div class="t-text"><strong>مكتبة الصور والرسومات</strong><span>الصور الميدانية واللوحات</span></div>
-      </a>
-
-      <a href="habitats.html" class="sec-tile">
-        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-        <div class="t-text"><strong>الموائل والحياة الفطرية</strong><span>القرم والأخوار والسواحل</span></div>
-      </a>
-
-      <a href="observations.html" class="sec-tile">
-        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <div class="t-text"><strong>الرصد والبيانات</strong><span>توثيق المشاهدات الميدانية</span></div>
-      </a>
-
-      <a href="quiz.html" class="sec-tile">
-        <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
-        <div class="t-text"><strong>اختبر معرفتك</strong><span>تحدٍ تفاعلي للطيور</span></div>
-      </a>
-    </section>
-
-    <!-- Latest Platform Updates (Simple & Clean) -->
-    <section class="updates-panel" aria-label="آخر تحديثات المنصة">
-      <div class="updates-head">
-        <div class="updates-head-title">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>آخر جديد وتحديثات منصة رَفيف</span>
+      <a href="comparisons.html" class="portal-tile">
+        <div class="tile-right">
+          <span class="tile-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </span>
+          <div class="tile-text">
+            <strong>المقارنات</strong>
+            <span>الأنواع المتشابهة</span>
+          </div>
         </div>
-        <span style="font-size:0.78rem;color:var(--muted);">ديسمبر 2026</span>
-      </div>
-      <div class="updates-grid">
-        <a href="encyclopedia.html" class="update-item">
-          <span class="update-date">تحديث علمي · جديد</span>
-          <strong>إدراج 25 لوحة تعرف علمية 2K للخواضات الساحلية</strong>
-          <p>أُضيفت اللوحات التوضيحية الموحّدة للأنواع من #32 إلى #56 داخل صفحات الموسوعة.</p>
-        </a>
-        <a href="index.html" class="update-item">
-          <span class="update-date">هوية جديدة</span>
-          <strong>اعتماد الشعار الجديد ومسمى «منصة رَفيف»</strong>
-          <p>تحديث الهوية البصرية وأيقونة تطبيق الهاتف وتبسيط بوابة الدخول للأقسام.</p>
-        </a>
-        <a href="identify.html" class="update-item">
-          <span class="update-date">أداة تفاعلية</span>
-          <strong>تطوير كاشف رَفيف للصوت والصورة و299 صوتاً موثّقاً</strong>
-          <p>تعرّف فوري بالصورة وتسجيل الصوت الحي مع مقارنة بتسجيلات Xeno-canto الموثّقة.</p>
-        </a>
-      </div>
+        <span class="tile-chevron">‹</span>
+      </a>
+
+      <a href="publications.html" class="portal-tile">
+        <div class="tile-right">
+          <span class="tile-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+          <div class="tile-text">
+            <strong>الإصدارات</strong>
+            <span>الدليل المطبوع</span>
+          </div>
+        </div>
+        <span class="tile-chevron">‹</span>
+      </a>
     </section>
 
   </main>
 
-  <!-- Minimal Institutional Footer -->
-  <footer class="site-footer-min">
-    <div class="wrap footer-row">
-      <span>© 2026 <strong>منصة رَفيف | RAFEF</strong> — هيئة البيئة · إدارة البيئة بمحافظة مسندم · مركز البيئة بولاية دبا</span>
-      <button id="pwaInstallBtn" class="install-btn" type="button">تثبيت التطبيق على الهاتف</button>
+  <!-- Sleek Capsule Footer -->
+  <footer class="shell portal-footer">
+    <div class="footer-pills">
+      <a href="articles.html" class="footer-pill">المقالات العلمية</a>
+      <a href="gallery.html" class="footer-pill">مكتبة الصور والرسومات</a>
+      <a href="habitats.html" class="footer-pill">الموائل والحياة الفطرية</a>
+      <a href="observations.html" class="footer-pill">الرصد والبيانات</a>
+      <a href="quiz.html" class="footer-pill">اختبر معرفتك</a>
+      <button id="pwaInstallBtn" type="button" class="footer-pill install-pill">تثبيت التطبيق على الهاتف</button>
     </div>
+    <div class="footer-copy">© 2026 منصة رَفيف | RAFEF — هيئة البيئة · إدارة البيئة بمحافظة مسندم · مركز البيئة بولاية دبا · سلطنة عُمان</div>
   </footer>
 
+  <!-- Floating Quick RAFEF AI Button -->
+  <a href="rafef-ai.html" class="ai-fab" title="اسأل رَفيف AI" aria-label="اسأل رَفيف AI">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </a>
+
   <script>
+    // Interactive Notices Carousel
+    var NOTICES = [
+      { badge: 'تحديث جديد', text: 'تم إدراج 25 لوحة تعرف علمية 2K جديدة للطيور الخواضة الساحلية (#32–#56) داخل صفحات الموسوعة.' },
+      { badge: 'هوية جديدة', text: 'اعتماد الشعار الجديد ومسمى «منصة رَفيف» وتطوير البوابة الرسمية لتسهيل الوصول المباشر لكل قسم.' },
+      { badge: 'أداة ذكية', text: 'جرّب «كاشف رَفيف» للتعرف الفوري على الطيور بالصورة أو بتسجيل الصوت الحي من هاتفك.' }
+    ];
+    var noticeIdx = 0;
+    function renderNotice() {
+      var n = NOTICES[noticeIdx];
+      document.getElementById('noticeText').textContent = n.text;
+      document.getElementById('noticeBadge').textContent = n.badge;
+      document.getElementById('noticeCounter').textContent = (noticeIdx + 1) + ' / ' + NOTICES.length;
+    }
+    function stepNotice(dir) {
+      noticeIdx = (noticeIdx + dir + NOTICES.length) % NOTICES.length;
+      renderNotice();
+    }
+    setInterval(function () { stepNotice(1); }, 6500);
+
+    // PWA Service Worker & Install Button
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () {});
