@@ -207,7 +207,7 @@
 
     // Populate datalist in observation form
     if (speciesOptionsList) {
-      speciesOptionsList.innerHTML = GUIDE_BIRDS
+      if (speciesOptionsList) speciesOptionsList.innerHTML = GUIDE_BIRDS
         .map((b) => `<option value="${escapeHtml(b.nameAr)} (${escapeHtml(b.nameEn)})"></option>`)
         .join('');
     }
@@ -251,7 +251,7 @@
 
   /* Habitats Interactive Switcher */
   if (habitatTabs) {
-    habitatTabs.addEventListener('click', (e) => {
+    habitatTabs?.addEventListener('click', (e) => {
       const tab = e.target.closest('.habitat-tab');
       if (!tab) return;
       const data = HABITATS_DATA[tab.dataset.habitat];
@@ -950,7 +950,7 @@
   copyCitationBtn.addEventListener('click', async () => {
     if (!state.activeBird) return;
     const b = state.activeBird;
-    const citation = `${b.nameAr} (${b.nameEn}, ${b.scientific}) — دليل طيور السواحل والأراضي الرطبة بولاية دبا (النوع #${b.number})، إعداد: علي العبيدي، إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا، 2026.`;
+    const citation = `${b.nameAr} (${b.nameEn}, ${b.scientific}) — دليل طيور السواحل والأراضي الرطبة بولاية دبا (النوع #${b.number})، إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا، 2026.`;
     try {
       await navigator.clipboard.writeText(citation);
       copyCitationBtn.textContent = 'تم النسخ';
@@ -974,6 +974,7 @@
   }
 
   function renderMatrix() {
+    if (!matrixBody) return;
     const rows = getMatrixRows();
     matrixBody.innerHTML = rows.map((row) => `
       <tr class="matrix-clickable-row" data-open-id="${escapeHtml(row.id)}" tabindex="0" role="button" aria-label="فتح بطاقة ${escapeHtml(row.nameAr)}">
@@ -997,7 +998,7 @@
     `).join('');
   }
 
-  matrixFilters.addEventListener('click', (e) => {
+  matrixFilters?.addEventListener('click', (e) => {
     const pill = e.target.closest('.filter-pill');
     if (!pill) return;
     state.matrixFilter = pill.dataset.matrix;
@@ -1007,14 +1008,14 @@
     renderMatrix();
   });
 
-  matrixBody.addEventListener('click', (e) => {
+  matrixBody?.addEventListener('click', (e) => {
     const row = e.target.closest('[data-open-id]');
     if (!row) return;
     const bird = GUIDE_BIRDS.find((b) => b.id === row.dataset.openId);
     if (bird) openSpeciesModal(bird);
   });
 
-  matrixBody.addEventListener('keydown', (e) => {
+  matrixBody?.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const row = e.target.closest('[data-open-id]');
     if (!row) return;
@@ -1024,7 +1025,7 @@
   });
 
   /* Export Real 32-Species CSV Dataset */
-  downloadSchemaBtn.addEventListener('click', () => {
+  downloadSchemaBtn?.addEventListener('click', () => {
     const headers = [
       'Number', 'Category', 'Group', 'Name_Arabic', 'Local_Names', 'Name_English', 'Scientific_Name',
       'Family', 'Length', 'IUCN_Status', 'IUCN_Code', 'Global_Trend',
@@ -1059,6 +1060,7 @@
   }
 
   function renderLogs() {
+    if (!logList) return;
     const logs = loadLogs();
     if (!logs.length) {
       logList.innerHTML = '<div class="log-empty">لا توجد سجلات محلية بعد. يمكنك إضافة مشاهدة جديدة من النموذج المجاور.</div>';
@@ -1079,7 +1081,7 @@
 
   if (obsDate) obsDate.value = new Date().toISOString().split('T')[0];
 
-  obsPhoto.addEventListener('change', (e) => {
+  obsPhoto?.addEventListener('change', (e) => {
     const file = e.target.files?.[0];
     if (!file) {
       photoPreviewWrap.style.display = 'none';
@@ -1097,7 +1099,7 @@
     reader.readAsDataURL(file);
   });
 
-  observationForm.addEventListener('submit', (e) => {
+  observationForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     const species = document.getElementById('obsSpecies').value.trim();
     const count = document.getElementById('obsCount').value;
@@ -1127,14 +1129,14 @@
     setTimeout(() => { formFeedback.textContent = ''; }, 4500);
   });
 
-  observationForm.addEventListener('reset', () => {
+  observationForm?.addEventListener('reset', () => {
     photoPreviewWrap.style.display = 'none';
     state.attachedPhotoData = '';
     if (filePickerName) filePickerName.textContent = 'لم يتم اختيار ملف';
     formFeedback.textContent = '';
   });
 
-  logList.addEventListener('click', (e) => {
+  logList?.addEventListener('click', (e) => {
     const removeBtn = e.target.closest('.log-remove');
     if (!removeBtn) return;
     const logs = loadLogs();
@@ -1143,7 +1145,7 @@
     renderLogs();
   });
 
-  exportLogsBtn.addEventListener('click', () => {
+  exportLogsBtn?.addEventListener('click', () => {
     const logs = loadLogs();
     if (!logs.length) {
       formFeedback.textContent = 'لا توجد سجلات محلية لتصديرها حالياً.';
