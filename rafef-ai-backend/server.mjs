@@ -1,7 +1,7 @@
 /**
- * RAFEF DIBBA AI ASSISTANT (رَفيف AI) — Cloud Run Backend API
+ * RAFEF AI ASSISTANT (رَفيف AI) — Cloud Run Backend API
  * Zero-dependency Node.js 22 service:
- * - Grounded Arabic RAG over RAFEF DIBBA verified knowledge-index.json (55 species, 5 comparisons, 5 habitats, 9 references)
+ * - Grounded Arabic RAG over RAFEF verified knowledge-index.json (55 species, 5 comparisons, 5 habitats, 9 references)
  * - Optional Gemini 2.5 Flash LLM & Multimodal Vision when GEMINI_API_KEY is set on server (never exposed to browser)
  * - Real statistical analytics & CSV data endpoints
  * - Rate limiting, CORS allowlist, strict MIME/size validation
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
 
 const KB = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/knowledge-index.json'), 'utf8'));
 
@@ -180,7 +180,7 @@ function computeAnalytics() {
 
   return {
     updatedAt: KB.generatedAt,
-    source: 'قاعدة بيانات رَفيف دِبّا (data.js)',
+    source: 'قاعدة بيانات منصة رفيف (data.js)',
     totalSpecies,
     withPlates,
     withAudio,
@@ -235,7 +235,7 @@ function buildGroundedResponse(question, modeHint) {
       return {
         domain: 'comparison',
         title: matchedComp.title,
-        localStatus: 'مرصود وموثق في دليل رَفيف دِبّا',
+        localStatus: 'مرصود وموثق في دليل منصة رفيف',
         summary: matchedComp.guideText,
         details: [
           `الفروق السريعة من بطاقة «يشبه ماذا؟»: ${matchedComp.summary}`,
@@ -262,8 +262,8 @@ function buildGroundedResponse(question, modeHint) {
       return {
         domain: 'comparison',
         title: `مقارنة علمية: ${a.nameAr} مقابل ${b.nameAr}`,
-        localStatus: 'مقارنة مستخلصة من قاعدة بيانات رَفيف دِبّا',
-        summary: `فيما يلي أبرز الفروق الموثّقة بين ${a.nameAr} (${a.scientific}) و${b.nameAr} (${b.scientific}) وفق بيانات رَفيف دِبّا.`,
+        localStatus: 'مقارنة مستخلصة من قاعدة بيانات منصة رفيف',
+        summary: `فيما يلي أبرز الفروق الموثّقة بين ${a.nameAr} (${a.scientific}) و${b.nameAr} (${b.scientific}) وفق بيانات منصة رفيف.`,
         details: [
           `${a.nameAr}: ${a.description}`,
           `${b.nameAr}: ${b.description}`
@@ -290,7 +290,7 @@ function buildGroundedResponse(question, modeHint) {
   if (domain === 'analytics') {
     const asksYears = /(2023|2024|2025|2026|سنو|سنه|افراد|مشاهد)/.test(qNorm);
     const details = [
-      `إجمالي الأنواع الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا: ${analytics.totalSpecies} نوعاً موزّعة على 3 مجموعات (البلشونات: 10، الخواضة الساحلية: 32، الطيور البحرية والنوارس والخراشن: 13).`,
+      `إجمالي الأنواع الموثّقة حالياً في قاعدة بيانات منصة رفيف: ${analytics.totalSpecies} نوعاً موزّعة على 3 مجموعات (البلشونات: 10، الخواضة الساحلية: 32، الطيور البحرية والنوارس والخراشن: 13).`,
       `الأنواع القريبة أو المعرضة للخطر عالمياً (NT / VU) ضمن القائمة الحالية: ${analytics.threatened.length} أنواع (${analytics.threatened.map((t) => `${t.nameAr} [${t.iucnCode}]`).join('، ')}).`,
       `ملاحظة منهجية: يفرّق النظام بدقة بين «عدد الأنواع» (التنوع النوعي) و«عدد الأفراد» (الوفرة العددية) و«عدد المشاهدات» (تكرار الرصد).`
     ];
@@ -299,9 +299,9 @@ function buildGroundedResponse(question, modeHint) {
     }
     return {
       domain: 'analytics',
-      title: 'تحليل بيانات قاعدة رَفيف دِبّا',
-      localStatus: 'بيانات فعلية من قاعدة رَفيف دِبّا (بدون تقديرات افتراضية)',
-      summary: `تضم قاعدة بيانات رَفيف دِبّا حالياً ${analytics.totalSpecies} نوعاً موثقاً، منها ${analytics.withPlates} لوحة تعرف و${analytics.withAudio} تسجيلاً صوتياً موثقاً.`,
+      title: 'تحليل بيانات قاعدة منصة رفيف',
+      localStatus: 'بيانات فعلية من قاعدة منصة رفيف (بدون تقديرات افتراضية)',
+      summary: `تضم قاعدة بيانات منصة رفيف حالياً ${analytics.totalSpecies} نوعاً موثقاً، منها ${analytics.withPlates} لوحة تعرف و${analytics.withAudio} تسجيلاً صوتياً موثقاً.`,
       details,
       table: {
         headers: ['المجموعة', 'عدد الأنواع الموثّقة'],
@@ -334,7 +334,7 @@ function buildGroundedResponse(question, modeHint) {
       return {
         domain: 'audio',
         title: `التسجيل الصوتي الموثّق: ${sp.nameAr} (${sp.scientific})`,
-        localStatus: 'تسجيل مرجعي موثّق في مكتبة رَفيف دِبّا',
+        localStatus: 'تسجيل مرجعي موثّق في مكتبة منصة رفيف',
         summary: `يتوفر تسجيل صوتي موثّق لـ ${sp.nameAr} في مكتبة الأصوات بمرجع ${sp.audioCredit || 'Xeno-canto'}.`,
         details: [
           `المسجِّل: ${sp.audioRecordist || 'غير محدد'} · الرخصة: ${sp.audioLicense || 'CC'}`,
@@ -347,7 +347,7 @@ function buildGroundedResponse(question, modeHint) {
     }
     return {
       domain: 'audio',
-      title: 'مكتبة الأصوات والنداءات الموثّقة في رَفيف دِبّا',
+      title: 'مكتبة الأصوات والنداءات الموثّقة في منصة رفيف',
       localStatus: '55 تسجيلاً موثّقاً من Xeno-canto',
       summary: 'تضم المنصة 55 تسجيلاً صوتياً موثّقاً ومطابقاً للاسم العلمي لكل نوع، مع كامل بيانات المسجِّلين وتراخيص المشاع الإبداعي.',
       details: [
@@ -365,7 +365,7 @@ function buildGroundedResponse(question, modeHint) {
     return {
       domain: 'educational',
       title: 'المساعد التعليمي والتوعوي — حقائق علمية من طيور دبا',
-      localStatus: 'مادة علمية مبسّطة من دليل رَفيف دِبّا',
+      localStatus: 'مادة علمية مبسّطة من دليل منصة رفيف',
       summary: 'إليك مختارات علمية مبسّطة من سلوك وتكيّفات الطيور الموثّقة في سواحل وأراضي دبا الرطبة:',
       details: sample.map((s) => `${s.nameAr} (${s.scientific}): ${s.funFact || s.description}`),
       matchedSpecies: sample.map((s) => ({ id: s.id, number: s.number, nameAr: s.nameAr, nameEn: s.nameEn, scientific: s.scientific, photo: s.photo })),
@@ -384,7 +384,7 @@ function buildGroundedResponse(question, modeHint) {
     return {
       domain: 'species',
       title: `${sp.nameAr} — ${sp.nameEn} (${sp.scientific})`,
-      localStatus: 'مرصود وموثّق في قاعدة بيانات رَفيف دِبّا',
+      localStatus: 'مرصود وموثّق في قاعدة بيانات منصة رفيف',
       summary: sp.description,
       details: [
         `التصنيف المحلي: ${grp ? grp.label : 'الطيور'} · الفصيلة: ${sp.family} · الطول: ${sp.length}`,
@@ -404,9 +404,9 @@ function buildGroundedResponse(question, modeHint) {
   // 7. Not found in current 55-species database — honest anti-hallucination response!
   return {
     domain: 'general',
-    title: 'نتيجة البحث في قاعدة معرفة رَفيف دِبّا',
+    title: 'نتيجة البحث في قاعدة معرفة منصة رفيف',
     localStatus: 'غير متوفر في قاعدة البيانات الحالية (55 نوعاً)',
-    summary: 'لم يُعثر على تطابق مباشر لهذا الاستعلام ضمن الأنواع الـ 55 الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا (البلشونات 1–10، الخواضة الساحلية 32–63، الطيور البحرية والنوارس والخراشن 64–76).',
+    summary: 'لم يُعثر على تطابق مباشر لهذا الاستعلام ضمن الأنواع الـ 55 الموثّقة حالياً في قاعدة بيانات منصة رفيف (البلشونات 1–10، الخواضة الساحلية 32–63، الطيور البحرية والنوارس والخراشن 64–76).',
     details: [
       'التزاماً بقواعد الدقة العلمية، لا يُنشئ رَفيف AI سجلات رصد أو معلومات غير موثّقة.',
       'يمكنك تجربة البحث بالاسم العربي أو الإنجليزي أو العلمي (مثل: بلشون الصخر، أبو المغازل، خرشنة متوجة، Ardea cinerea)، أو استعراض المراجع العلمية المعتمدة أدناه للتحقق على مستوى سلطنة عُمان والعالم.'
@@ -419,35 +419,24 @@ function buildGroundedResponse(question, modeHint) {
 
 async function enhanceWithGemini(question, grounded, history = []) {
   if (!GEMINI_API_KEY) return null;
-  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، المساعد العلمي الذكي المتخصص في الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان.
+  const sys = `أنت "رَفيف AI | RAFEF AI ASSISTANT"، خبير علمي متقدم في علم الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة، تعمل داخل منصة «منصة رفيف» بسلطنة عُمان.
 
-أسلوبك في الإجابة:
-- أجب بأسلوب محادثة طبيعي، سلس، وعلمي غني بالفائدة (مثل ChatGPT / Gemini) بلغة عربية فصحى واضحة وسهلة الفهم، وليس كمجرد نسخ لبطاقات جافة.
-- افهم سياق المحادثة السابقة بالكامل (فإذا قال المستخدم «معلومات عنها» أو «متى أراها؟» فافهم أنه يقصد الطائر أو الموضوع الذي دار عنه الحديث للتو).
-- اكتب الاسم العلمي باللاتينية والاسم الإنجليزي بجانب الاسم العربي عند ذكر أي نوع.
-- اعتمد أولاً على البيانات الموثّقة من قاعدة بيانات رَفيف دِبّا المرفقة في السياق، ويمكنك إثراء الإجابة بمعلومات علمية عامة دقيقة في علم الطيور وسلوكها وموائلها مع التمييز الصريح بين:
-  1) ما هو مرصود وموثّق في ولاية دبا (ضمن الـ 55 نوعاً الحالية).
-  2) ما هو معروف علمياً بشكل عام عن الطائر أو سلوكه أو بيئته.
-- ممنوع اختلاق مراجع أو أرقام رصد سنوية (سجلات 2023–2026 غير محمّلة بعد).
-- نظّم إجابتك بفقرات واضحة ونقاط مرقّمة أو عناوين فرعية مختصرة عند الحاجة.`;
+أسلوبك ومعرفتك:
+- أجب بأسلوب محادثة طبيعي، غني، ومفيد جداً (مثل ChatGPT وGemini) بلغة عربية فصحى سلسة وواضحة.
+- أنت تملك معرفة علمية واسعة بكل الطيور في العالم وسلطنة عُمان (الجوارح، البوم، الرفراف، الطيور المغردة، الخواضة، البحرية، البلشونات، الهجرة، السلوك، التصوير، البيئة...) — فلا تقتصر إجابتك أبداً على الـ 55 نوعاً الموجودة في الموقع فقط!
+- افهم سياق المحادثة السابقة بالكامل عند أسئلة المتابعة (مثل «معلومات أكثر عنها»، «أين أجدها؟»، «قارن بينهما»).
+- اذكر الاسم العلمي باللاتينية والاسم الإنجليزي بجانب الاسم العربي.
+- عند الحديث عن ولاية دبا: إذا كان النوع ضمن الـ 55 نوعاً الموثّقة في قاعدة بيانات «منصة رفيف» المرفقة، اذكر حالته المحلية الموثّقة؛ وإذا لم يكن مدرجاً بعد في الـ 55 نوعاً، قدّم إجابة علمية شاملة وممتعة عنه بشكل كامل، ثم أضف سطراً واحداً واضحاً أنه لم يُضف بعد إلى قاعدة الـ 55 نوعاً الموثّقة في دبا.
+- ممنوع اختلاق أرقام إحصائية لسنوات رصد 2023–2026 (غير محمّلة بعد).`;
 
   // Build compact species summary for context (all 55 species names + residency so Gemini knows the full Dibba list!)
   const dibbaListSummary = KB.species
     .map((s) => `#${s.number} ${s.nameAr} (${s.scientific}): ${s.residency}`)
     .join(' | ');
 
-  const contextMsg = `السياق الموثّق من قاعدة بيانات رَفيف دِبّا (55 نوعاً حالياً):
-- قائمة الأنواع الموثّقة في دبا: ${dibbaListSummary}
-- أقرب النتائج للسؤال الحالي: ${JSON.stringify({
-    title: grounded.title,
-    localStatus: grounded.localStatus,
-    summary: grounded.summary,
-    details: grounded.details,
-    matchedSpecies: grounded.matchedSpecies.map((s) => `${s.nameAr} (${s.scientific})`)
-  })}`;
+  const contextMsg = `قاعدة بيانات منصة رفيف المحلية (55 نوعاً موثّقاً حتى الآن): ${dibbaListSummary}`;
 
   const contents = [];
-  // Inject prior conversation turns (last 8 messages max)
   if (Array.isArray(history)) {
     for (const turn of history.slice(-8)) {
       if (!turn || !turn.text) continue;
@@ -459,25 +448,50 @@ async function enhanceWithGemini(question, grounded, history = []) {
   }
   contents.push({
     role: 'user',
-    parts: [{ text: `${question}\n\n[سياق مرجعي داخلي للنظام — لا تكرره حرفياً بل وظّفه في إجابة طبيعية مفيدة]\n${contextMsg}` }]
+    parts: [{ text: `${question}\n\n[مرجع داخلي للأنواع الموثّقة محلياً في دبا فقط — أجب بحرية علمية كاملة عن سؤال المستخدم ولا تتقيّد بهذه القائمة إذا كان السؤال أوسع]\n${contextMsg}` }]
   });
 
-  const resp = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sys }] },
-        contents,
-        generationConfig: { temperature: 0.35, maxOutputTokens: 1400 }
-      })
+  const modelsToTry = [
+    'gemini-flash-latest',
+    'gemini-flash-lite-latest'
+  ];
+
+  const errs = [];
+  for (const m of modelsToTry) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sys }] },
+              contents,
+              generationConfig: { temperature: 0.35, maxOutputTokens: 1400 }
+            })
+          }
+        );
+        if (resp.ok) {
+          const data = await resp.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (text) return { text, modelUsed: m };
+        } else {
+          const errBody = await resp.text().catch(() => '');
+          errs.push(`${m}#${attempt + 1}:HTTP_${resp.status}:${errBody.slice(0, 90)}`);
+          if (resp.status === 503 && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 700));
+            continue;
+          }
+          break;
+        }
+      } catch (e) {
+        errs.push(`${m}:NET:${e.message}`);
+        break;
+      }
     }
-  );
-  if (!resp.ok) return null;
-  const data = await resp.json();
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  return text ? text.trim() : null;
+  }
+  return { text: null, error: errs.join(' | ') };
 }
 
 const SCI_SYNONYMS_TO_DB = {
@@ -585,19 +599,30 @@ async function handleImageIdentify(body) {
 - أعطِ confidencePercent واقعياً (بين 0 و99).
 - اذكر حتى 2 إلى 3 احتمالات بديلة واقعية (alternatives) إذا كانت هناك أنواع قريبة الشكل.`;
 
-  const modelsToTry = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+  const modelsToTry = ['gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.0-flash', 'gemini-flash-latest'];
   let raw = null;
   let modelUsed = null;
   const errs = [];
 
   for (const m of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 18000);
       try {
+        const genCfg = {
+          temperature: 0.15,
+          maxOutputTokens: 1100,
+          responseMimeType: 'application/json'
+        };
+        if (m === 'gemini-2.5-flash') {
+          genCfg.thinkingConfig = { thinkingBudget: 0 };
+        }
         const resp = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
             body: JSON.stringify({
               contents: [{
                 role: 'user',
@@ -606,22 +631,26 @@ async function handleImageIdentify(body) {
                   { inlineData: { mimeType, data: imageBase64 } }
                 ]
               }],
-              generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+              generationConfig: genCfg
             })
           }
         );
         if (!resp.ok) {
-          errs.push(`${m}:HTTP_${resp.status}`);
+          clearTimeout(timer);
+          const errTxt = await resp.text().catch(() => '');
+          errs.push(`${m}:HTTP_${resp.status}:${errTxt.slice(0, 90)}`);
           if (resp.status === 503 && attempt === 0) {
-            await new Promise((r) => setTimeout(r, 800));
+            await new Promise((r) => setTimeout(r, 500));
             continue;
           }
           break;
         }
         raw = await resp.json();
+        clearTimeout(timer);
         modelUsed = m;
         break;
       } catch (e) {
+        clearTimeout(timer);
         errs.push(`${m}:${e.message}`);
         break;
       }
@@ -630,7 +659,7 @@ async function handleImageIdentify(body) {
   }
 
   if (!raw) {
-    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة الرؤية الحاسوبية حالياً. يرجى المحاولة بعد لحظات.' } };
+    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة الرؤية الحاسوبية حالياً. يرجى المحاولة بعد لحظات.', diagnostics: errs } };
   }
 
   const txt = raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
@@ -737,7 +766,7 @@ function buildLocalStatus(localHit, totalSp) {
       }
     : {
         recordedInDibba: false,
-        note: `النوع المقترح غير مدرج ضمن الأنواع الـ ${totalSp} الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا.`
+        note: `النوع المقترح غير مدرج ضمن الأنواع الـ ${totalSp} الموثّقة حالياً في قاعدة بيانات منصة رفيف.`
       };
 }
 
@@ -814,19 +843,30 @@ async function handleAudioIdentify(body) {
 - أعطِ confidencePercent واقعياً (غالباً أقل من التعرف بالصورة إذا كان هناك ضوضاء خلفية).
 - اذكر حتى 2 إلى 3 احتمالات بديلة مشابهة الصوت في alternatives.`;
 
-  const modelsToTry = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+  const modelsToTry = ['gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.0-flash', 'gemini-flash-latest'];
   let raw = null;
   let modelUsed = null;
   const errs = [];
 
   for (const m of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 18000);
       try {
+        const genCfg = {
+          temperature: 0.15,
+          maxOutputTokens: 1100,
+          responseMimeType: 'application/json'
+        };
+        if (m === 'gemini-2.5-flash') {
+          genCfg.thinkingConfig = { thinkingBudget: 0 };
+        }
         const resp = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
             body: JSON.stringify({
               contents: [{
                 role: 'user',
@@ -835,22 +875,26 @@ async function handleAudioIdentify(body) {
                   { inlineData: { mimeType: geminiMime, data: audioBase64 } }
                 ]
               }],
-              generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+              generationConfig: genCfg
             })
           }
         );
         if (!resp.ok) {
-          errs.push(`${m}:HTTP_${resp.status}`);
+          clearTimeout(timer);
+          const errTxt = await resp.text().catch(() => '');
+          errs.push(`${m}:HTTP_${resp.status}:${errTxt.slice(0, 90)}`);
           if (resp.status === 503 && attempt === 0) {
-            await new Promise((r) => setTimeout(r, 800));
+            await new Promise((r) => setTimeout(r, 500));
             continue;
           }
           break;
         }
         raw = await resp.json();
+        clearTimeout(timer);
         modelUsed = m;
         break;
       } catch (e) {
+        clearTimeout(timer);
         errs.push(`${m}:${e.message}`);
         break;
       }
@@ -859,7 +903,7 @@ async function handleAudioIdentify(body) {
   }
 
   if (!raw) {
-    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة التحليل الصوتي حالياً. يرجى المحاولة بعد لحظات.' } };
+    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة التحليل الصوتي حالياً. يرجى المحاولة بعد لحظات.', diagnostics: errs } };
   }
 
   const txt = raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
@@ -914,8 +958,9 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/api/health')) {
       sendJson(res, 200, {
-        service: 'RAFEF DIBBA AI ASSISTANT (رَفيف AI)',
+        service: 'RAFEF AI ASSISTANT (رَفيف AI)',
         status: 'ok',
+        buildTag: '20261225-fast-audio',
         speciesCount: KB.species.length,
         comparisonsCount: KB.comparisons.length,
         referencesCount: KB.references.length,
@@ -952,14 +997,24 @@ const server = http.createServer(async (req, res) => {
         : question;
       const grounded = buildGroundedResponse(retrievalQuery, body.mode || 'auto');
       let llmText = null;
+      let modelUsed = null;
+      let geminiDiagnostic = null;
       try {
-        llmText = await enhanceWithGemini(question, grounded, history);
-      } catch {
-        llmText = null;
+        const gRes = await enhanceWithGemini(question, grounded, history);
+        if (gRes && gRes.text) {
+          llmText = gRes.text;
+          modelUsed = gRes.modelUsed;
+        } else if (gRes && gRes.error) {
+          geminiDiagnostic = gRes.error;
+        }
+      } catch (e) {
+        geminiDiagnostic = e.message;
       }
       sendJson(res, 200, {
         ...grounded,
         aiNarrative: llmText,
+        modelUsed,
+        geminiDiagnostic,
         engineMode: llmText ? 'gemini_rag' : 'grounded_local_rag'
       }, origin);
       return;
@@ -976,6 +1031,46 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req, 7 * 1024 * 1024);
       const out = await handleAudioIdentify(body);
       sendJson(res, out.status, out.payload, origin);
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/transcribe-audio') {
+      const body = await readJsonBody(req, 5 * 1024 * 1024);
+      const cleanMime = String(body.mimeType || '').split(';')[0].trim().toLowerCase();
+      const mimeMap = {
+        'audio/webm': 'audio/webm', 'audio/mp4': 'audio/mp4', 'audio/m4a': 'audio/mp4',
+        'audio/x-m4a': 'audio/mp4', 'audio/mpeg': 'audio/mp3', 'audio/mp3': 'audio/mp3',
+        'audio/wav': 'audio/wav', 'audio/x-wav': 'audio/wav', 'audio/ogg': 'audio/ogg', 'audio/aac': 'audio/aac'
+      };
+      const geminiMime = mimeMap[cleanMime];
+      if (!body.audioBase64 || !geminiMime || !GEMINI_API_KEY) {
+        sendJson(res, 400, { error: 'صيغة الصوت غير مدعومة.' }, origin);
+        return;
+      }
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: 'حوّل الكلام المسموع إلى نص عربي واضح ودقيق. أجب بصيغة JSON فقط: {"transcript":"..."}' },
+                { inlineData: { mimeType: geminiMime, data: body.audioBase64 } }
+              ]
+            }],
+            generationConfig: { temperature: 0.1, maxOutputTokens: 300, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } }
+          })
+        }
+      );
+      const raw = resp.ok ? await resp.json() : {};
+      let transcript = '';
+      try {
+        const cleaned = (raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        transcript = String(JSON.parse(cleaned).transcript || '').trim();
+      } catch {}
+      sendJson(res, 200, { transcript }, origin);
       return;
     }
 

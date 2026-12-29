@@ -23,7 +23,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-01.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 3,
       "Primary_Audio_XCID": "XC988665",
       "Primary_Audio_Credit": "XC988665 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -31,7 +31,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-1",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-1.jpg"
     },
     {
       "Species_ID": "bird-2",
@@ -51,7 +52,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-02.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1188015",
       "Primary_Audio_Credit": "XC1188015 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -59,7 +60,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-2",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-2.jpg"
     },
     {
       "Species_ID": "bird-3",
@@ -79,7 +81,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-03.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1186963",
       "Primary_Audio_Credit": "XC1186963 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -87,7 +89,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-3",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-3.jpg"
     },
     {
       "Species_ID": "bird-4",
@@ -107,7 +110,7 @@
       "Expected_Months": "فبراير، سبتمبر",
       "Photo_Path": "assets/photos/bird-04.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1196925",
       "Primary_Audio_Credit": "XC1196925 · Thierry THOMAS · Xeno-canto · CC BY-NC-SA/4.0",
@@ -115,7 +118,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-4",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-4.jpg"
     },
     {
       "Species_ID": "bird-5",
@@ -135,7 +139,7 @@
       "Expected_Months": "فبراير، مارس، أبريل",
       "Photo_Path": "assets/photos/bird-05.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1202726",
       "Primary_Audio_Credit": "XC1202726 · Paul Kelly · Xeno-canto · CC BY-NC-SA/4.0",
@@ -143,7 +147,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-5",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-5.jpg"
     },
     {
       "Species_ID": "bird-6",
@@ -163,7 +168,7 @@
       "Expected_Months": "فبراير، مارس، أبريل",
       "Photo_Path": "assets/photos/bird-06.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1045560",
       "Primary_Audio_Credit": "XC1045560 · Erik Hansson · Xeno-canto · CC BY-NC-SA/4.0",
@@ -171,7 +176,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-6",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-6.jpg"
     },
     {
       "Species_ID": "bird-7",
@@ -191,7 +197,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-07.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1203362",
       "Primary_Audio_Credit": "XC1203362 · Julien Birard · Xeno-canto · CC BY-NC-SA/4.0",
@@ -199,7 +205,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-7",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-7.jpg"
     },
     {
       "Species_ID": "bird-8",
@@ -219,7 +226,7 @@
       "Expected_Months": "أغسطس",
       "Photo_Path": "assets/photos/bird-08.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC960076",
       "Primary_Audio_Credit": "XC960076 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -227,7 +234,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-8",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-8.jpg"
     },
     {
       "Species_ID": "bird-9",
@@ -247,7 +255,7 @@
       "Expected_Months": "يناير، نوفمبر، ديسمبر",
       "Photo_Path": "assets/photos/bird-09.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 3,
       "Primary_Audio_XCID": "XC960178",
       "Primary_Audio_Credit": "XC960178 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -255,7 +263,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-9",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-9.jpg"
     },
     {
       "Species_ID": "bird-10",
@@ -275,7 +284,7 @@
       "Expected_Months": "يناير، فبراير، مارس، أبريل، مايو، نوفمبر، ديسمبر",
       "Photo_Path": "assets/photos/bird-10.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1166055",
       "Primary_Audio_Credit": "XC1166055 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -283,7 +292,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-10",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-10.jpg"
     },
     {
       "Species_ID": "bird-11",
@@ -303,7 +313,7 @@
       "Expected_Months": "فبراير، مارس",
       "Photo_Path": "assets/photos/bird-11.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1151972",
       "Primary_Audio_Credit": "XC1151972 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -311,7 +321,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-11",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-11.jpg"
     },
     {
       "Species_ID": "bird-12",
@@ -331,7 +342,7 @@
       "Expected_Months": "يناير، فبراير، أبريل، مايو",
       "Photo_Path": "assets/photos/bird-12.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1189534",
       "Primary_Audio_Credit": "XC1189534 · Paul Kelly · Xeno-canto · CC BY-NC-SA/4.0",
@@ -339,7 +350,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-12",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-12.jpg"
     },
     {
       "Species_ID": "bird-13",
@@ -359,7 +371,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-13.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1165204",
       "Primary_Audio_Credit": "XC1165204 · Clément Bruneau · Xeno-canto · CC BY-NC-SA/4.0",
@@ -367,7 +379,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-13",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-13.jpg"
     },
     {
       "Species_ID": "bird-14",
@@ -387,7 +400,7 @@
       "Expected_Months": "يناير، فبراير، أبريل، مايو، يوليو، أغسطس، سبتمبر، نوفمبر، ديسمبر",
       "Photo_Path": "assets/photos/bird-14.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC765577",
       "Primary_Audio_Credit": "XC765577 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -395,7 +408,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-14",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-14.jpg"
     },
     {
       "Species_ID": "bird-15",
@@ -415,7 +429,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-15.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1152644",
       "Primary_Audio_Credit": "XC1152644 · Sunny Tseng · Xeno-canto · CC BY-NC-SA/4.0",
@@ -423,7 +437,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-15",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-15.jpg"
     },
     {
       "Species_ID": "bird-16",
@@ -471,7 +486,7 @@
       "Expected_Months": "يناير، أغسطس، سبتمبر، أكتوبر",
       "Photo_Path": "assets/photos/bird-17.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1196418",
       "Primary_Audio_Credit": "XC1196418 · Dillen Ng · Xeno-canto · CC BY-NC-SA/4.0",
@@ -479,7 +494,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-17",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-17.jpg"
     },
     {
       "Species_ID": "bird-18",
@@ -527,7 +543,7 @@
       "Expected_Months": "يناير، مايو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر",
       "Photo_Path": "assets/photos/bird-19.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1203405",
       "Primary_Audio_Credit": "XC1203405 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -535,7 +551,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-19",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-19.jpg"
     },
     {
       "Species_ID": "bird-20",
@@ -583,7 +600,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-21.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1195389",
       "Primary_Audio_Credit": "XC1195389 · Julien Birard · Xeno-canto · CC BY-NC-SA/4.0",
@@ -591,7 +608,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-21",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-21.jpg"
     },
     {
       "Species_ID": "bird-22",
@@ -611,7 +629,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-22.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1199796",
       "Primary_Audio_Credit": "XC1199796 · João Ferreira Tomás · Xeno-canto · CC BY-NC-SA/4.0",
@@ -619,7 +637,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-22",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-22.jpg"
     },
     {
       "Species_ID": "bird-23",
@@ -639,7 +658,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-23.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1203586",
       "Primary_Audio_Credit": "XC1203586 · Paul Kelly · Xeno-canto · CC BY-NC-SA/4.0",
@@ -647,7 +666,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-23",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-23.jpg"
     },
     {
       "Species_ID": "bird-24",
@@ -667,7 +687,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-24.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1200038",
       "Primary_Audio_Credit": "XC1200038 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -675,7 +695,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-24",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-24.jpg"
     },
     {
       "Species_ID": "bird-25",
@@ -695,7 +716,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-25.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC996357",
       "Primary_Audio_Credit": "XC996357 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -703,7 +724,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-25",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-25.jpg"
     },
     {
       "Species_ID": "bird-26",
@@ -891,7 +913,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-32.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1176087",
       "Primary_Audio_Credit": "XC1176087 · Jouan Flavien · Xeno-canto · CC BY-NC-SA/4.0",
@@ -899,7 +921,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-32",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-32.jpg"
     },
     {
       "Species_ID": "bird-33",
@@ -919,7 +942,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-33.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1167665",
       "Primary_Audio_Credit": "XC1167665 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -927,7 +950,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-33",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-33.jpg"
     },
     {
       "Species_ID": "bird-34",
@@ -947,7 +971,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-34.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1194218",
       "Primary_Audio_Credit": "XC1194218 · Robert Bain · Xeno-canto · CC BY-NC-SA/4.0",
@@ -955,7 +979,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-34",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-34.jpg"
     },
     {
       "Species_ID": "bird-35",
@@ -975,7 +1000,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-35.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1149870",
       "Primary_Audio_Credit": "XC1149870 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -983,7 +1008,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-35",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-35.jpg"
     },
     {
       "Species_ID": "bird-36",
@@ -1003,7 +1029,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-36.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 3,
       "Primary_Audio_XCID": "XC982447",
       "Primary_Audio_Credit": "XC982447 · Sven Normant · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1011,7 +1037,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-36",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-36.jpg"
     },
     {
       "Species_ID": "bird-37",
@@ -1031,7 +1058,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-37.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1024911",
       "Primary_Audio_Credit": "XC1024911 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1039,7 +1066,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-37",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-37.jpg"
     },
     {
       "Species_ID": "bird-38",
@@ -1059,7 +1087,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-38.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1176868",
       "Primary_Audio_Credit": "XC1176868 · Paul Kelly · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1067,7 +1095,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-38",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-38.jpg"
     },
     {
       "Species_ID": "bird-39",
@@ -1087,7 +1116,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-39.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1099259",
       "Primary_Audio_Credit": "XC1099259 · Seynaeve Adriaan · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1095,7 +1124,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-39",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-39.jpg"
     },
     {
       "Species_ID": "bird-40",
@@ -1115,7 +1145,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-40.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1190786",
       "Primary_Audio_Credit": "XC1190786 · Indra Kusuma · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1123,7 +1153,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-40",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-40.jpg"
     },
     {
       "Species_ID": "bird-41",
@@ -1143,7 +1174,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-41.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1203336",
       "Primary_Audio_Credit": "XC1203336 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1151,7 +1182,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-41",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-41.jpg"
     },
     {
       "Species_ID": "bird-42",
@@ -1171,7 +1203,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-42.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1189226",
       "Primary_Audio_Credit": "XC1189226 · Rojin Maharjan · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1179,7 +1211,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-42",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-42.jpg"
     },
     {
       "Species_ID": "bird-43",
@@ -1199,7 +1232,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-43.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1168141",
       "Primary_Audio_Credit": "XC1168141 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1207,7 +1240,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-43",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-43.jpg"
     },
     {
       "Species_ID": "bird-44",
@@ -1227,7 +1261,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-44.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1168755",
       "Primary_Audio_Credit": "XC1168755 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1235,7 +1269,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-44",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-44.jpg"
     },
     {
       "Species_ID": "bird-45",
@@ -1255,7 +1290,7 @@
       "Expected_Months": "يناير، فبراير، مارس، أبريل، مايو، سبتمبر، أكتوبر، نوفمبر، ديسمبر",
       "Photo_Path": "assets/photos/bird-45.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC813679",
       "Primary_Audio_Credit": "XC813679 · Peter Boesman · Xeno-canto · CC BY-NC-ND/4.0",
@@ -1263,7 +1298,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-45",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-45.jpg"
     },
     {
       "Species_ID": "bird-46",
@@ -1283,7 +1319,7 @@
       "Expected_Months": "فبراير، مايو، سبتمبر، أكتوبر",
       "Photo_Path": "assets/photos/bird-46.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1154770",
       "Primary_Audio_Credit": "XC1154770 · Khristos Nizamis · Xeno-canto · CC BY-NC-ND/4.0",
@@ -1291,7 +1327,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-46",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-46.jpg"
     },
     {
       "Species_ID": "bird-47",
@@ -1311,7 +1348,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-47.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1177091",
       "Primary_Audio_Credit": "XC1177091 · Sophie REVERDIAU · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1319,7 +1356,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-47",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-47.jpg"
     },
     {
       "Species_ID": "bird-48",
@@ -1339,7 +1377,7 @@
       "Expected_Months": "يناير، فبراير، مارس، مايو، أكتوبر، نوفمبر، ديسمبر",
       "Photo_Path": "assets/photos/bird-48.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC580779",
       "Primary_Audio_Credit": "XC580779 · Albert Lastukhin · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1347,7 +1385,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-48",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-48.jpg"
     },
     {
       "Species_ID": "bird-49",
@@ -1367,7 +1406,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-49.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1157162",
       "Primary_Audio_Credit": "XC1157162 · Teet Sirotkin · Xeno-canto · CC BY-SA/4.0",
@@ -1375,7 +1414,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-49",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-49.jpg"
     },
     {
       "Species_ID": "bird-50",
@@ -1395,7 +1435,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-50.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1140522",
       "Primary_Audio_Credit": "XC1140522 · Lars Edenius · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1403,7 +1443,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-50",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-50.jpg"
     },
     {
       "Species_ID": "bird-51",
@@ -1423,7 +1464,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-51.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1188797",
       "Primary_Audio_Credit": "XC1188797 · JJSUN · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1431,7 +1472,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-51",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-51.jpg"
     },
     {
       "Species_ID": "bird-52",
@@ -1451,7 +1493,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-52.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1168526",
       "Primary_Audio_Credit": "XC1168526 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1459,7 +1501,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-52",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-52.jpg"
     },
     {
       "Species_ID": "bird-53",
@@ -1479,7 +1522,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-53.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1201715",
       "Primary_Audio_Credit": "XC1201715 · Le Louaver Manuel · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1487,7 +1530,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-53",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-53.jpg"
     },
     {
       "Species_ID": "bird-54",
@@ -1507,7 +1551,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-54.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC982489",
       "Primary_Audio_Credit": "XC982489 · Sven Normant · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1515,7 +1559,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-54",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-54.jpg"
     },
     {
       "Species_ID": "bird-55",
@@ -1535,7 +1580,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-55.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1156167",
       "Primary_Audio_Credit": "XC1156167 · Julien Birard · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1543,7 +1588,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-55",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-55.jpg"
     },
     {
       "Species_ID": "bird-56",
@@ -1563,7 +1609,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-56.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1168663",
       "Primary_Audio_Credit": "XC1168663 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1571,7 +1617,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-56",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-56.jpg"
     },
     {
       "Species_ID": "bird-57",
@@ -1591,7 +1638,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-57.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1168651",
       "Primary_Audio_Credit": "XC1168651 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1599,7 +1646,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-57",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-57.jpg"
     },
     {
       "Species_ID": "bird-58",
@@ -1619,7 +1667,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-58.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC976407",
       "Primary_Audio_Credit": "XC976407 · Lars · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1627,7 +1675,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-58",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-58.jpg"
     },
     {
       "Species_ID": "bird-59",
@@ -1647,7 +1696,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-59.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1167409",
       "Primary_Audio_Credit": "XC1167409 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1655,7 +1704,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-59",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-59.jpg"
     },
     {
       "Species_ID": "bird-60",
@@ -1675,7 +1725,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-60.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1175163",
       "Primary_Audio_Credit": "XC1175163 · Xavier Riera · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1683,7 +1733,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-60",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-60.jpg"
     },
     {
       "Species_ID": "bird-61",
@@ -1703,7 +1754,7 @@
       "Expected_Months": "فبراير",
       "Photo_Path": "assets/photos/bird-61.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1167434",
       "Primary_Audio_Credit": "XC1167434 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1711,7 +1762,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-61",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-61.jpg"
     },
     {
       "Species_ID": "bird-62",
@@ -1731,7 +1783,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-62.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1165832",
       "Primary_Audio_Credit": "XC1165832 · Ricardo Hevia · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1739,7 +1791,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-62",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-62.jpg"
     },
     {
       "Species_ID": "bird-63",
@@ -1759,7 +1812,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-63.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1168559",
       "Primary_Audio_Credit": "XC1168559 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1767,7 +1820,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-63",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-63.jpg"
     },
     {
       "Species_ID": "bird-64",
@@ -1787,7 +1841,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-64.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1166094",
       "Primary_Audio_Credit": "XC1166094 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1795,7 +1849,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-64",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-64.jpg"
     },
     {
       "Species_ID": "bird-65",
@@ -1815,7 +1870,7 @@
       "Expected_Months": "أبريل، يوليو، أغسطس، ديسمبر",
       "Photo_Path": "assets/photos/bird-65.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1172468",
       "Primary_Audio_Credit": "XC1172468 · African Bioacoustics Community · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1823,7 +1878,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-65",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-65.jpg"
     },
     {
       "Species_ID": "bird-66",
@@ -1843,7 +1899,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-66.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1069497",
       "Primary_Audio_Credit": "XC1069497 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1851,7 +1907,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-66",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-66.jpg"
     },
     {
       "Species_ID": "bird-67",
@@ -1871,7 +1928,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-67.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1069484",
       "Primary_Audio_Credit": "XC1069484 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1879,7 +1936,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-67",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-67.jpg"
     },
     {
       "Species_ID": "bird-68",
@@ -1899,7 +1957,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-68.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 3,
       "Primary_Audio_XCID": "XC1166306",
       "Primary_Audio_Credit": "XC1166306 · Clément Bruneau · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1907,7 +1965,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-68",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-68.jpg"
     },
     {
       "Species_ID": "bird-69",
@@ -1927,7 +1986,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-69.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1152134",
       "Primary_Audio_Credit": "XC1152134 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1935,7 +1994,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-69",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-69.jpg"
     },
     {
       "Species_ID": "bird-70",
@@ -1955,7 +2015,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-70.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC980336",
       "Primary_Audio_Credit": "XC980336 · Sven Normant · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1963,7 +2023,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-70",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-70.jpg"
     },
     {
       "Species_ID": "bird-71",
@@ -1983,7 +2044,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-71.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1034337",
       "Primary_Audio_Credit": "XC1034337 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -1991,7 +2052,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-71",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-71.jpg"
     },
     {
       "Species_ID": "bird-72",
@@ -2011,7 +2073,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-72.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1034333",
       "Primary_Audio_Credit": "XC1034333 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
@@ -2019,7 +2081,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-72",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-72.jpg"
     },
     {
       "Species_ID": "bird-73",
@@ -2123,7 +2186,7 @@
       "Expected_Months": "",
       "Photo_Path": "assets/photos/bird-76.jpg",
       "Photo_Exists": true,
-      "Illustration_Status": "pending_new_plates",
+      "Illustration_Status": "Imported (2K)",
       "Audio_Clips_Count": 4,
       "Primary_Audio_XCID": "XC1168673",
       "Primary_Audio_Credit": "XC1168673 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
@@ -2131,7 +2194,8 @@
       "QR_URL": "https://dibbawetlands.github.io/#bird-76",
       "Review_Status": "in_guide_v1",
       "Last_Reviewed": "2026-12-26",
-      "Version": "1.0.0"
+      "Version": "1.0.0",
+      "Scientific_Plate": "assets/plates/plate-76.jpg"
     }
   ]
 }
