@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منصة رَفيف | RAFEF — البوابة العلمية لطيور السواحل والأراضي الرطبة في دبا</title>
-  <meta name="description" content="منصة رَفيف (RAFEF) — البوابة العلمية الرقمية لطيور السواحل والأراضي الرطبة في ولاية دبا بمحافظة مسندم، سلطنة عُمان.">
+  <title>منصة رَفيف | RAFEF — المنصة التفاعلية لعالم الطيور وتنوّعها</title>
+  <meta name="description" content="منصة رَفيف (RAFEF) — منصة علمية تفاعلية متخصّصة في عالم الطيور وتنوّعها الحيوي وعلم الطيور، لاستكشاف الأنواع وأصواتها ولوحاتها العلمية والتفاعل المعرفي والميداني معها.">
   <meta name="theme-color" content="#07343B">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -216,11 +216,39 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        105deg,
-        rgba(5, 34, 37, 0.25) 0%,
-        rgba(5, 34, 37, 0.64) 48%,
-        rgba(5, 34, 37, 0.92) 100%
+        102deg,
+        rgba(5, 34, 37, 0.12) 0%,
+        rgba(5, 34, 37, 0.42) 44%,
+        rgba(5, 34, 37, 0.88) 100%
       );
+    }
+    .hero-bird-caption {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(5, 34, 37, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .hero-bird-caption:hover {
+      background: rgba(232, 139, 43, 0.88);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    .hero-bird-caption .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
     }
     .hero-showcase-body {
       position: relative;
@@ -232,7 +260,7 @@
       gap: 1.6rem;
     }
     .hero-text-col {
-      max-width: 520px;
+      max-width: 450px;
     }
     .hero-tag {
       display: inline-flex;
@@ -680,25 +708,31 @@
   <main class="shell stage-main">
 
     <section class="top-grid">
-      <!-- Right Main Visual Showcase (Dibba Coast Cover) -->
+      <!-- Right Main Visual Showcase (Real Dibba Bird Photography Slider) -->
       <div class="hero-showcase">
-        <img id="heroSlideImg" src="assets/dibba-coast-real.jpg" alt="ساحل وجبال ولاية دبا بمحافظة مسندم — سلطنة عُمان" class="hero-slide-img">
+        <img id="heroSlideImg" src="assets/photos/bird-13.jpg" alt="النحام الأكبر على سواحل ولاية دبا — سلطنة عُمان" class="hero-slide-img" style="object-position: left 42%;">
         <div class="hero-showcase-scrim" aria-hidden="true"></div>
+        <a id="heroBirdCaption" href="species.html?id=bird-13" class="hero-bird-caption" title="عرض بطاقة الطائر">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="heroBirdCaptionText">النحام الأكبر · #13</span>
+        </a>
         <div class="hero-showcase-body">
           <div class="hero-text-col">
-            <div class="hero-tag">سلطنة عُمان · ولاية دبا · 76 نوعاً موثّقاً</div>
-            <h1>منصة رَفيف للطيور والأراضي الرطبة</h1>
-            <p>البوابة العلمية الرقمية المتخصصة في توثيق طيور السواحل والأراضي الرطبة في ولاية دبا، مع اللوحات العلمية 2K والأصوات الموثّقة والخريطة التفاعلية.</p>
+            <div class="hero-tag">منصة تفاعلية لعالم الطيور وعلم الطيور · 76 نوعاً موثّقاً</div>
+            <h1>منصة رَفيف</h1>
+            <p>منصة علمية تفاعلية متخصّصة في عالم الطيور وتنوّعها الحيوي وعلم الطيور، تتيح استكشاف الأنواع وأصواتها ولوحاتها العلمية والتفاعل المعرفي والميداني معها.</p>
             <div class="hero-btn-row">
               <a href="encyclopedia.html" class="hero-primary-btn">تصفح موسوعة الطيور (76) ←</a>
               <a href="identify.html" class="hero-ghost-btn">كاشف رَفيف (صورة وصوت)</a>
             </div>
           </div>
         </div>
-        <div class="hero-slide-dots" aria-label="تبديل مشاهد ولاية دبا">
-          <button type="button" class="active" onclick="setHeroSlide(0)" aria-label="ساحل ولاية دبا"></button>
-          <button type="button" onclick="setHeroSlide(1)" aria-label="شاطئ دبا البيعة"></button>
-          <button type="button" onclick="setHeroSlide(2)" aria-label="خور مسندم الساحلي"></button>
+        <div class="hero-slide-dots" aria-label="تبديل صور طيور ولاية دبا">
+          <button type="button" class="active" onclick="setHeroSlide(0)" aria-label="النحام الأكبر"></button>
+          <button type="button" onclick="setHeroSlide(1)" aria-label="أبو ملعقة"></button>
+          <button type="button" onclick="setHeroSlide(2)" aria-label="الحنكور"></button>
+          <button type="button" onclick="setHeroSlide(3)" aria-label="الخرشنة المتوجة الصغيرة"></button>
+          <button type="button" onclick="setHeroSlide(4)" aria-label="الرفراف الشائع"></button>
         </div>
       </div>
 
@@ -713,9 +747,9 @@
             <a href="encyclopedia.html" class="panel-head-link">استعراض الكل ←</a>
           </div>
           <div class="notice-box">
-            <p id="noticeText">تم إدراج 25 لوحة تعرف علمية 2K جديدة للطيور الخواضة الساحلية (#32–#56) داخل صفحات الموسوعة.</p>
+            <p id="noticeText">اكتمال إدراج جميع اللوحات العلمية 2K للأنواع الـ 76 بالكامل (100%) داخل صفحات موسوعة منصة رَفيف.</p>
             <div class="notice-controls">
-              <span id="noticeBadge" class="notice-badge">تحديث جديد</span>
+              <span id="noticeBadge" class="notice-badge">اكتمال 100%</span>
               <div class="notice-arrows">
                 <button type="button" onclick="stepNotice(-1)" aria-label="السابق">‹</button>
                 <span id="noticeCounter">1 / 3</span>
@@ -735,21 +769,21 @@
           </div>
           <div class="news-list">
             <a href="encyclopedia.html" class="news-item">
-              <img src="assets/plates/plate-32.jpg" alt="لوحات الخواضات 2K" class="news-thumb">
+              <img src="assets/plates/plate-18.jpg" alt="لوحات علمية 2K" class="news-thumb">
               <div class="news-meta">
-                <strong>إدراج 25 لوحة علمية 2K للخواضات الساحلية</strong>
-                <span>28 ديسمبر 2026</span>
+                <strong>اكتمال جميع اللوحات العلمية 2K للأنواع الـ 76</strong>
+                <span>29 ديسمبر 2026</span>
               </div>
             </a>
             <a href="identify.html" class="news-item">
-              <img src="assets/dibba-baya-beach-real.jpg" alt="كاشف رَفيف" class="news-thumb">
+              <img src="assets/photos/bird-13.jpg" alt="كاشف رَفيف" class="news-thumb">
               <div class="news-meta">
                 <strong>تفعيل التعرّف الصوتي والبصري في كاشف رَفيف</strong>
                 <span>26 ديسمبر 2026</span>
               </div>
             </a>
             <a href="map.html" class="news-item">
-              <img src="assets/musandam-khor-aerial-real.jpg" alt="خريطة دبا" class="news-thumb">
+              <img src="assets/photos/bird-54.jpg" alt="خريطة دبا" class="news-thumb">
               <div class="news-meta">
                 <strong>إطلاق الخريطة التفاعلية لسواحل وأخوار دبا</strong>
                 <span>25 ديسمبر 2026</span>
@@ -862,32 +896,41 @@
   </a>
 
   <script>
-    // Smooth 3-Slide Real Dibba & Musandam Coastal Showcase
+    // Smooth 5-Slide Real Dibba Bird Photography Showcase
     var HERO_SLIDES = [
-      'assets/dibba-coast-real.jpg',
-      'assets/dibba-baya-beach-real.jpg',
-      'assets/musandam-khor-aerial-real.jpg'
+      { src: 'assets/photos/bird-13.jpg', pos: 'left 42%', label: 'النحام الأكبر · #13', href: 'species.html?id=bird-13', alt: 'النحام الأكبر على سواحل ولاية دبا' },
+      { src: 'assets/photos/bird-14.jpg', pos: 'center 35%', label: 'أبو ملعقة · #14', href: 'species.html?id=bird-14', alt: 'أبو ملعقة في أخوار دبا' },
+      { src: 'assets/photos/bird-54.jpg', pos: 'center 58%', label: 'الحنكور · #54', href: 'species.html?id=bird-54', alt: 'سرب الحنكور على شاطئ دبا' },
+      { src: 'assets/photos/bird-64.jpg', pos: 'center 45%', label: 'الخرشنة المتوجة الصغيرة · #64', href: 'species.html?id=bird-64', alt: 'الخرشنة المتوجة الصغيرة في دبا' },
+      { src: 'assets/photos/bird-18.jpg', pos: 'center 38%', label: 'الرفراف الشائع · #18', href: 'species.html?id=bird-18', alt: 'الرفراف الشائع في ولاية دبا' }
     ];
     var heroSlideIdx = 0;
     function setHeroSlide(i) {
       heroSlideIdx = i % HERO_SLIDES.length;
+      var slide = HERO_SLIDES[heroSlideIdx];
       var img = document.getElementById('heroSlideImg');
+      var cap = document.getElementById('heroBirdCaption');
+      var capText = document.getElementById('heroBirdCaptionText');
       if (img) {
-        img.style.opacity = '0.25';
+        img.style.opacity = '0.22';
         setTimeout(function () {
-          img.src = HERO_SLIDES[heroSlideIdx];
+          img.src = slide.src;
+          img.alt = slide.alt;
+          img.style.objectPosition = slide.pos;
           img.style.opacity = '1';
         }, 180);
       }
+      if (cap) cap.href = slide.href;
+      if (capText) capText.textContent = slide.label;
       document.querySelectorAll('.hero-slide-dots button').forEach(function (b, idx) {
         b.classList.toggle('active', idx === heroSlideIdx);
       });
     }
-    setInterval(function () { setHeroSlide(heroSlideIdx + 1); }, 7000);
+    setInterval(function () { setHeroSlide(heroSlideIdx + 1); }, 6500);
 
     // Interactive Notices Carousel
     var NOTICES = [
-      { badge: 'تحديث جديد', text: 'تم إدراج 25 لوحة تعرف علمية 2K جديدة للطيور الخواضة الساحلية (#32–#56) داخل صفحات الموسوعة.' },
+      { badge: 'اكتمال 100%', text: 'اكتمال إدراج جميع اللوحات العلمية 2K للأنواع الـ 76 بالكامل (100%) داخل صفحات موسوعة منصة رَفيف.' },
       { badge: 'هوية جديدة', text: 'اعتماد الشعار الجديد ومسمى «منصة رَفيف» وتطوير البوابة الرسمية لتسهيل الوصول المباشر لكل قسم.' },
       { badge: 'أداة ذكية', text: 'جرّب «كاشف رَفيف» للتعرف الفوري على الطيور بالصورة أو بتسجيل الصوت الحي من هاتفك.' }
     ];
